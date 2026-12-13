@@ -1,0 +1,2 @@
+CODE:ENEMY_ID_MISSING
+Le premier nuisible n'a pas d'id.

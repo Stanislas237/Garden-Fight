@@ -1,0 +1,2 @@
+CODE:DIFF_ORDER
+Les points de la courbe ne sont pas croissants.

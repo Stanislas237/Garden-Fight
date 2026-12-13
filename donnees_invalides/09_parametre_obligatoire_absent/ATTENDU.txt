@@ -1,0 +1,2 @@
+CODE:CFG_MISSING_KEY
+Parametre obligatoire starting_lives supprime.

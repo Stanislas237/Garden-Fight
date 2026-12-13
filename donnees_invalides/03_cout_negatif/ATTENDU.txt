@@ -1,0 +1,2 @@
+CODE:DEF_COST_INVALID
+Le cout de l'epouvantail vaut -50.

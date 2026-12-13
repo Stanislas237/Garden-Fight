@@ -1,0 +1,2 @@
+CODE:CSV_COLUMN_MISSING
+La colonne max_hp est absente de nuisibles.csv.

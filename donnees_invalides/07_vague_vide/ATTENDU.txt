@@ -1,0 +1,2 @@
+CODE:WAVE_EMPTY
+La vague w10 n'a plus aucun groupe.

@@ -1,0 +1,2 @@
+CODE:WAVE_ENEMY_REF
+La vague w01 reference "dragon".

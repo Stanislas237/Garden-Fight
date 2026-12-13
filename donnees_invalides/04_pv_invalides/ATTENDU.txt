@@ -1,0 +1,2 @@
+CODE:ENEMY_HP_INVALID
+Les PV du puceron valent 0.

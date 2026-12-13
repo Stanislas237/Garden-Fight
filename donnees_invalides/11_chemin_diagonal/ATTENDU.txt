@@ -1,0 +1,2 @@
+CODE:TERRAIN_PATH_DIAGONAL
+Un segment du chemin est en diagonale.

@@ -1,0 +1,127 @@
+{
+  "_comment": "Valeurs provisoires a valider par le designer. 'external' = liste blanche des champs modifiables par le fichier placé à côté du build.",
+  "settings": {
+    "starting_seeds": 200,
+    "starting_lives": 20,
+    "auto_start_waves": false,
+    "spawn_jitter": 0.1,
+    "fixed_step_seconds": 0.0166667,
+    "max_game_speed": 4,
+    "max_steps_per_frame": 240,
+    "max_enemies_per_wave": 150,
+    "dominance_ratio_threshold": 1.5,
+    "balance_test_budget": 300,
+    "balance_test_max_seconds": 600,
+    "telemetry_enabled": true,
+    "telemetry_decimal_separator": ","
+  },
+  "terrain": {
+    "id": "potager_01",
+    "name": "Le potager de Mamie",
+    "width": 12,
+    "height": 7,
+    "path": [
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        11,
+        3
+      ]
+    ],
+    "blocked_cells": [
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ]
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "early",
+      "name": "Vagues 1 a 3",
+      "first_wave": 1,
+      "last_wave": 3,
+      "seed": 42,
+      "budget": 100
+    },
+    {
+      "id": "mid",
+      "name": "Vagues 4 a 7",
+      "first_wave": 4,
+      "last_wave": 7,
+      "seed": 42,
+      "budget": 0
+    },
+    {
+      "id": "all",
+      "name": "Toutes les vagues",
+      "first_wave": 1,
+      "last_wave": 10,
+      "seed": 42,
+      "budget": 0
+    }
+  ],
+  "external": {
+    "allowed_settings": [
+      "starting_seeds",
+      "starting_lives",
+      "spawn_jitter",
+      "auto_start_waves",
+      "telemetry_enabled"
+    ],
+    "allowed_enemy_fields": [
+      "max_hp",
+      "speed",
+      "reward_seeds",
+      "armor"
+    ],
+    "allowed_defense_fields": [
+      "cost",
+      "damage",
+      "range",
+      "fire_rate"
+    ]
+  },
+  "overrides": {
+    "enemies": {},
+    "defenses": {}
+  }
+}
