@@ -1,0 +1,3 @@
+{ "name": "GardenFight.Editor.Build", "rootNamespace": "GardenFight.EditorBuild",
+  "references": [ "GardenFight.Core", "GardenFight.Data", "GardenFight.Configuration", "GardenFight.Validation" ],
+  "includePlatforms": [ "Editor" ], "autoReferenced": false }

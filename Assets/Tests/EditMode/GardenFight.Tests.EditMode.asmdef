@@ -1,0 +1,4 @@
+{ "name": "GardenFight.Tests.EditMode", "rootNamespace": "GardenFight.Tests",
+  "references": [ "GardenFight.Core", "GardenFight.Data", "GardenFight.Gameplay", "GardenFight.Telemetry", "GardenFight.Simulation", "GardenFight.Validation", "UnityEngine.TestRunner", "UnityEditor.TestRunner" ],
+  "includePlatforms": [ "Editor" ], "overrideReferences": true, "precompiledReferences": [ "nunit.framework.dll" ], "autoReferenced": false,
+  "defineConstraints": [ "UNITY_INCLUDE_TESTS" ] }

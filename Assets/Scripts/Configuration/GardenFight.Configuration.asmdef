@@ -1,0 +1,1 @@
+{ "name": "GardenFight.Configuration", "rootNamespace": "GardenFight.Configuration", "references": [ "GardenFight.Core", "GardenFight.Data" ], "autoReferenced": true }

@@ -1,0 +1,3 @@
+{ "name": "GardenFight.UI", "rootNamespace": "GardenFight.UI",
+  "references": [ "GardenFight.Core", "GardenFight.Data", "GardenFight.Gameplay", "GardenFight.Utilities", "Unity.InputSystem", "Unity.TextMeshPro", "UnityEngine.UI" ],
+  "autoReferenced": true }

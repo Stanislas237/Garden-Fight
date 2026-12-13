@@ -1,0 +1,1 @@
+{ "name": "GardenFight.Telemetry", "rootNamespace": "GardenFight.Telemetry", "references": [ "GardenFight.Core", "GardenFight.Data", "GardenFight.Gameplay" ], "autoReferenced": true, "noEngineReferences": true }

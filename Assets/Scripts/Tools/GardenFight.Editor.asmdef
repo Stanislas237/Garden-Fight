@@ -1,0 +1,3 @@
+{ "name": "GardenFight.Editor", "rootNamespace": "GardenFight.EditorTools",
+  "references": [ "GardenFight.Core", "GardenFight.Data", "GardenFight.Gameplay", "GardenFight.Configuration", "GardenFight.Simulation", "GardenFight.Validation" ],
+  "includePlatforms": [ "Editor" ], "autoReferenced": false }

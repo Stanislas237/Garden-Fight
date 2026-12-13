@@ -1,0 +1,1 @@
+{ "name": "GardenFight.Validation", "rootNamespace": "GardenFight.Validation", "references": [ "GardenFight.Core", "GardenFight.Data" ], "autoReferenced": true, "noEngineReferences": true }
