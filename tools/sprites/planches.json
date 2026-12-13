@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "fond": "#FF00FF",
+  "sheets": [
+    {
+      "phase": 1,
+      "titre": "Nuisibles et ennemis",
+      "style": "enemy",
+      "items": [
+        {
+          "file": "aphid",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "ant",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "grasshopper",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "slug",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "snail",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "caterpillar",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "beetle",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "moth",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "wasp",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        }
+      ],
+      "id": "S01",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 2,
+      "titre": "Nuisibles et ennemis",
+      "style": "enemy",
+      "items": [
+        {
+          "file": "crow",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "mole",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "queen_aphid",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "proj_water",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "proj_spray",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "proj_pellet",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "proj_pot",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "proj_drop",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "proj_net",
+          "dir": "Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        }
+      ],
+      "id": "S02",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 3,
+      "titre": "Protections et défenses",
+      "style": "defense",
+      "items": [
+        {
+          "file": "scarecrow",
+          "dir": "Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "sprinkler",
+          "dir": "Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "sprayer",
+          "dir": "Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "pellets",
+          "dir": "Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "tractor",
+          "dir": "Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "net",
+          "dir": "Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "catapult",
+          "dir": "Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "herbicide",
+          "dir": "Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "slot",
+          "dir": "Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        }
+      ],
+      "id": "S03",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 4,
+      "titre": "Éléments de terrain",
+      "style": "terrain",
+      "items": [
+        {
+          "file": "tile_grass",
+          "dir": "Terrain",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "tile_soil",
+          "dir": "Terrain",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "path_straight",
+          "dir": "Terrain",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "path_corner",
+          "dir": "Terrain",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "fence",
+          "dir": "Terrain",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "flower",
+          "dir": "Terrain",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "rock",
+          "dir": "Terrain",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "spawn",
+          "dir": "Terrain",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "goal",
+          "dir": "Terrain",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        }
+      ],
+      "id": "S04",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 5,
+      "titre": "Icônes HUD",
+      "style": "icon",
+      "items": [
+        {
+          "file": "icon_seed",
+          "dir": "Icons",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "icon_life",
+          "dir": "Icons",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "icon_wave",
+          "dir": "Icons",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "icon_pause",
+          "dir": "Icons",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "icon_play",
+          "dir": "Icons",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "icon_speed",
+          "dir": "Icons",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "icon_start",
+          "dir": "Icons",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "icon_info",
+          "dir": "Icons",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        },
+        {
+          "file": "icon_close",
+          "dir": "Icons",
+          "w": 512,
+          "h": 512,
+          "stretch": false
+        }
+      ],
+      "id": "S05",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 6,
+      "titre": "Éléments d'interface",
+      "style": "ui",
+      "items": [
+        {
+          "file": "panel",
+          "dir": "UI",
+          "w": 512,
+          "h": 512,
+          "stretch": true
+        },
+        {
+          "file": "button_normal",
+          "dir": "UI",
+          "w": 512,
+          "h": 512,
+          "stretch": true
+        },
+        {
+          "file": "button_pressed",
+          "dir": "UI",
+          "w": 512,
+          "h": 512,
+          "stretch": true
+        },
+        {
+          "file": "button_disabled",
+          "dir": "UI",
+          "w": 512,
+          "h": 512,
+          "stretch": true
+        },
+        {
+          "file": "bar_frame",
+          "dir": "UI",
+          "w": 512,
+          "h": 512,
+          "stretch": true
+        },
+        {
+          "file": "bar_fill",
+          "dir": "UI",
+          "w": 512,
+          "h": 512,
+          "stretch": true
+        },
+        {
+          "file": "card",
+          "dir": "UI",
+          "w": 512,
+          "h": 512,
+          "stretch": true
+        },
+        {
+          "file": "toggle",
+          "dir": "UI",
+          "w": 512,
+          "h": 512,
+          "stretch": true
+        },
+        {
+          "file": "tooltip",
+          "dir": "UI",
+          "w": 512,
+          "h": 512,
+          "stretch": true
+        }
+      ],
+      "id": "S06",
+      "cols": 3,
+      "rows": 3
+    }
+  ]
+}
