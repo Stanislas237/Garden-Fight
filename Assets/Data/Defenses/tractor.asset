@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a81d6d514b3910d1bdb46cd6979c237a, type: 3}
+  m_Name: tractor
+  m_EditorClassIdentifier: GardenFight.Configuration::GardenFight.Configuration.DefenseDefinitionSO
+  data:
+    Id: tractor
+    Name: Tracteur
+    Description: Fauche tout ce qui passe a proximite.
+    AttackType: 2
+    TargetPriority: 0
+    Cost: 150
+    Damage: 3
+    Range: 1.5
+    FireRate: 4
+    SplashRadius: 0
+    MaxTargets: 6
+    SlowFactor: 0
+    SlowDuration: 0
+    ArmorPierce: 0
+    HitsGround: 1
+    HitsAir: 0
+    Size: 1
+    ColorHex: '#3E8E41'
+    SourceLine: 7

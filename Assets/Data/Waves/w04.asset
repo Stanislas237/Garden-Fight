@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65d5fbf5a8f0a3109e4afed9fc8fc977, type: 3}
+  m_Name: w04
+  m_EditorClassIdentifier: GardenFight.Configuration::GardenFight.Configuration.WaveDefinitionSO
+  data:
+    Id: w04
+    Label: Les volants arrivent
+    PrepTime: 10
+    ClearBonus: 15
+    Groups:
+    - EnemyId: moth
+      Count: 8
+      SpawnInterval: 1.1
+      StartDelay: 0
+      SourceLine: 8
+    - EnemyId: caterpillar
+      Count: 8
+      SpawnInterval: 1.5
+      StartDelay: 6
+      SourceLine: 9
+    SourceLine: 0

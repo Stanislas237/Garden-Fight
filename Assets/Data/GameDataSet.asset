@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db3a06fcdd26e9281af24d3ae7d1076c, type: 3}
+  m_Name: GameDataSet
+  m_EditorClassIdentifier: 
+  sourceHash: f9daf94c891e8349039d2dd22b8057c20c0c8415b0f7b83882307f0088be2caf
+  importedUtc: 2026-12-13T11:58:03.6510280Z
+  enemies:
+  - {fileID: 11400000, guid: 48320f0a8af7c624096af4e43c4b2143, type: 2}
+  - {fileID: 11400000, guid: c0b6958aff68a8242aedb02aa1ea58d8, type: 2}
+  - {fileID: 11400000, guid: 08048f082659bf345939d1946e0f1cd7, type: 2}
+  - {fileID: 11400000, guid: f7e511af3289da94f8c162b895e75b44, type: 2}
+  - {fileID: 11400000, guid: d227c6d41ba17ea409128b1fd46e6f14, type: 2}
+  - {fileID: 11400000, guid: 762936c4bb1cff240b83a42246e37a9d, type: 2}
+  - {fileID: 11400000, guid: 1ca959938e0de9d4ea528de9379bce9c, type: 2}
+  - {fileID: 11400000, guid: b3adc5494eb54d94abfb37f2227bae77, type: 2}
+  - {fileID: 11400000, guid: a35dc50a78118354c8d170e7e87c1fa7, type: 2}
+  - {fileID: 11400000, guid: 64c5aabea153b17428555328f83ab6fe, type: 2}
+  - {fileID: 11400000, guid: b6f3aeb3000db634d90124f8381e2e7e, type: 2}
+  - {fileID: 11400000, guid: 49053f0c4010ba94d94c668656ec140d, type: 2}
+  defenses:
+  - {fileID: 11400000, guid: 6b4c509bd6d88b04f9ed60c8bc363a14, type: 2}
+  - {fileID: 11400000, guid: 08a7b222ff40142448bc79a6a3872647, type: 2}
+  - {fileID: 11400000, guid: ebdf0877a69dc6c46995543a26ff502d, type: 2}
+  - {fileID: 11400000, guid: f85d0048c51399a4a9c194d1bbde9beb, type: 2}
+  - {fileID: 11400000, guid: c957c714af57a7a448ba55fe9d06a464, type: 2}
+  - {fileID: 11400000, guid: 1b54b10f32b7d154cafb182a967ddb16, type: 2}
+  - {fileID: 11400000, guid: 848c0990767346b4aad3c4fdb7856eeb, type: 2}
+  - {fileID: 11400000, guid: 786e8f7717c60544797a39dc9c3dde68, type: 2}
+  waves:
+  - {fileID: 11400000, guid: 51fd48010a1ced34da4ceab2664325c0, type: 2}
+  - {fileID: 11400000, guid: 7291a88112c202146b935057911d088b, type: 2}
+  - {fileID: 11400000, guid: 5148f27f9095bf946a94c07eb5fe1908, type: 2}
+  - {fileID: 11400000, guid: 02f0bbe426ac57a4cbb4907985359fb8, type: 2}
+  - {fileID: 11400000, guid: ba7f578b2fda19b42b90fdfcc123d516, type: 2}
+  - {fileID: 11400000, guid: 8cb735c42b347524c9f0f9285b0a0271, type: 2}
+  - {fileID: 11400000, guid: 19fd45182fee57e4383095d7cb8ede57, type: 2}
+  - {fileID: 11400000, guid: 3b3d283921d19634bb260ef11c9cea92, type: 2}
+  - {fileID: 11400000, guid: 4afc7a7f5aed3ad4a9346ec4ccf41379, type: 2}
+  - {fileID: 11400000, guid: b9212052c1a717c48b0b293f6d7b9c1f, type: 2}
+  settings:
+    StartingSeeds: 200
+    StartingLives: 20
+    AutoStartWaves: 0
+    SpawnJitter: 0.1
+    FixedStepSeconds: 0.0166667
+    MaxGameSpeed: 4
+    MaxStepsPerFrame: 240
+    MaxEnemiesPerWave: 150
+    DominanceRatioThreshold: 1.5
+    BalanceTestBudget: 300
+    BalanceTestMaxSeconds: 600
+    TelemetryEnabled: 1
+    TelemetryDecimalSeparator: ','
+  interpolation: 0
+  curvePoints:
+  - Wave: 1
+    Hp: 1
+    Speed: 1
+    Count: 1
+    Reward: 1
+  - Wave: 3
+    Hp: 1.1
+    Speed: 1
+    Count: 1
+    Reward: 1
+  - Wave: 5
+    Hp: 1.3
+    Speed: 1.05
+    Count: 1.1
+    Reward: 1
+  - Wave: 8
+    Hp: 1.7
+    Speed: 1.1
+    Count: 1.2
+    Reward: 1.1
+  - Wave: 10
+    Hp: 2.2
+    Speed: 1.15
+    Count: 1.3
+    Reward: 1.2
+  terrainId: potager_01
+  terrainName: Le potager de Mamie
+  terrainWidth: 12
+  terrainHeight: 7
+  terrainPath:
+  - {x: 0, y: 3}
+  - {x: 3, y: 3}
+  - {x: 3, y: 1}
+  - {x: 7, y: 1}
+  - {x: 7, y: 5}
+  - {x: 10, y: 5}
+  - {x: 10, y: 3}
+  - {x: 11, y: 3}
+  blockedCells:
+  - {x: 5, y: 3}
+  - {x: 5, y: 4}
+  - {x: 1, y: 5}
+  - {x: 1, y: 6}
+  scenarios:
+  - Id: early
+    Name: Vagues 1 a 3
+    FirstWave: 1
+    LastWave: 3
+    Seed: 42
+    Budget: 100
+  - Id: mid
+    Name: Vagues 4 a 7
+    FirstWave: 4
+    LastWave: 7
+    Seed: 42
+    Budget: 0
+  - Id: all
+    Name: Toutes les vagues
+    FirstWave: 1
+    LastWave: 10
+    Seed: 42
+    Budget: 0
+  external:
+    AllowedSettings:
+    - starting_seeds
+    - starting_lives
+    - spawn_jitter
+    - auto_start_waves
+    - telemetry_enabled
+    AllowedEnemyFields:
+    - max_hp
+    - speed
+    - reward_seeds
+    - armor
+    AllowedDefenseFields:
+    - cost
+    - damage
+    - range
+    - fire_rate

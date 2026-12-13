@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a81d6d514b3910d1bdb46cd6979c237a, type: 3}
+  m_Name: pellets
+  m_EditorClassIdentifier: GardenFight.Configuration::GardenFight.Configuration.DefenseDefinitionSO
+  data:
+    Id: pellets
+    Name: Granules anti-limaces
+    Description: Courte portee, ignore la moitie de l armure.
+    AttackType: 0
+    TargetPriority: 2
+    Cost: 40
+    Damage: 9
+    Range: 1.6
+    FireRate: 0.8
+    SplashRadius: 0
+    MaxTargets: 1
+    SlowFactor: 0
+    SlowDuration: 0
+    ArmorPierce: 0.5
+    HitsGround: 1
+    HitsAir: 0
+    Size: 0.6
+    ColorHex: '#C94F4F'
+    SourceLine: 6

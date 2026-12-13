@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 419484241093abc4a5ab64beacff7876, type: 3}
+  m_Name: slug
+  m_EditorClassIdentifier: GardenFight.Configuration::GardenFight.Configuration.EnemyDefinitionSO
+  data:
+    Id: slug
+    Name: Limace
+    Description: Lente et robuste.
+    Movement: 0
+    MaxHp: 60
+    Speed: 0.7
+    RewardSeeds: 6
+    DamageToGoal: 1
+    Armor: 0.1
+    SlowResistance: 0
+    RegenPerSecond: 0
+    SpawnOnDeathId: 
+    SpawnOnDeathCount: 0
+    Size: 0.55
+    ColorHex: '#B58A5B'
+    SourceLine: 6
