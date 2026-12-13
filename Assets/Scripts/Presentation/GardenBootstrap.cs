@@ -16,8 +16,9 @@ namespace GardenFight.Runtime
     {
         [SerializeField] private GameDataSet dataSet;
 
-        private const float ViewPadding = 0.6f; // VISUAL: marge autour du terrain
-        private const float TopBand = 1.2f, BottomBand = 2.2f; // VISUAL: bandes réservées au HUD (en cases)
+        private const float ViewPadding = 0.6f; // VISUAL: marge horizontale autour du terrain (cases)
+        private const float TopFrac = 0.09f, BottomFrac = 0.16f, VMargin = 0.02f; // VISUAL: fractions d'écran réservées au HUD
+        private const float SideBand = 3f; // VISUAL: cases réservées à gauche pour le panneau d'infos
 
         private RuntimeDataService _data;
         private BattleWorld _world;
@@ -53,9 +54,10 @@ namespace GardenFight.Runtime
             if (_cam == null) { var go = new GameObject("Main Camera") { tag = "MainCamera" }; _cam = go.AddComponent<Camera>(); go.AddComponent<AudioListener>(); }
             _cam.orthographic = true; _cam.clearFlags = CameraClearFlags.SolidColor; _cam.backgroundColor = UiKit.Deep;
             float aspect = Mathf.Max(0.1f, (float)Screen.width / Screen.height);
-            float needH = (h + TopBand + BottomBand) * 0.5f, needW = (w + ViewPadding) * 0.5f / aspect;
-            _cam.orthographicSize = Mathf.Max(needH, needW);
-            _cam.transform.position = new Vector3(w * 0.5f, h * 0.5f + (BottomBand - TopBand) * -0.5f, -10f);
+            float needH = h * 0.5f / (1f - TopFrac - BottomFrac - VMargin), needW = (w + SideBand + ViewPadding) * 0.5f / aspect;
+            float size = Mathf.Max(needH, needW);
+            _cam.orthographicSize = size;
+            _cam.transform.position = new Vector3((w - SideBand) * 0.5f, h * 0.5f - (BottomFrac - TopFrac) * size, -10f);
         }
 
         private void Update()

@@ -1,0 +1,192 @@
+{
+  "id": "sheet_014",
+  "name": "anim_fire_sprayer_pellets",
+  "image": "sheet_014.png",
+  "image_size": [
+    1536,
+    1536
+  ],
+  "grid": [
+    3,
+    3
+  ],
+  "cell_size": [
+    512,
+    512
+  ],
+  "background": {
+    "color": "#FF00FF",
+    "tolerance": 60,
+    "soft_edge": 40,
+    "max_std": 18
+  },
+  "safe_margin_px": 24,
+  "output_dir": "Assets/Art/Resources/Sprites",
+  "unity_import": {
+    "texture_type": "Sprite (2D and UI)",
+    "sprite_mode": "Single",
+    "pixels_per_unit": 512,
+    "pivot": "Center",
+    "mesh_type": "Full Rect",
+    "filter_mode": "Bilinear",
+    "compression": "None",
+    "generate_mip_maps": false,
+    "alpha_is_transparency": true,
+    "max_size": 512
+  },
+  "cells": [
+    {
+      "index": 0,
+      "row": 0,
+      "col": 0,
+      "id": "sprayer_fire_0",
+      "category": "anim/defenses",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "description": "Pulverisateur, cadre 1/4 de l'animation fire"
+    },
+    {
+      "index": 1,
+      "row": 0,
+      "col": 1,
+      "id": "sprayer_fire_1",
+      "category": "anim/defenses",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "description": "Pulverisateur, cadre 2/4 de l'animation fire"
+    },
+    {
+      "index": 2,
+      "row": 0,
+      "col": 2,
+      "id": "sprayer_fire_2",
+      "category": "anim/defenses",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "description": "Pulverisateur, cadre 3/4 de l'animation fire"
+    },
+    {
+      "index": 3,
+      "row": 1,
+      "col": 0,
+      "id": "sprayer_fire_3",
+      "category": "anim/defenses",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "description": "Pulverisateur, cadre 4/4 de l'animation fire"
+    },
+    {
+      "index": 4,
+      "row": 1,
+      "col": 1,
+      "id": "pellets_fire_0",
+      "category": "anim/defenses",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "description": "Granules anti-limaces, cadre 1/4 de l'animation fire"
+    },
+    {
+      "index": 5,
+      "row": 1,
+      "col": 2,
+      "id": "pellets_fire_1",
+      "category": "anim/defenses",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "description": "Granules anti-limaces, cadre 2/4 de l'animation fire"
+    },
+    {
+      "index": 6,
+      "row": 2,
+      "col": 0,
+      "id": "pellets_fire_2",
+      "category": "anim/defenses",
+      "rect": [
+        0,
+        1024,
+        512,
+        512
+      ],
+      "description": "Granules anti-limaces, cadre 3/4 de l'animation fire"
+    },
+    {
+      "index": 7,
+      "row": 2,
+      "col": 1,
+      "id": "pellets_fire_3",
+      "category": "anim/defenses",
+      "rect": [
+        512,
+        1024,
+        512,
+        512
+      ],
+      "description": "Granules anti-limaces, cadre 4/4 de l'animation fire"
+    },
+    {
+      "index": 8,
+      "row": 2,
+      "col": 2,
+      "id": "reserve",
+      "category": "anim/defenses",
+      "rect": [
+        1024,
+        1024,
+        512,
+        512
+      ],
+      "optional": true,
+      "description": "case reservee : laisser vide"
+    }
+  ],
+  "clips": [
+    {
+      "id": "sprayer_fire",
+      "entity": "sprayer",
+      "frames": [
+        "sprayer_fire_0",
+        "sprayer_fire_1",
+        "sprayer_fire_2",
+        "sprayer_fire_3"
+      ],
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "id": "pellets_fire",
+      "entity": "pellets",
+      "frames": [
+        "pellets_fire_0",
+        "pellets_fire_1",
+        "pellets_fire_2",
+        "pellets_fire_3"
+      ],
+      "fps": 10,
+      "loop": false
+    }
+  ]
+}

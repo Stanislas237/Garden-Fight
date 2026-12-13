@@ -1,0 +1,165 @@
+{
+  "id": "sheet_005",
+  "name": "sheet_005_icones_hud",
+  "image": "sheet_005.png",
+  "image_size": [
+    1536,
+    1536
+  ],
+  "grid": [
+    3,
+    3
+  ],
+  "cell_size": [
+    512,
+    512
+  ],
+  "background": {
+    "color": "#FF00FF",
+    "tolerance": 60,
+    "soft_edge": 40,
+    "max_std": 18
+  },
+  "safe_margin_px": 24,
+  "output_dir": "Assets/Art/Resources/Sprites",
+  "unity_import": {
+    "texture_type": "Sprite (2D and UI)",
+    "sprite_mode": "Single",
+    "pixels_per_unit": 512,
+    "pivot": "Center",
+    "mesh_type": "Full Rect",
+    "filter_mode": "Bilinear",
+    "compression": "None (ou High Quality)",
+    "generate_mip_maps": false,
+    "alpha_is_transparency": true,
+    "max_size": 512
+  },
+  "cells": [
+    {
+      "index": 0,
+      "row": 0,
+      "col": 0,
+      "id": "icon_seed",
+      "category": "hud",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "description": "Graine jaune #F2CC40 stylisee"
+    },
+    {
+      "index": 1,
+      "row": 0,
+      "col": 1,
+      "id": "icon_life",
+      "category": "hud",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "description": "Coeur vert fait d'une feuille"
+    },
+    {
+      "index": 2,
+      "row": 0,
+      "col": 2,
+      "id": "icon_wave",
+      "category": "hud",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "description": "Petit drapeau terre cuite"
+    },
+    {
+      "index": 3,
+      "row": 1,
+      "col": 0,
+      "id": "icon_pause",
+      "category": "hud",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "description": "Deux barres verticales creme"
+    },
+    {
+      "index": 4,
+      "row": 1,
+      "col": 1,
+      "id": "icon_play",
+      "category": "hud",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "description": "Triangle creme vers la droite"
+    },
+    {
+      "index": 5,
+      "row": 1,
+      "col": 2,
+      "id": "icon_speed",
+      "category": "hud",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "description": "Deux triangles creme vers la droite"
+    },
+    {
+      "index": 6,
+      "row": 2,
+      "col": 0,
+      "id": "icon_start",
+      "category": "hud",
+      "rect": [
+        0,
+        1024,
+        512,
+        512
+      ],
+      "description": "Cloche de ferme jaune"
+    },
+    {
+      "index": 7,
+      "row": 2,
+      "col": 1,
+      "id": "icon_info",
+      "category": "hud",
+      "rect": [
+        512,
+        1024,
+        512,
+        512
+      ],
+      "description": "Lettre i dans un cercle creme (symbole, pas du texte)"
+    },
+    {
+      "index": 8,
+      "row": 2,
+      "col": 2,
+      "id": "icon_close",
+      "category": "hud",
+      "rect": [
+        1024,
+        1024,
+        512,
+        512
+      ],
+      "description": "Croix creme arrondie"
+    }
+  ]
+}

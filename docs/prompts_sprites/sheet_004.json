@@ -1,0 +1,165 @@
+{
+  "id": "sheet_004",
+  "name": "sheet_004_terrain",
+  "image": "sheet_004.png",
+  "image_size": [
+    1536,
+    1536
+  ],
+  "grid": [
+    3,
+    3
+  ],
+  "cell_size": [
+    512,
+    512
+  ],
+  "background": {
+    "color": "#FF00FF",
+    "tolerance": 60,
+    "soft_edge": 40,
+    "max_std": 18
+  },
+  "safe_margin_px": 24,
+  "output_dir": "Assets/Art/Resources/Sprites",
+  "unity_import": {
+    "texture_type": "Sprite (2D and UI)",
+    "sprite_mode": "Single",
+    "pixels_per_unit": 512,
+    "pivot": "Center",
+    "mesh_type": "Full Rect",
+    "filter_mode": "Bilinear",
+    "compression": "None (ou High Quality)",
+    "generate_mip_maps": false,
+    "alpha_is_transparency": true,
+    "max_size": 512
+  },
+  "cells": [
+    {
+      "index": 0,
+      "row": 0,
+      "col": 0,
+      "id": "tile_grass",
+      "category": "terrain",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "description": "Tuile d'herbe vert sauge, brins discrets, carree, bords nets"
+    },
+    {
+      "index": 1,
+      "row": 0,
+      "col": 1,
+      "id": "tile_soil",
+      "category": "terrain",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "description": "Tuile de terre cuite labouree, sillons, carree"
+    },
+    {
+      "index": 2,
+      "row": 0,
+      "col": 2,
+      "id": "path_straight",
+      "category": "terrain",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "description": "Tuile de chemin de terre droit horizontal"
+    },
+    {
+      "index": 3,
+      "row": 1,
+      "col": 0,
+      "id": "path_corner",
+      "category": "terrain",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "description": "Tuile de chemin de terre en coude"
+    },
+    {
+      "index": 4,
+      "row": 1,
+      "col": 1,
+      "id": "fence",
+      "category": "terrain",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "description": "Petite portion de cloture en bois"
+    },
+    {
+      "index": 5,
+      "row": 1,
+      "col": 2,
+      "id": "flower",
+      "category": "terrain",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "description": "Fleur jaune graine et feuilles"
+    },
+    {
+      "index": 6,
+      "row": 2,
+      "col": 0,
+      "id": "rock",
+      "category": "terrain",
+      "rect": [
+        0,
+        1024,
+        512,
+        512
+      ],
+      "description": "Gros caillou gris-vert arrondi"
+    },
+    {
+      "index": 7,
+      "row": 2,
+      "col": 1,
+      "id": "spawn",
+      "category": "terrain",
+      "rect": [
+        512,
+        1024,
+        512,
+        512
+      ],
+      "description": "Terrier sombre dans le sol (point d'apparition)"
+    },
+    {
+      "index": 8,
+      "row": 2,
+      "col": 2,
+      "id": "goal",
+      "category": "terrain",
+      "rect": [
+        1024,
+        1024,
+        512,
+        512
+      ],
+      "description": "Panier de legumes rempli (objectif a defendre)"
+    }
+  ]
+}

@@ -38,7 +38,7 @@ namespace GardenFight.UI
             UiKit.EnsureEventSystem();
             var canvas = UiKit.CreateCanvas("GardenUI", 100).transform;
             BuildTopBar(canvas); BuildBottomBar(canvas); BuildInfoPanel(canvas); BuildOverlay(canvas);
-            _toast = UiKit.Label(canvas, "", 40, TextAlignmentOptions.Center, UiKit.Cream, new Vector2(0.2f, 0.22f), new Vector2(0.8f, 0.3f), UiKit.Zero, UiKit.Zero);
+            _toast = UiKit.Label(canvas, "", 30, TextAlignmentOptions.Center, UiKit.Cream, new Vector2(0.25f, 0.17f), new Vector2(0.75f, 0.23f), UiKit.Zero, UiKit.Zero);
             session.World.Events.Subscribe<GameEnded>(OnEnded);
         }
 
@@ -52,38 +52,38 @@ namespace GardenFight.UI
 
         private void BuildTopBar(Transform canvas)
         {
-            var bar = UiKit.Panel(canvas, "TopBar", new Color(UiKit.Deep.r, UiKit.Deep.g, UiKit.Deep.b, 0.92f), new Vector2(0, 1), UiKit.One, new Vector2(0, -110), UiKit.Zero); _blockers.Add(bar);
-            _seeds = UiKit.Label(bar, "", 44, TextAlignmentOptions.MidlineLeft, UiKit.Seed, UiKit.Zero, new Vector2(0.2f, 1), new Vector2(24, 0), UiKit.Zero);
-            _lives = UiKit.Label(bar, "", 44, TextAlignmentOptions.MidlineLeft, UiKit.Cream, new Vector2(0.2f, 0), new Vector2(0.38f, 1), UiKit.Zero, UiKit.Zero);
-            _wave = UiKit.Label(bar, "", 40, TextAlignmentOptions.Center, UiKit.Cream, new Vector2(0.38f, 0.4f), new Vector2(0.7f, 1), UiKit.Zero, UiKit.Zero);
+            var bar = UiKit.Panel(canvas, "TopBar", new Color(UiKit.Deep.r, UiKit.Deep.g, UiKit.Deep.b, 0.92f), new Vector2(0, 1), UiKit.One, new Vector2(0, -80), UiKit.Zero); _blockers.Add(bar);
+            _seeds = UiKit.Label(bar, "", 34, TextAlignmentOptions.MidlineLeft, UiKit.Seed, UiKit.Zero, new Vector2(0.2f, 1), new Vector2(24, 0), UiKit.Zero);
+            _lives = UiKit.Label(bar, "", 34, TextAlignmentOptions.MidlineLeft, UiKit.Cream, new Vector2(0.2f, 0), new Vector2(0.38f, 1), UiKit.Zero, UiKit.Zero);
+            _wave = UiKit.Label(bar, "", 30, TextAlignmentOptions.Center, UiKit.Cream, new Vector2(0.38f, 0.4f), new Vector2(0.7f, 1), UiKit.Zero, UiKit.Zero);
             var back = UiKit.Panel(bar, "ProgressBack", new Color(0, 0, 0, 0.4f), new Vector2(0.38f, 0.1f), new Vector2(0.7f, 0.35f), UiKit.Zero, UiKit.Zero);
             var fill = UiKit.Panel(back, "ProgressFill", UiKit.Seed, UiKit.Zero, UiKit.One, UiKit.Zero, UiKit.Zero);
             _progress = fill.GetComponent<Image>(); _progress.type = Image.Type.Filled; _progress.fillMethod = Image.FillMethod.Horizontal; _progress.fillAmount = 0;
-            _speed = UiKit.MakeButton(bar, "x1", UiKit.Sage, CycleSpeed, new Vector2(0.72f, 0.05f), new Vector2(0.85f, 0.95f), UiKit.Zero, UiKit.Zero);
-            _pause = UiKit.MakeButton(bar, "Pause", UiKit.Terra, () => SetPause(true), new Vector2(0.86f, 0.05f), new Vector2(0.99f, 0.95f), UiKit.Zero, UiKit.Zero);
+            _speed = UiKit.MakeButton(bar, "x1", UiKit.Sage, CycleSpeed, new Vector2(0.78f, 0.1f), new Vector2(0.88f, 0.9f), UiKit.Zero, UiKit.Zero, 26);
+            _pause = UiKit.MakeButton(bar, "Pause", UiKit.Terra, () => SetPause(true), new Vector2(0.89f, 0.1f), new Vector2(0.99f, 0.9f), UiKit.Zero, UiKit.Zero, 26);
         }
 
         private void BuildBottomBar(Transform canvas)
         {
-            var bar = UiKit.Panel(canvas, "BottomBar", new Color(UiKit.Deep.r, UiKit.Deep.g, UiKit.Deep.b, 0.92f), UiKit.Zero, new Vector2(1, 0), UiKit.Zero, new Vector2(0, 190)); _blockers.Add(bar);
+            var bar = UiKit.Panel(canvas, "BottomBar", new Color(UiKit.Deep.r, UiKit.Deep.g, UiKit.Deep.b, 0.92f), UiKit.Zero, new Vector2(1, 0), UiKit.Zero, new Vector2(0, 150)); _blockers.Add(bar);
             var row = new GameObject("Defenses", typeof(RectTransform), typeof(HorizontalLayoutGroup));
             var rt = (RectTransform)row.transform; rt.SetParent(bar, false); rt.anchorMin = UiKit.Zero; rt.anchorMax = new Vector2(0.82f, 1); rt.offsetMin = new Vector2(12, 10); rt.offsetMax = new Vector2(-12, -10);
             var lay = row.GetComponent<HorizontalLayoutGroup>(); lay.spacing = 10; lay.childForceExpandWidth = true; lay.childForceExpandHeight = true; lay.childControlWidth = true; lay.childControlHeight = true;
             foreach (var def in _session.World.Data.Defenses)
             {
                 var id = def.Id;
-                var b = UiKit.MakeButton(rt, def.Name + "\n" + def.Cost, UiKit.Cream, () => Select(id), UiKit.Zero, UiKit.One, UiKit.Zero, UiKit.Zero, 28);
+                var b = UiKit.MakeButton(rt, def.Name + "\n" + def.Cost, UiKit.Cream, () => Select(id), UiKit.Zero, UiKit.One, UiKit.Zero, UiKit.Zero, 20);
                 _defenseButtons[id] = b;
             }
-            _startWave = UiKit.MakeButton(bar, "Lancer\nla vague", UiKit.Seed, () => { if (!_session.World.TryStartNextWave()) Toast("Attendez la fin de l'apparition en cours."); }, new Vector2(0.83f, 0.05f), new Vector2(0.99f, 0.95f), UiKit.Zero, UiKit.Zero, 32);
+            _startWave = UiKit.MakeButton(bar, "Lancer\nla vague", UiKit.Seed, () => { if (!_session.World.TryStartNextWave()) Toast("Attendez la fin de l'apparition en cours."); }, new Vector2(0.83f, 0.06f), new Vector2(0.99f, 0.94f), UiKit.Zero, UiKit.Zero, 24);
         }
 
         private void BuildInfoPanel(Transform canvas)
         {
-            _infoPanel = UiKit.Panel(canvas, "InfoPanel", new Color(UiKit.Cream.r, UiKit.Cream.g, UiKit.Cream.b, 0.96f), new Vector2(0.7f, 0), new Vector2(1, 1), new Vector2(0, 200), new Vector2(0, -120)); _blockers.Add(_infoPanel);
-            _info = UiKit.Label(_infoPanel, "", 30, TextAlignmentOptions.TopLeft, UiKit.Deep, UiKit.Zero, UiKit.One, new Vector2(20, 100), new Vector2(-20, -20));
-            UiKit.MakeButton(_infoPanel, "Fermer", UiKit.Sage, () => _infoPanel.gameObject.SetActive(false), UiKit.Zero, new Vector2(1, 0), new Vector2(20, 10), new Vector2(-20, 90));
-            UiKit.MakeButton(_infoPanel, "Vague suivante", UiKit.Seed, ShowNextWave, new Vector2(0, 0), new Vector2(1, 0), new Vector2(20, 100), new Vector2(-20, 170), 28);
+            _infoPanel = UiKit.Panel(canvas, "InfoPanel", new Color(UiKit.Cream.r, UiKit.Cream.g, UiKit.Cream.b, 0.96f), new Vector2(0, 0.28f), new Vector2(0.2f, 0.9f), new Vector2(6, 0), new Vector2(0, 0)); _blockers.Add(_infoPanel);
+            _info = UiKit.Label(_infoPanel, "", 20, TextAlignmentOptions.TopLeft, UiKit.Deep, UiKit.Zero, UiKit.One, new Vector2(14, 130), new Vector2(-14, -14));
+            UiKit.MakeButton(_infoPanel, "Fermer", UiKit.Sage, () => _infoPanel.gameObject.SetActive(false), UiKit.Zero, new Vector2(1, 0), new Vector2(14, 8), new Vector2(-14, 56), 22);
+            UiKit.MakeButton(_infoPanel, "Vague suivante", UiKit.Seed, ShowNextWave, new Vector2(0, 0), new Vector2(1, 0), new Vector2(14, 64), new Vector2(-14, 112), 22);
             _infoPanel.gameObject.SetActive(false);
         }
 

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GameDataSet
   m_EditorClassIdentifier: 
   sourceHash: f9daf94c891e8349039d2dd22b8057c20c0c8415b0f7b83882307f0088be2caf
-  importedUtc: 2026-12-13T11:58:03.6510280Z
+  importedUtc: 2026-12-13T20:56:28.4831389Z
   enemies:
   - {fileID: 11400000, guid: 48320f0a8af7c624096af4e43c4b2143, type: 2}
   - {fileID: 11400000, guid: c0b6958aff68a8242aedb02aa1ea58d8, type: 2}

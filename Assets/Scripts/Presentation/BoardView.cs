@@ -13,10 +13,11 @@ namespace GardenFight.Runtime
     public sealed class BoardView
     {
         // VISUAL : constantes d'affichage, sans effet sur le gameplay.
+        private const float SpriteFill = 0.7f; // VISUAL: part de la cellule 512 px occupée par l'objet dans les planches
         private const float TracerSeconds = 0.08f, FlashSeconds = 0.15f, BarWidth = 0.8f, BarHeight = 0.1f, BarOffset = 0.12f;
         private static readonly Color Grass = new Color(0.60f, 0.72f, 0.55f), Grass2 = new Color(0.55f, 0.68f, 0.50f), Soil = new Color(0.76f, 0.45f, 0.32f), Rock = new Color(0.35f, 0.42f, 0.33f);
 
-        private sealed class EnemyView { public GameObject Go; public SpriteRenderer Body, Bg, Fill; public int Stamp; }
+        private sealed class EnemyView { public GameObject Go; public SpriteRenderer Body, Bg, Fill; public int Stamp; public float Half; public bool Final; public Color Base; }
         private sealed class Fx { public GameObject Go; public SpriteRenderer Sr; public float Left; }
 
         private readonly Transform _root;
@@ -46,36 +47,47 @@ namespace GardenFight.Runtime
             return sr;
         }
 
+        /// <summary>Crée un sprite ajusté à <paramref name="cells"/> cases, quel que soit le PPU importé. Sprite final : non teinté ; sinon forme provisoire teintée.</summary>
+        private SpriteRenderer NewFit(string name, Sprite final, Sprite placeholder, Color tint, float cells, bool isObject, int order, Transform parent)
+        {
+            var sr = NewSprite(name, final != null ? final : placeholder, final != null ? Color.white : tint, order, parent);
+            float visual = final != null && isObject ? cells / SpriteFill : cells;
+            sr.transform.localScale = Vector3.one * (visual / sr.sprite.bounds.size.x);
+            return sr;
+        }
+
         private void BuildTiles()
         {
             var t = _world.Data.Terrain;
+            var grass = SpriteFactory.Final("terrain", "tile_grass"); var soil = SpriteFactory.Final("terrain", "tile_soil");
             for (int y = 0; y < t.Height; y++)
                 for (int x = 0; x < t.Width; x++)
                 {
-                    var c = new Cell(x, y);
-                    Color col = _world.Path.Cells.Contains(c) ? Soil : ((x + y) % 2 == 0 ? Grass : Grass2);
-                    var sr = NewSprite("tile", SpriteFactory.Final("terrain", "tile") ?? SpriteFactory.Square, col, 0, _root);
+                    bool onPath = _world.Path.Cells.Contains(new Cell(x, y));
+                    var sr = NewFit("tile", onPath ? soil : grass, SpriteFactory.Square, onPath ? Soil : ((x + y) % 2 == 0 ? Grass : Grass2), 1f, false, 0, _root);
                     sr.transform.position = new Vector3(x + 0.5f, y + 0.5f, 0);
                 }
+            var rock = SpriteFactory.Final("terrain", "rock");
             foreach (var b in t.BlockedCells)
             {
-                var sr = NewSprite("rock", SpriteFactory.Circle, Rock, 1, _root);
-                sr.transform.position = new Vector3(b.X + 0.5f, b.Y + 0.5f, 0); sr.transform.localScale = Vector3.one * 0.7f;
+                var sr = NewFit("rock", rock, SpriteFactory.Circle, Rock, 0.7f, true, 1, _root);
+                sr.transform.position = new Vector3(b.X + 0.5f, b.Y + 0.5f, 0);
             }
-            Marker(t.Path[0], new Color(0.3f, 0.1f, 0.1f)); Marker(t.Path[t.Path.Count - 1], new Color(1f, 0.85f, 0.2f));
+            Marker(t.Path[0], SpriteFactory.Final("terrain", "spawn"), new Color(0.3f, 0.1f, 0.1f));
+            Marker(t.Path[t.Path.Count - 1], SpriteFactory.Final("terrain", "goal"), new Color(1f, 0.85f, 0.2f));
         }
 
-        private void Marker(Cell c, Color col)
+        private void Marker(Cell c, Sprite final, Color col)
         {
-            var sr = NewSprite("marker", SpriteFactory.Circle, col, 2, _root);
-            sr.transform.position = new Vector3(c.X + 0.5f, c.Y + 0.5f, 0); sr.transform.localScale = Vector3.one * 0.8f;
+            var sr = NewFit("marker", final, SpriteFactory.Circle, col, 0.8f, true, 2, _root);
+            sr.transform.position = new Vector3(c.X + 0.5f, c.Y + 0.5f, 0);
         }
 
         private void AddDefense(DefenseInstance d)
         {
             var def = d.Def;
-            var sr = NewSprite(def.Id, SpriteFactory.Final("defenses", def.Id) ?? SpriteFactory.Square, ColorUtil.Parse(def.ColorHex, Color.white), 10, _root);
-            sr.transform.position = new Vector3(d.Position.X, d.Position.Y, 0); sr.transform.localScale = Vector3.one * def.Size;
+            var sr = NewFit(def.Id, SpriteFactory.Final("defenses", def.Id), SpriteFactory.Square, ColorUtil.Parse(def.ColorHex, Color.white), def.Size, true, 10, _root);
+            sr.transform.position = new Vector3(d.Position.X, d.Position.Y, 0);
             _defenseViews.Add(sr.gameObject);
         }
 
@@ -125,11 +137,11 @@ namespace GardenFight.Runtime
                 v.Stamp = _stamp;
                 v.Go.transform.position = new Vector3(e.Position.X, e.Position.Y, 0);
                 float frac = e.MaxHp > 0 ? Mathf.Clamp01(e.Hp / e.MaxHp) : 0f;
-                float barY = e.Position.Y + e.Def.Size * 0.5f + BarOffset;
+                float barY = e.Position.Y + v.Half + BarOffset;
                 v.Bg.transform.position = new Vector3(e.Position.X, barY, 0);
                 v.Fill.transform.position = new Vector3(e.Position.X - BarWidth * (1f - frac) * 0.5f, barY, 0);
                 v.Fill.transform.localScale = new Vector3(BarWidth * frac, BarHeight * 0.7f, 1f);
-                v.Body.color = e.IsSlowed ? Color.Lerp(ColorUtil.Parse(e.Def.ColorHex, Color.white), new Color(0.3f, 0.6f, 1f), 0.5f) : ColorUtil.Parse(e.Def.ColorHex, Color.white);
+                v.Body.color = e.IsSlowed ? Color.Lerp(v.Base, new Color(0.3f, 0.6f, 1f), 0.5f) : v.Base;
             }
             _stale.Clear();
             foreach (var kv in _enemies) if (kv.Value.Stamp != _stamp) _stale.Add(kv.Key);
@@ -153,9 +165,14 @@ namespace GardenFight.Runtime
 
         private void Setup(EnemyView v, Enemy e)
         {
-            v.Body.sprite = SpriteFactory.Final("enemies", e.Def.Id) ?? SpriteFactory.Square;
-            v.Go.transform.localScale = Vector3.one * e.Def.Size;
-            v.Go.transform.rotation = Quaternion.Euler(0, 0, e.Def.Movement == Movement.Air ? 45f : 0f);
+            var final = SpriteFactory.Final("enemies", e.Def.Id);
+            v.Final = final != null;
+            v.Body.sprite = final != null ? final : SpriteFactory.Square;
+            v.Base = v.Final ? Color.white : ColorUtil.Parse(e.Def.ColorHex, Color.white);
+            float visual = v.Final ? e.Def.Size / SpriteFill : e.Def.Size;
+            v.Go.transform.localScale = Vector3.one * (visual / v.Body.sprite.bounds.size.x);
+            v.Half = e.Def.Size * 0.5f;
+            v.Go.transform.rotation = Quaternion.Euler(0, 0, !v.Final && e.Def.Movement == Movement.Air ? 45f : 0f);
         }
     }
 }
