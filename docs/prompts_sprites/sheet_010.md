@@ -22,6 +22,6 @@ texte, lettres, chiffres, grille visible, bordures, ombre portee au sol, degrade
 
 ## Apres generation
 1. Verifier : 8 dessins, 4 cadres coherents par groupe, cellule 9 vide.
-2. `python tools/sprites/extract_spritesheet.py docs/prompts_sprites/sheet_010.json chemin/sheet_010.png`
-3. Les PNG arrivent dans `Assets/Art/Resources/Sprites/anim/enemies/<id>_walk_<n>.png` (n = 0 a 3).
+2. `.\tools\sprites\decouper_planches.ps1 -Planche .\tools\sprites\sheet_010.png -Id S10`
+3. Les PNG arrivent dans `Assets/Art/Resources/Sprites/<dossier>/` (voir `tools/sprites/planches.json`, planche S10).
 4. Import Unity : voir `GUIDE_IMPORT_SPRITES.md` (PPU 512).

@@ -26,6 +26,6 @@ texte, lettres, chiffres, logo, filigrane, grille visible, bordures, ombre porte
 
 ## Apres generation
 1. Verifier visuellement : fond uni #FF00FF, rien ne deborde, 9 objets.
-2. `python tools/sprites/extract_spritesheet.py docs/prompts_sprites/sheet_001.json chemin/sheet_001.png`
-3. Lire le rapport ; regenerer la planche si une cellule est en ERREUR.
+2. `.\tools\sprites\decouper_planches.ps1 -Planche .\tools\sprites\sheet_001.png -Id S01`
+3. Lire le rapport affiché ; regénérer la planche si une case est mal découpée.
 4. Voir `docs/prompts_sprites/GUIDE_IMPORT_SPRITES.md`.

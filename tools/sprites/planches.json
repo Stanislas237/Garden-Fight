@@ -231,28 +231,28 @@
           "dir": "Terrain",
           "w": 512,
           "h": 512,
-          "stretch": false
+          "stretch": true
         },
         {
           "file": "tile_soil",
           "dir": "Terrain",
           "w": 512,
           "h": 512,
-          "stretch": false
+          "stretch": true
         },
         {
           "file": "path_straight",
           "dir": "Terrain",
           "w": 512,
           "h": 512,
-          "stretch": false
+          "stretch": true
         },
         {
           "file": "path_corner",
           "dir": "Terrain",
           "w": 512,
           "h": 512,
-          "stretch": false
+          "stretch": true
         },
         {
           "file": "fence",
@@ -437,6 +437,862 @@
         }
       ],
       "id": "S06",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 7,
+      "titre": "Animation de marche : aphid et ant",
+      "style": "enemy",
+      "items": [
+        {
+          "file": "aphid_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "aphid_walk"
+        },
+        {
+          "file": "aphid_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "aphid_walk"
+        },
+        {
+          "file": "aphid_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "aphid_walk"
+        },
+        {
+          "file": "aphid_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "aphid_walk"
+        },
+        {
+          "file": "ant_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "ant_walk"
+        },
+        {
+          "file": "ant_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "ant_walk"
+        },
+        {
+          "file": "ant_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "ant_walk"
+        },
+        {
+          "file": "ant_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "ant_walk"
+        }
+      ],
+      "id": "S07",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 8,
+      "titre": "Animation de marche : grasshopper et slug",
+      "style": "enemy",
+      "items": [
+        {
+          "file": "grasshopper_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "grasshopper_walk"
+        },
+        {
+          "file": "grasshopper_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "grasshopper_walk"
+        },
+        {
+          "file": "grasshopper_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "grasshopper_walk"
+        },
+        {
+          "file": "grasshopper_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "grasshopper_walk"
+        },
+        {
+          "file": "slug_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "slug_walk"
+        },
+        {
+          "file": "slug_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "slug_walk"
+        },
+        {
+          "file": "slug_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "slug_walk"
+        },
+        {
+          "file": "slug_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "slug_walk"
+        }
+      ],
+      "id": "S08",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 9,
+      "titre": "Animation de marche : snail et caterpillar",
+      "style": "enemy",
+      "items": [
+        {
+          "file": "snail_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "snail_walk"
+        },
+        {
+          "file": "snail_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "snail_walk"
+        },
+        {
+          "file": "snail_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "snail_walk"
+        },
+        {
+          "file": "snail_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "snail_walk"
+        },
+        {
+          "file": "caterpillar_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "caterpillar_walk"
+        },
+        {
+          "file": "caterpillar_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "caterpillar_walk"
+        },
+        {
+          "file": "caterpillar_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "caterpillar_walk"
+        },
+        {
+          "file": "caterpillar_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "caterpillar_walk"
+        }
+      ],
+      "id": "S09",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 10,
+      "titre": "Animation de marche : beetle et mole",
+      "style": "enemy",
+      "items": [
+        {
+          "file": "beetle_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "beetle_walk"
+        },
+        {
+          "file": "beetle_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "beetle_walk"
+        },
+        {
+          "file": "beetle_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "beetle_walk"
+        },
+        {
+          "file": "beetle_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "beetle_walk"
+        },
+        {
+          "file": "mole_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "mole_walk"
+        },
+        {
+          "file": "mole_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "mole_walk"
+        },
+        {
+          "file": "mole_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "mole_walk"
+        },
+        {
+          "file": "mole_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "mole_walk"
+        }
+      ],
+      "id": "S10",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 11,
+      "titre": "Animation de marche : moth et wasp",
+      "style": "enemy",
+      "items": [
+        {
+          "file": "moth_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "moth_walk"
+        },
+        {
+          "file": "moth_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "moth_walk"
+        },
+        {
+          "file": "moth_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "moth_walk"
+        },
+        {
+          "file": "moth_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "moth_walk"
+        },
+        {
+          "file": "wasp_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "wasp_walk"
+        },
+        {
+          "file": "wasp_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "wasp_walk"
+        },
+        {
+          "file": "wasp_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "wasp_walk"
+        },
+        {
+          "file": "wasp_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "wasp_walk"
+        }
+      ],
+      "id": "S11",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 12,
+      "titre": "Animation de marche : crow et queen_aphid",
+      "style": "enemy",
+      "items": [
+        {
+          "file": "crow_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "crow_walk"
+        },
+        {
+          "file": "crow_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "crow_walk"
+        },
+        {
+          "file": "crow_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "crow_walk"
+        },
+        {
+          "file": "crow_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "crow_walk"
+        },
+        {
+          "file": "queen_aphid_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "queen_aphid_walk"
+        },
+        {
+          "file": "queen_aphid_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "queen_aphid_walk"
+        },
+        {
+          "file": "queen_aphid_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "queen_aphid_walk"
+        },
+        {
+          "file": "queen_aphid_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "queen_aphid_walk"
+        }
+      ],
+      "id": "S12",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 13,
+      "titre": "Animation de tir : scarecrow et sprinkler",
+      "style": "defense",
+      "items": [
+        {
+          "file": "scarecrow_fire_0",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "scarecrow_fire"
+        },
+        {
+          "file": "scarecrow_fire_1",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "scarecrow_fire"
+        },
+        {
+          "file": "scarecrow_fire_2",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "scarecrow_fire"
+        },
+        {
+          "file": "scarecrow_fire_3",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "scarecrow_fire"
+        },
+        {
+          "file": "sprinkler_fire_0",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "sprinkler_fire"
+        },
+        {
+          "file": "sprinkler_fire_1",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "sprinkler_fire"
+        },
+        {
+          "file": "sprinkler_fire_2",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "sprinkler_fire"
+        },
+        {
+          "file": "sprinkler_fire_3",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "sprinkler_fire"
+        }
+      ],
+      "id": "S13",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 14,
+      "titre": "Animation de tir : sprayer et pellets",
+      "style": "defense",
+      "items": [
+        {
+          "file": "sprayer_fire_0",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "sprayer_fire"
+        },
+        {
+          "file": "sprayer_fire_1",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "sprayer_fire"
+        },
+        {
+          "file": "sprayer_fire_2",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "sprayer_fire"
+        },
+        {
+          "file": "sprayer_fire_3",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "sprayer_fire"
+        },
+        {
+          "file": "pellets_fire_0",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "pellets_fire"
+        },
+        {
+          "file": "pellets_fire_1",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "pellets_fire"
+        },
+        {
+          "file": "pellets_fire_2",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "pellets_fire"
+        },
+        {
+          "file": "pellets_fire_3",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "pellets_fire"
+        }
+      ],
+      "id": "S14",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 15,
+      "titre": "Animation de tir : tractor et net",
+      "style": "defense",
+      "items": [
+        {
+          "file": "tractor_fire_0",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "tractor_fire"
+        },
+        {
+          "file": "tractor_fire_1",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "tractor_fire"
+        },
+        {
+          "file": "tractor_fire_2",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "tractor_fire"
+        },
+        {
+          "file": "tractor_fire_3",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "tractor_fire"
+        },
+        {
+          "file": "net_fire_0",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "net_fire"
+        },
+        {
+          "file": "net_fire_1",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "net_fire"
+        },
+        {
+          "file": "net_fire_2",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "net_fire"
+        },
+        {
+          "file": "net_fire_3",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "net_fire"
+        }
+      ],
+      "id": "S15",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 16,
+      "titre": "Animation de tir : catapult et herbicide",
+      "style": "defense",
+      "items": [
+        {
+          "file": "catapult_fire_0",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "catapult_fire"
+        },
+        {
+          "file": "catapult_fire_1",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "catapult_fire"
+        },
+        {
+          "file": "catapult_fire_2",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "catapult_fire"
+        },
+        {
+          "file": "catapult_fire_3",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "catapult_fire"
+        },
+        {
+          "file": "herbicide_fire_0",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "herbicide_fire"
+        },
+        {
+          "file": "herbicide_fire_1",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "herbicide_fire"
+        },
+        {
+          "file": "herbicide_fire_2",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "herbicide_fire"
+        },
+        {
+          "file": "herbicide_fire_3",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "herbicide_fire"
+        }
+      ],
+      "id": "S16",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 17,
+      "titre": "Reprise marche (mouvement plus ample) : snail et mole",
+      "style": "enemy",
+      "items": [
+        {
+          "file": "snail_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "snail_walk"
+        },
+        {
+          "file": "snail_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "snail_walk"
+        },
+        {
+          "file": "snail_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "snail_walk"
+        },
+        {
+          "file": "snail_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "snail_walk"
+        },
+        {
+          "file": "mole_walk_0",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "mole_walk"
+        },
+        {
+          "file": "mole_walk_1",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "mole_walk"
+        },
+        {
+          "file": "mole_walk_2",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "mole_walk"
+        },
+        {
+          "file": "mole_walk_3",
+          "dir": "Anim/Enemies",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "mole_walk"
+        }
+      ],
+      "id": "S17",
+      "cols": 3,
+      "rows": 3
+    },
+    {
+      "phase": 18,
+      "titre": "Reprise tir (mouvement plus ample) : sprinkler",
+      "style": "defense",
+      "items": [
+        {
+          "file": "sprinkler_fire_0",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "sprinkler_fire"
+        },
+        {
+          "file": "sprinkler_fire_1",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "sprinkler_fire"
+        },
+        {
+          "file": "sprinkler_fire_2",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "sprinkler_fire"
+        },
+        {
+          "file": "sprinkler_fire_3",
+          "dir": "Anim/Defenses",
+          "w": 512,
+          "h": 512,
+          "stretch": false,
+          "clip": "sprinkler_fire"
+        }
+      ],
+      "id": "S18",
       "cols": 3,
       "rows": 3
     }

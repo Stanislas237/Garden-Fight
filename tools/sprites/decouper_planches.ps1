@@ -5,7 +5,11 @@
 .DESCRIPTION
   Lit le manifeste planches.json, découpe la planche indiquée selon sa grille,
   retire le fond magenta, recadre chaque sprite et l'écrit dans :
-  Assets/Art/Sprites/<dossier>/<nom>.png
+  Assets/Art/Resources/Sprites/<dossier>/<nom>.png
+
+  Propriétés facultatives d'un item de planches.json :
+    stretch : true  -> le contenu est étiré sur toute la case (tuiles de terrain sans marge)
+    clip    : "nom" -> les cases de même clip (cadres d'une animation) partagent le même recadrage
 
   Compatible Windows PowerShell 5.1. Aucune opération réseau, aucun accès Git.
 
@@ -99,7 +103,8 @@ public static class SpriteCutter
         int w, int h,
         bool stretch,
         int tol,
-        int kr, int kg, int kb)
+        int kr, int kg, int kb,
+        int[] forced)
     {
         if (cw <= 0 || ch <= 0 || w <= 0 || h <= 0)
             throw new ArgumentException("Dimensions de case ou de sortie invalides.");
@@ -179,6 +184,16 @@ public static class SpriteCutter
             cell.UnlockBits(d);
         }
 
+        // Animation : tous les cadres d'un même "clip" partagent le même rectangle de recadrage
+        // (calculé par Bounds), pour conserver échelle et point d'ancrage d'un cadre à l'autre.
+        if (forced != null)
+        {
+            minX = forced[0];
+            minY = forced[1];
+            maxX = forced[2];
+            maxY = forced[3];
+        }
+
         if (maxX < minX || maxY < minY)
         {
             cell.Dispose();
@@ -241,6 +256,46 @@ public static class SpriteCutter
         {
             cell.Dispose();
         }
+    }
+
+    // Rectangle englobant (minX, minY, maxX, maxY) des pixels visibles d'une case, ou null si elle est vide.
+    public static int[] Bounds(
+        Bitmap src,
+        int cx, int cy, int cw, int ch,
+        int tol,
+        int kr, int kg, int kb)
+    {
+        double soft = 45.0;
+        int minX = cw, minY = ch, maxX = -1, maxY = -1;
+
+        for (int y = 0; y < ch; y++)
+        {
+            for (int x = 0; x < cw; x++)
+            {
+                Color p = src.GetPixel(cx + x, cy + y);
+                double dr = p.R - kr;
+                double dg = p.G - kg;
+                double db = p.B - kb;
+                double dist = Math.Sqrt(dr * dr + dg * dg + db * db);
+
+                double a;
+                if (tol < 0) a = 255;
+                else if (dist <= tol) a = 0;
+                else if (dist >= tol + soft) a = 255;
+                else a = 255.0 * (dist - tol) / soft;
+
+                if (a > 24)
+                {
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                }
+            }
+        }
+
+        if (maxX < minX || maxY < minY) return null;
+        return new int[] { minX, minY, maxX, maxY };
     }
 
     // Estime la couleur du fond avec la moyenne des quatre coins (carrés de 8 px).
@@ -352,6 +407,31 @@ try {
     $ecrits = 0
     $items = @($fichePlanche.items)
 
+    # Animations : les cases partageant la même propriété "clip" sont recadrées avec UN SEUL rectangle
+    # (union des rectangles visibles), donc même échelle et même ancrage sur tous les cadres.
+    $unions = @{}
+    for ($j = 0; $j -lt $items.Count; $j++) {
+        $it = $items[$j]
+        if ([string]::IsNullOrWhiteSpace([string]$it.file)) { continue }
+        if ([string]::IsNullOrWhiteSpace([string]$it.clip)) { continue }
+        $cj = $j % $cols
+        $lj = [int][math]::Floor($j / $cols)
+        if ($lj -ge $rows) { continue }
+        $b = [SpriteCutter]::Bounds($src, ($cj * $cw), ($lj * $ch), $cw, $ch, $toleranceEffective, $fond[0], $fond[1], $fond[2])
+        if ($null -eq $b) { continue }
+        $k = [string]$it.clip
+        if (-not $unions.ContainsKey($k)) {
+            $unions[$k] = @($b[0], $b[1], $b[2], $b[3])
+        }
+        else {
+            $u = $unions[$k]
+            $unions[$k] = @(
+                [math]::Min($u[0], $b[0]), [math]::Min($u[1], $b[1]),
+                [math]::Max($u[2], $b[2]), [math]::Max($u[3], $b[3])
+            )
+        }
+    }
+
     for ($i = 0; $i -lt $items.Count; $i++) {
         $item = $items[$i]
 
@@ -375,6 +455,11 @@ try {
             continue
         }
 
+        $forced = $null
+        if ((-not [string]::IsNullOrWhiteSpace([string]$item.clip)) -and $unions.ContainsKey([string]$item.clip)) {
+            $forced = [int[]]$unions[[string]$item.clip]
+        }
+
         $bmp = [SpriteCutter]::Cut(
             $src,
             ($col * $cw),
@@ -387,7 +472,8 @@ try {
             $toleranceEffective,
             $fond[0],
             $fond[1],
-            $fond[2]
+            $fond[2],
+            $forced
         )
 
         if ($null -eq $bmp) {

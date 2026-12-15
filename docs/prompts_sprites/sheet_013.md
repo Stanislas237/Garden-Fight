@@ -22,6 +22,6 @@ texte, lettres, chiffres, grille visible, bordures, ombre portee au sol, degrade
 
 ## Apres generation
 1. Verifier : 8 dessins, 4 cadres coherents par groupe, cellule 9 vide.
-2. `python tools/sprites/extract_spritesheet.py docs/prompts_sprites/sheet_013.json chemin/sheet_013.png`
-3. Les PNG arrivent dans `Assets/Art/Resources/Sprites/anim/defenses/<id>_fire_<n>.png` (n = 0 a 3).
+2. `.\tools\sprites\decouper_planches.ps1 -Planche .\tools\sprites\sheet_013.png -Id S13`
+3. Les PNG arrivent dans `Assets/Art/Resources/Sprites/<dossier>/` (voir `tools/sprites/planches.json`, planche S13).
 4. Import Unity : voir `GUIDE_IMPORT_SPRITES.md` (PPU 512).
