@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Garden Fight — HUD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+.root{position:relative;width:1560px;height:720px;overflow:hidden;font-family:Fredoka,'Trebuchet MS',sans-serif;color:#4a3b2a;background:radial-gradient(ellipse at 50% 40%,#3b6a4b 0%,#244a35 55%,#14291e 100%)}
+.s{display:block;flex:none;width:var(--w);height:var(--w);background:url(/_blob/5016ddd9ec089ad262d11d7c930986dd) no-repeat;background-size:calc(var(--w)*8) calc(var(--w)*4);background-position:calc(var(--w)*var(--c)*-1) calc(var(--w)*var(--r)*-1)}
+.aphid{--c:0;--r:0}.ant{--c:1;--r:0}.beetle{--c:2;--r:0}.crow{--c:4;--r:0}.snail{--c:5;--r:0}.wasp{--c:6;--r:0}.moth{--c:1;--r:3}.queen{--c:2;--r:3}.grass{--c:0;--r:3}
+.scarecrow{--c:0;--r:1}.sprinkler{--c:1;--r:1}.sprayer{--c:2;--r:1}.pellets{--c:3;--r:1}.tractor{--c:4;--r:1}.net{--c:5;--r:1}.catapult{--c:6;--r:1}.herbicide{--c:7;--r:1}
+.seed{--c:0;--r:2}.life{--c:1;--r:2}.flag{--c:2;--r:2}.pause{--c:3;--r:2}.speed{--c:4;--r:2}.bell{--c:5;--r:2}.pot{--c:3;--r:3}
+.pill{display:flex;align-items:center;gap:8px;height:54px;padding:0 22px 0 6px;background:linear-gradient(#fdf6df,#ecdeb0);border:3px solid #4a3b2a;border-radius:999px;box-shadow:0 4px 0 #2a1f14,inset 0 2px 0 #fff9;font-weight:700;font-size:30px}
+.pill small{font-size:17px;font-weight:500;color:#6b5a44;margin-left:-4px}
+.rbtn{width:60px;height:60px;border-radius:50%;border:3px solid #4a3b2a;background:linear-gradient(#fdf6df,#ecdeb0);box-shadow:0 4px 0 #2a1f14,inset 0 2px 0 #fff9;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;gap:0;padding:0}
+.panel{background:linear-gradient(#fbf3da,#efe2b8);border:4px solid #4a3b2a;border-radius:24px;box-shadow:0 6px 0 #2a1f14,inset 0 0 0 3px #fffa,0 16px 28px #0007}
+.bar{height:14px;border-radius:7px;background:#d6c58c;border:2px solid #4a3b2a;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(#c6e37c,#6fa83c)}
+.pips{display:flex;gap:6px;width:100%}.pip{flex:1;height:16px;border-radius:8px;background:#17301f;border:2px solid #4a3b2a}.pip.on{background:linear-gradient(#ffe88a,#f2cc40)}
+.bd{box-sizing:content-box;position:absolute;left:355px;top:72px;width:840px;height:490px;border:5px solid #4a3b2a;border-radius:18px;overflow:hidden;box-shadow:0 8px 0 #2a1f14,0 22px 40px #000a;background:url(/_blob/d9869fb338e61ead1b00cf13889115d1) center/100% 100%}
+.bd>*{position:absolute}
+.d,.e,.pot{filter:drop-shadow(0 5px 3px #0006)}
+.hp{width:44px;height:9px;border:2px solid #2a1f14;border-radius:5px;background:#2a1f14;overflow:hidden}.hp i{display:block;height:100%}
+.ring{border:3px dashed #fffc;border-radius:50%;background:radial-gradient(#fff3,#fff1 70%,#fff0)}
+.ring.g{border-color:#8de06b;background:radial-gradient(#8de06b22,#8de06b11)}.ring.b{border-color:#6ec6ff;background:radial-gradient(#6ec6ff22,#6ec6ff0d)}
+.cell{width:70px;height:70px;border:3px solid #8de06b;border-radius:10px;background:#8de06b44;box-shadow:0 0 18px #8de06b}
+.ok{left:243px;top:108px;padding:3px 12px;border-radius:999px;background:#2c6b3a;border:2px solid #4a3b2a;color:#f5ebcc;font-weight:600;font-size:15px;white-space:nowrap}
+.splash{width:130px;height:130px;border-radius:50%;background:radial-gradient(#ffb04a99,#ff7a2a55 60%,#ff7a2a00);border:3px solid #ff9b3d}
+.slowring{width:60px;height:24px;border-radius:50%;background:#6ec6ff66;border:2px solid #6ec6ff}
+.sh{width:50px;height:16px;border-radius:50%;background:#0004;filter:blur(3px)}
+.tr{height:5px;border-radius:3px;background:linear-gradient(90deg,#fff6b0,#f2cc40);box-shadow:0 0 10px #f2cc40;transform-origin:0 50%}
+.dmg{font-weight:700;font-size:26px;color:#fff;-webkit-text-stroke:5px #4a3b2a;paint-order:stroke fill;text-shadow:0 3px 0 #2a1f14}.dmg.gold{color:#f2cc40}
+.tray{position:absolute;left:0;right:0;bottom:0;height:146px;padding:10px 24px 22px;display:flex;gap:12px;background:linear-gradient(#2e5240,#17301f);border-top:5px solid #4a3b2a;box-shadow:0 -10px 24px #0006}
+.card{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 6px 0;border-radius:18px;border:4px solid #4a3b2a;background:linear-gradient(#fbf3da,#e9d9a8);box-shadow:0 5px 0 #2a1f14,inset 0 0 0 2px #fff9}
+.card b{font-size:18px;line-height:1.1;margin-top:-4px}.card em{font-style:normal;font-size:13px;color:#6b5a44;line-height:1.2}
+.cost{position:absolute;bottom:-14px;display:flex;align-items:center;gap:2px;padding:0 12px 0 2px;height:34px;border-radius:999px;background:#2a4d38;border:3px solid #4a3b2a;color:#fbf3da;font-weight:700;font-size:21px}
+.card.sel{transform:translateY(-12px);border-color:#f2cc40;background:linear-gradient(#fff4bf,#f7dc78);box-shadow:0 0 0 4px #4a3b2a,0 0 26px #f2cc40,0 5px 0 #2a1f14}
+.card.dim{filter:grayscale(.75) brightness(.9);opacity:.8}.card.dim .cost{background:#7a4a3e;color:#ffe3dc}
+.st{display:flex;justify-content:space-between;font-size:17px;margin-top:10px}.st span{color:#6b5a44}
+.chip{display:inline-block;padding:2px 12px;border-radius:999px;background:#9db78f;border:2px solid #4a3b2a;font-size:15px;font-weight:600;color:#17301f;margin-right:6px}
+.wr{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:#f5ebcc99;margin-top:8px}.wr b{display:block;font-size:19px}.wr em{font-style:normal;font-size:15px;color:#6b5a44}
+.go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:100px;margin-top:16px;border-radius:26px;border:4px solid #4a3b2a;background:linear-gradient(#ffe27a,#f2cc40 55%,#dba91d);box-shadow:0 7px 0 #2a1f14,inset 0 3px 0 #fff9,0 0 28px #f2cc4066;font-weight:700;font-size:28px;line-height:1}
+.go small{display:block;font-size:15px;font-weight:500;margin-top:5px;color:#5a4528}
+</style>
+</helmet>
+<div class="root">
+<div style="position:absolute;left:24px;right:24px;top:10px;height:70px;display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;gap:14px"><div class="pill"><div class="s seed" style="--w:50px"></div>135</div><div class="pill"><div class="s life" style="--w:50px"></div>17<small>/ 20</small></div></div>
+<div style="width:520px;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:2px"><div style="display:flex;align-items:center;gap:8px;color:#f5ebcc;font-weight:700;font-size:26px;text-shadow:0 3px 0 #17301f"><div class="s flag" style="--w:40px"></div>VAGUE 6 / 10<span style="font-weight:500;font-size:18px;color:#cfe3b8">· Carapaces</span></div><div class="pips"><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip" style="background:linear-gradient(90deg,#f2cc40 55%,#17301f 55%)"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div></div>
+<div style="display:flex;gap:14px"><button class="rbtn" aria-label="Vitesse x2"><div class="s speed" style="--w:34px"></div><span style="margin-left:-2px">x2</span></button><button class="rbtn" aria-label="Pause"><div class="s pause" style="--w:38px"></div></button></div>
+</div>
+<div class="panel" style="position:absolute;left:24px;top:76px;width:318px;height:490px;padding:16px 18px">
+<div style="display:flex;align-items:center;gap:12px"><div style="width:96px;height:96px;border-radius:50%;background:radial-gradient(#fff4bf,#f2cc40);border:4px solid #4a3b2a;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 0 #0002"><div class="s scarecrow" style="--w:84px"></div></div><div><div style="font-size:27px;font-weight:700;line-height:1">Épouvantail</div><div style="margin-top:8px"><span class="chip">Cible unique</span></div></div></div>
+<p style="margin:12px 0 4px;font-size:17px;line-height:1.3;color:#5a4a36">Polyvalent : touche les nuisibles du sol comme ceux de l'air.</p>
+<div class="st"><span>Dégâts</span><b>5</b></div><div class="bar"><i style="width:25%"></i></div><div class="st"><span>Cadence</span><b>1,5 / s</b></div><div class="bar"><i style="width:38%"></i></div><div class="st"><span>Portée</span><b>2,5 cases</b></div><div class="bar"><i style="width:50%"></i></div>
+<div style="margin-top:14px;font-size:16px"><span class="chip">Sol</span><span class="chip">Air</span><span class="chip" style="background:#f2cc40">Priorité : premier</span></div>
+<div style="position:absolute;left:18px;right:18px;bottom:16px;padding:10px 12px;border-radius:14px;background:#2a4d3822;border:2px dashed #4a3b2a88;font-size:16px;text-align:center;color:#3c5a40;font-weight:600">Touchez une case libre pour le poser</div>
+</div>
+<div class="bd"><div class="ring" style="left:140px;top:0;width:350px;height:350px"></div><div class="cell" style="left:280px;top:140px"></div><div class="ring g" style="left:210px;top:210px;width:210px;height:210px"></div><div class="ring b" style="left:315px;top:245px;width:280px;height:280px"></div><div class="splash" style="left:465px;top:255px"></div><div class="s d scarecrow" style="--w:100px;left:55px;top:259px;"></div><div class="s d tractor" style="--w:100px;left:265px;top:259px;"></div><div class="s d catapult" style="--w:100px;left:405px;top:119px;"></div><div class="s d net" style="--w:100px;left:545px;top:189px;"></div><div class="s d pellets" style="--w:100px;left:265px;top:399px;"></div><div class="s d sprinkler" style="--w:100px;left:545px;top:329px;"></div><div class="s d scarecrow" style="--w:100px;left:265px;top:119px;opacity:.62;filter:saturate(1.2)"></div><div class="ok">Poser ici · 50</div><div class="sh" style="left:577px;top:134px"></div><div class="sh" style="left:642px;top:120px"></div><div class="slowring" style="left:425px;top:365px"></div><div class="s e ant" style="--w:84px;left:63px;top:197px;"></div><div class="hp" style="left:83px;top:195px"><i style="width:100%;background:#7bd34a"></i></div><div class="s e ant" style="--w:84px;left:148px;top:197px;"></div><div class="hp" style="left:168px;top:195px"><i style="width:55%;background:#f2cc40"></i></div><div class="s e beetle" style="--w:84px;left:203px;top:267px;"></div><div class="hp" style="left:223px;top:265px"><i style="width:60%;background:#f2cc40"></i></div><div class="s e beetle" style="--w:84px;left:413px;top:337px;"></div><div class="hp" style="left:433px;top:335px"><i style="width:100%;background:#7bd34a"></i></div><div class="s e ant" style="--w:84px;left:483px;top:267px;"></div><div class="hp" style="left:503px;top:265px"><i style="width:35%;background:#e8643c"></i></div><div class="s e wasp" style="--w:84px;left:558px;top:64px;"></div><div class="hp" style="left:578px;top:60px"><i style="width:100%;background:#7bd34a"></i></div><div class="s e wasp" style="--w:84px;left:623px;top:50px;"></div><div class="hp" style="left:643px;top:46px"><i style="width:70%;background:#7bd34a"></i></div><div class="tr" style="left:105px;top:315px;width:110px;transform:rotate(-39.5deg)"></div><div class="s pot" style="--w:44px;left:468px;top:216px;transform:rotate(25deg);filter:drop-shadow(0 4px 3px #0005)"></div><div class="dmg" style="left:204px;top:190px">5</div><div class="dmg gold" style="left:92px;top:196px">+3</div><div class="dmg" style="left:540px;top:262px;font-size:30px">16</div></div>
+<div style="position:absolute;left:1218px;top:76px;width:318px">
+<div class="panel" style="padding:14px 16px 16px;height:322px"><div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px"><div class="s flag" style="--w:34px"></div>Prochaine vague</div><div style="font-size:16px;color:#6b5a44;margin-top:2px">7 · Reines et escargots</div><div class="wr"><div class="s queen" style="--w:56px"></div><div><b>4 × Reine puceron</b><em>PV 157 · libère 4 pucerons</em></div></div><div class="wr"><div class="s snail" style="--w:56px"></div><div><b>5 × Escargot</b><em>PV 141 · armure 40 %</em></div></div><div class="wr"><div class="s grass" style="--w:56px"></div><div><b>12 × Sauterelle</b><em>PV 22 · très rapide</em></div></div><div style="margin-top:10px;font-size:15px;display:flex;justify-content:space-between"><span>Danger</span><b style="color:#c2573a;letter-spacing:2px">●●●○○</b></div></div>
+<button class="go"><div class="s bell" style="--w:64px"></div><div style="text-align:left">Lancer la vague<small>ou attendre 8 s</small></div></button>
+</div>
+<div class="tray"><button class="card sel" aria-label="Épouvantail, 50 graines"><div class="s scarecrow" style="--w:74px"></div><b>Épouvantail</b><em>Polyvalent</em><span class="cost"><div class="s seed" style="--w:30px"></div>50</span></button><button class="card" aria-label="Arroseur, 60 graines"><div class="s sprinkler" style="--w:74px"></div><b>Arroseur</b><em>Contrôle</em><span class="cost"><div class="s seed" style="--w:30px"></div>60</span></button><button class="card dim" aria-label="Pulvérisateur, 100 graines"><div class="s sprayer" style="--w:74px"></div><b>Pulvérisateur</b><em>Zone · sol</em><span class="cost"><div class="s seed" style="--w:30px"></div>100</span></button><button class="card" aria-label="Granulés, 40 graines"><div class="s pellets" style="--w:74px"></div><b>Granulés</b><em>Perce-armure</em><span class="cost"><div class="s seed" style="--w:30px"></div>40</span></button><button class="card dim" aria-label="Tracteur, 150 graines"><div class="s tractor" style="--w:74px"></div><b>Tracteur</b><em>Aura · sol</em><span class="cost"><div class="s seed" style="--w:30px"></div>150</span></button><button class="card" aria-label="Filet, 80 graines"><div class="s net" style="--w:74px"></div><b>Filet</b><em>Anti-air</em><span class="cost"><div class="s seed" style="--w:30px"></div>80</span></button><button class="card dim" aria-label="Catapulte, 140 graines"><div class="s catapult" style="--w:74px"></div><b>Catapulte</b><em>Zone · portée</em><span class="cost"><div class="s seed" style="--w:30px"></div>140</span></button><button class="card dim" aria-label="Désherbant, 170 graines"><div class="s herbicide" style="--w:74px"></div><b>Désherbant</b><em>Tir lourd</em><span class="cost"><div class="s seed" style="--w:30px"></div>170</span></button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1560,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
