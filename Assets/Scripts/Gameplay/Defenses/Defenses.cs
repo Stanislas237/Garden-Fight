@@ -132,7 +132,7 @@ namespace GardenFight.Gameplay.Defenses
             float applied = e.TakeDamage(d.Def.Damage, d.Def.ArmorPierce);
             d.Stats.Damage += applied; d.Stats.Hits++;
             if (d.Def.SlowFactor > 0f) e.ApplySlow(d.Def.SlowFactor, d.Def.SlowDuration, d.Index);
-            _events.Publish(new DamageDealt(d.Index, e.WaveIndex, applied));
+            _events.Publish(new DamageDealt(d.Index, e.WaveIndex, applied, e.Position));
             if (wasAlive && e.Hp <= 0f) { e.KilledBy = d.Index; d.Stats.Kills++; }
         }
     }

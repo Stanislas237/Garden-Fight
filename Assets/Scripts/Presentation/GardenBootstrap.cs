@@ -3,6 +3,7 @@ using System.IO;
 using GardenFight.Configuration;
 using GardenFight.Core;
 using GardenFight.Gameplay;
+using GardenFight.Gameplay.Defenses;
 using GardenFight.Telemetry;
 using GardenFight.UI;
 using GardenFight.Utilities;
@@ -16,10 +17,6 @@ namespace GardenFight.Runtime
     {
         [SerializeField] private GameDataSet dataSet;
 
-        private const float ViewPadding = 0.6f; // VISUAL: marge horizontale autour du terrain (cases)
-        private const float TopFrac = 0.09f, BottomFrac = 0.16f, VMargin = 0.02f; // VISUAL: fractions d'écran réservées au HUD
-        private const float SideBand = 3f; // VISUAL: cases réservées à gauche pour le panneau d'infos
-
         private RuntimeDataService _data;
         private BattleWorld _world;
         private GameSession _session;
@@ -29,47 +26,57 @@ namespace GardenFight.Runtime
         private TelemetryRecorder _telemetry;
         private string _fatal;
         private int _seed;
+        private Cell? _ghostCell;
+        private int _screenW, _screenH;
 
         private void Start()
         {
             _data = new RuntimeDataService(dataSet);
             if (!_data.InitialLoad(out _fatal)) { Debug.LogError(_fatal); return; }
-            SetupCamera(_data.Data.Terrain.Width, _data.Data.Terrain.Height);
+            _cam = Camera.main;
+            if (_cam == null) { var go = new GameObject("Main Camera") { tag = "MainCamera" }; _cam = go.AddComponent<Camera>(); go.AddComponent<AudioListener>(); }
+            _cam.orthographic = true; _cam.clearFlags = CameraClearFlags.SolidColor; _cam.backgroundColor = Pal.Forest;
             _seed = Environment.TickCount;
             _world = new BattleWorld(_data.Data, new BattleOptions { Seed = _seed });
             _session = new GameSession(_world);
             _board = new BoardView(new GameObject("Board").transform, _world);
-            _ui = new GardenUi(_session, () => SceneManager.LoadScene("Garden"), () => SceneManager.LoadScene("MainMenu"));
-            _ui.OnDefenseSelected = id => _board.ShowRange(id == null ? null : _data.Data.GetDefense(id), new Vec2(-100, -100));
+            _ui = new GardenUi(_session, _cam, () => SceneManager.LoadScene("Garden"), () => SceneManager.LoadScene("MainMenu"));
+            _ui.OnDefenseSelected = id => { ClearGhost(); };
             if (_data.Data.Settings.TelemetryEnabled)
             {
                 _telemetry = new TelemetryRecorder(_world, DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + (_seed & 0xFFFF).ToString("x4"));
                 _world.Events.Subscribe<GameEnded>(WriteTelemetry);
             }
+            LayoutBoard();
         }
 
-        private void SetupCamera(int w, int h)
-        {
-            _cam = Camera.main;
-            if (_cam == null) { var go = new GameObject("Main Camera") { tag = "MainCamera" }; _cam = go.AddComponent<Camera>(); go.AddComponent<AudioListener>(); }
-            _cam.orthographic = true; _cam.clearFlags = CameraClearFlags.SolidColor; _cam.backgroundColor = UiKit.Deep;
-            float aspect = Mathf.Max(0.1f, (float)Screen.width / Screen.height);
-            float needH = h * 0.5f / (1f - TopFrac - BottomFrac - VMargin), needW = (w + SideBand + ViewPadding) * 0.5f / aspect;
-            float size = Mathf.Max(needH, needW);
-            _cam.orthographicSize = size;
-            _cam.transform.position = new Vector3((w - SideBand) * 0.5f, h * 0.5f - (BottomFrac - TopFrac) * size, -10f);
-        }
+        private void LayoutBoard() { _screenW = Screen.width; _screenH = Screen.height; _board.Layout(_cam, GardenUi.BoardRegion()); }
 
         private void Update()
         {
             if (_world == null) return;
+            if (Screen.width != _screenW || Screen.height != _screenH) LayoutBoard();
             if (PointerInput.ReloadKeyPressed()) _ui.Toast(_data.Reload());
             if (PointerInput.Pressed(out var pos) && !_ui.IsBlocked(pos)) HandleTap(_cam.ScreenToWorldPoint(pos));
             _session.Update(Time.unscaledDeltaTime);
+            UpdateGhost();
             _board.Sync(Time.unscaledDeltaTime);
             _ui.Refresh(Time.unscaledDeltaTime);
         }
 
+        private void ClearGhost() { _ghostCell = null; if (_board != null) _board.HideGhost(); if (_ui != null) _ui.SetGhostLabel(null, "", true); }
+
+        private void UpdateGhost()
+        {
+            if (!_ghostCell.HasValue || _session.SelectedDefenseId == null) return;
+            var def = _data.Data.GetDefense(_session.SelectedDefenseId);
+            bool ok = _world.Wallet.CanAfford(def.Cost);
+            _board.ShowGhost(def, _ghostCell.Value, ok);
+            var c = _ghostCell.Value;
+            _ui.SetGhostLabel(new Vec2(c.X + 0.5f, c.Y + 1.15f), ok ? "Poser ici · " + def.Cost : "Graines insuffisantes", ok);
+        }
+
+        /// <summary>Pose en deux touches : un premier toucher place le fantôme, un second sur la même case confirme (évite les erreurs au doigt).</summary>
         private void HandleTap(Vector3 world)
         {
             var wp = new Vec2(world.x, world.y);
@@ -77,19 +84,26 @@ namespace GardenFight.Runtime
                 if (Vec2.SqrDistance(e.Position, wp) <= e.Def.Size * e.Def.Size) { _ui.ShowEnemy(e.Def); return; }
             var cell = new Cell(Mathf.FloorToInt(world.x), Mathf.FloorToInt(world.y));
             foreach (var d in _world.Defenses)
-                if (d.Cell.Equals(cell)) { _ui.ShowDefense(d.Def); _board.ShowRange(d.Def, d.Position); return; }
+                if (d.Cell.Equals(cell)) { ClearGhost(); _ui.ShowDefense(d.Def); _board.ShowRange(d.Def, d.Position); return; }
             if (_session.SelectedDefenseId == null) return;
-            var res = _world.TryPlaceDefense(_session.SelectedDefenseId, cell);
-            if (res != Gameplay.Defenses.PlacementResult.Ok) _ui.Toast(Describe(res));
+            if (_ghostCell.HasValue && _ghostCell.Value.Equals(cell))
+            {
+                var res = _world.TryPlaceDefense(_session.SelectedDefenseId, cell);
+                if (res == PlacementResult.Ok) ClearGhost(); else _ui.Toast(Describe(res));
+                return;
+            }
+            if (!_world.Grid.IsInside(cell) || !_world.Grid.IsBuildable(cell)) { _ui.Toast("Case non constructible."); return; }
+            if (_world.Grid.IsOccupied(cell)) { _ui.Toast("Case déjà occupée."); return; }
+            _ghostCell = cell;
         }
 
-        private static string Describe(Gameplay.Defenses.PlacementResult r)
+        private static string Describe(PlacementResult r)
         {
             switch (r)
             {
-                case Gameplay.Defenses.PlacementResult.NotEnoughSeeds: return "Pas assez de graines.";
-                case Gameplay.Defenses.PlacementResult.NotBuildable: return "Case non constructible.";
-                case Gameplay.Defenses.PlacementResult.Occupied: return "Case déjà occupée.";
+                case PlacementResult.NotEnoughSeeds: return "Pas assez de graines.";
+                case PlacementResult.NotBuildable: return "Case non constructible.";
+                case PlacementResult.Occupied: return "Case déjà occupée.";
                 default: return "Placement impossible.";
             }
         }
