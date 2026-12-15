@@ -25,6 +25,26 @@ namespace GardenFight.Utilities
 
         /// <summary>Sprite final s'il existe dans Resources/Sprites/{category}/{id}, sinon null (le provisoire sera utilisé).</summary>
         public static Sprite Final(string category, string id) => Resources.Load<Sprite>("Sprites/" + category + "/" + id);
+
+        private const int MaxFrames = 16; // TECH: garde-fou de lecture
+        private static readonly System.Collections.Generic.Dictionary<string, Sprite[]> FrameCache = new System.Collections.Generic.Dictionary<string, Sprite[]>();
+
+        /// <summary>Cadres d'une animation : Resources/Sprites/Anim/{category}/{clip}_0, _1, _2… (tableau vide si absents). Casse des dossiers = casse du dépôt (Android est sensible à la casse).</summary>
+        public static Sprite[] Frames(string category, string clip)
+        {
+            string key = category + "/" + clip;
+            if (FrameCache.TryGetValue(key, out var cached)) return cached;
+            var list = new System.Collections.Generic.List<Sprite>();
+            for (int i = 0; i < MaxFrames; i++)
+            {
+                var s = Resources.Load<Sprite>("Sprites/Anim/" + category + "/" + clip + "_" + i);
+                if (s == null) break;
+                list.Add(s);
+            }
+            var arr = list.ToArray();
+            FrameCache[key] = arr;
+            return arr;
+        }
     }
 
     public static class ColorUtil

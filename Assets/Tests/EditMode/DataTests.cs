@@ -44,6 +44,24 @@ namespace GardenFight.Tests
         }
 
         [Test]
+        public void SpriteOrientation_IsReadFromCsv_DefaultsWhenColumnsAbsent_AndRejectsBadValue()
+        {
+            var d = TestSupport.LoadValid();
+            Assert.AreEqual(SpriteOrient.Flip, d.GetEnemy("snail").SpriteOrient);
+            Assert.AreEqual(180f, d.GetEnemy("aphid").SpriteFacingDeg, 0.001);
+            var bad = TestSupport.LoadFiles();
+            bad.Files["nuisibles.csv"] = bad.Files["nuisibles.csv"].Replace(";Flip;", ";Spin;");
+            Assert.IsTrue(DesignerDataLoader.Load(bad).Report.HasCode("CSV_BAD_ENUM"));
+            var legacy = TestSupport.LoadFiles();   // fichier sans les deux colonnes : valeurs par défaut, pas d'erreur
+            var lines = legacy.Files["nuisibles.csv"].Replace("\r\n", "\n").Split('\n');
+            for (int i = 0; i < lines.Length; i++) if (lines[i].Length > 0 && !lines[i].TrimStart('\uFEFF').StartsWith("#")) { var c = lines[i].Split(';'); lines[i] = string.Join(";", c, 0, c.Length - 2); }
+            legacy.Files["nuisibles.csv"] = string.Join("\n", lines);
+            var r = DesignerDataLoader.Load(legacy);
+            Assert.IsFalse(r.Report.HasErrors, r.Report.ToText());
+            Assert.AreEqual(SpriteOrient.Rotate, r.Data.GetEnemy("snail").SpriteOrient);
+        }
+
+        [Test]
         public void Json_RoundTrip_AndSyntaxError()
         {
             var o = (Dictionary<string, object>)MiniJson.Parse("{\"a\":[1,2.5,{\"b\":\"x\\ny\"}],\"c\":true,\"d\":null}");

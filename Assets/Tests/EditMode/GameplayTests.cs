@@ -36,6 +36,21 @@ namespace GardenFight.Tests
         }
 
         [Test]
+        public void PathDirection_FollowsSegments_AndDamageEventCarriesPosition()
+        {
+            var w = new BattleWorld(TestSupport.LoadValid(), new BattleOptions());
+            Assert.AreEqual(1f, w.Path.DirectionAt(0f).X, 0.001);                    // départ : vers la droite
+            var turn = w.Path.DirectionAt(3.2f);                                       // 2e segment : vers le bas (y décroissant)
+            Assert.AreEqual(0f, turn.X, 0.001); Assert.AreEqual(-1f, turn.Y, 0.001);
+            Assert.AreEqual(1f, w.Path.DirectionAt(w.Path.Length + 5f).X, 0.001);    // après la fin : dernier segment (vers la droite)
+            var d = Mini(1000, 0.5f, 0); var w2 = new BattleWorld(d, new BattleOptions { ForceAutoStart = true });
+            w2.TryPlaceDefense("scarecrow", new Cell(0, 4));
+            Vec2? seen = null; w2.Events.Subscribe<DamageDealt>(e => seen = e.Position);
+            for (int i = 0; i < 300 && !seen.HasValue; i++) w2.Tick();
+            Assert.IsTrue(seen.HasValue); Assert.Greater(seen.Value.X, 0f);
+        }
+
+        [Test]
         public void Economy_SpendAndEarn_AreConsistent()
         {
             var w = new BattleWorld(TestSupport.LoadValid(), new BattleOptions());

@@ -37,6 +37,19 @@ namespace GardenFight.Gameplay.Pathfinding
             }
         }
 
+        /// <summary>Direction unitaire de déplacement au point d'abscisse <paramref name="distance"/>.</summary>
+        public Vec2 DirectionAt(float distance)
+        {
+            for (int i = 1; i < _points.Length; i++)
+            {
+                if (distance > _cumulative[i] && i < _points.Length - 1) continue;
+                var d = _points[i] - _points[i - 1];
+                float m = d.Magnitude;
+                return m > 0f ? d * (1f / m) : new Vec2(1f, 0f);
+            }
+            return new Vec2(1f, 0f);
+        }
+
         public Vec2 PositionAt(float distance)
         {
             if (distance <= 0f) return _points[0];

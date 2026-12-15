@@ -169,6 +169,12 @@ namespace GardenFight.Data
             return fallback;
         }
 
+        /// <summary>Énumération facultative : cellule vide = valeur par défaut, sans erreur.</summary>
+        public T EnumOptional<T>(CsvRow row, string col, T fallback) where T : struct
+        {
+            return Raw(row, col).Length == 0 ? fallback : Enum(row, col, fallback);
+        }
+
         public T Enum<T>(CsvRow row, string col, T fallback) where T : struct
         {
             string v = Raw(row, col);

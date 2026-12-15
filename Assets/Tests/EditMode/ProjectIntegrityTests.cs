@@ -21,6 +21,7 @@ namespace GardenFight.Tests
             foreach (var f in Directory.GetFiles(Path.Combine(TestSupport.Root, "Assets"), "*.*", SearchOption.AllDirectories))
             {
                 if (!(f.EndsWith(".unity") || f.EndsWith(".asset") || f.EndsWith(".prefab"))) continue;
+                if (f.Replace('\\', '/').Contains("/TextMesh Pro/")) continue; // ressources importées depuis le paquet TMP (GUID du paquet, pas de .meta dans Assets)
                 foreach (Match m in Regex.Matches(File.ReadAllText(f), @"guid: ([0-9a-f]{32}), type: [23]"))
                 { checkedRefs++; Assert.IsTrue(known.Contains(m.Groups[1].Value), f + " référence un GUID inconnu " + m.Groups[1].Value); }
             }

@@ -18,6 +18,8 @@ Dossier `donnees/`. Éditer avec Excel/LibreOffice (enregistrer en **CSV UTF-8**
 | spawn_on_death_id / _count | non | nuisible libéré à la mort et nombre (id existant, pas de boucle) |
 | size | oui | taille d'affichage en cases (> 0) |
 | color_hex | oui | couleur provisoire `#RRGGBB` |
+| sprite_orient | non | `Rotate` (défaut) : le sprite pivote vers sa direction de marche ; `Flip` : miroir gauche/droite seulement (sprites de profil) |
+| sprite_facing_deg | non | direction regardée par le dessin : 0 = droite, 90 = haut, 180 = gauche, 270 = bas (défaut 0) |
 
 ## protections.csv
 | Colonne | Sens |

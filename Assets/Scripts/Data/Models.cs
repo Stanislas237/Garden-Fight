@@ -5,6 +5,8 @@ using GardenFight.Core;
 namespace GardenFight.Data
 {
     public enum Movement { Ground, Air }
+    /// <summary>Rotate : le sprite pivote vers sa direction de marche. Flip : miroir gauche/droite seulement (sprites de profil).</summary>
+    public enum SpriteOrient { Rotate, Flip }
     public enum AttackType { SingleTarget, Splash, Aura, Slow }
     public enum TargetPriority { First, Last, Strongest, Weakest, Closest }
     public enum CurveInterpolation { Linear, Smoothstep, Step }
@@ -28,6 +30,8 @@ namespace GardenFight.Data
         public int SpawnOnDeathCount;
         public float Size;               // taille d'affichage (cases)
         public string ColorHex = "#FFFFFF";
+        public SpriteOrient SpriteOrient = SpriteOrient.Rotate;
+        public float SpriteFacingDeg;    // direction regardée par le sprite : 0 = droite, 90 = haut, 180 = gauche, 270 = bas
         public int SourceLine;
 
         public EnemyDefinition Clone() { var c = (EnemyDefinition)MemberwiseClone(); return c; }
@@ -38,7 +42,7 @@ namespace GardenFight.Data
             MaxHp = o.MaxHp; Speed = o.Speed; RewardSeeds = o.RewardSeeds; DamageToGoal = o.DamageToGoal;
             Armor = o.Armor; SlowResistance = o.SlowResistance; RegenPerSecond = o.RegenPerSecond;
             SpawnOnDeathCount = o.SpawnOnDeathCount; Size = o.Size; ColorHex = o.ColorHex;
-            Name = o.Name; Description = o.Description;
+            Name = o.Name; Description = o.Description; SpriteOrient = o.SpriteOrient; SpriteFacingDeg = o.SpriteFacingDeg;
         }
     }
 
