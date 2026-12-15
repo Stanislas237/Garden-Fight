@@ -24,7 +24,7 @@ namespace GardenFight.Runtime
         private const float DeathSeconds = 0.6f, DeathFall = 0.3f, DeathEndScale = 0.7f;
         private const float PhaseStep = 0.37f;                // décale la marche de chaque nuisible
         private const float FramePad = 0.6f, FramePx = 70f, FrameBorder = 5f, MaskPxPerCell = 32f, GhostAlpha = 0.62f; // VISUAL : maquette (1 case = 70 px)
-        private static readonly Color Grass = new Color(0.60f, 0.72f, 0.55f), Grass2 = new Color(0.55f, 0.68f, 0.50f), Soil = new Color(0.76f, 0.45f, 0.32f), Rock = new Color(0.35f, 0.42f, 0.33f);
+        private static readonly Color Grass = new(0.60f, 0.72f, 0.55f), Grass2 = new(0.55f, 0.68f, 0.50f), Soil = new(0.76f, 0.45f, 0.32f), Rock = new(0.35f, 0.42f, 0.33f);
 
         private sealed class EnemyView
         {
@@ -38,15 +38,16 @@ namespace GardenFight.Runtime
 
         private readonly Transform _root;
         private readonly BattleWorld _world;
-        private readonly Dictionary<int, EnemyView> _enemies = new Dictionary<int, EnemyView>();
-        private readonly List<int> _stale = new List<int>();
-        private readonly Stack<EnemyView> _enemyPool = new Stack<EnemyView>();
-        private readonly List<Fx> _fx = new List<Fx>();
-        private readonly Stack<Fx> _fxPool = new Stack<Fx>();
-        private readonly List<Ghost> _ghosts = new List<Ghost>();
-        private readonly Stack<Ghost> _ghostPool = new Stack<Ghost>();
-        private readonly List<DefenseView> _defenses = new List<DefenseView>();
-        private readonly SpriteRenderer _rangeRing, _backdrop, _ghost, _cellHl;
+        private readonly Dictionary<int, EnemyView> _enemies = new();
+        private readonly List<int> _stale = new();
+        private readonly Stack<EnemyView> _enemyPool = new();
+        private readonly List<Fx> _fx = new();
+        private readonly Stack<Fx> _fxPool = new();
+        private readonly List<Ghost> _ghosts = new();
+        private readonly Stack<Ghost> _ghostPool = new();
+        private readonly List<DefenseView> _defenses = new();
+        private readonly SpriteRenderer _rangeRing, _ghost, _cellHl;
+        private SpriteRenderer _backdrop;
         private readonly Sprite _tracer = UiStyle.Tracer();
         private double _lastTime;
         private int _stamp;
@@ -158,7 +159,7 @@ namespace GardenFight.Runtime
                     Sprite pathSprite = null; float rot = 0f;
                     if (onPath) pathSprite = PathTile(c, straight, corner, soil, out rot);
                     var sr = NewFit("tile", onPath ? pathSprite : grass, SpriteFactory.Square, onPath ? Soil : ((x + y) % 2 == 0 ? Grass : Grass2), 1f, false, 0, _root);
-                    sr.transform.position = new Vector3(x + 0.5f, y + 0.5f, 0); sr.transform.rotation = Quaternion.Euler(0, 0, rot);
+                    sr.transform.SetPositionAndRotation(new Vector3(x + 0.5f, y + 0.5f, 0), Quaternion.Euler(0, 0, rot));
                 }
             var rock = SpriteFactory.Final("Terrain", "rock");
             foreach (var b in t.BlockedCells)
@@ -167,7 +168,7 @@ namespace GardenFight.Runtime
                 sr.transform.position = new Vector3(b.X + 0.5f, b.Y + 0.5f, 0);
             }
             Marker(t.Path[0], SpriteFactory.Final("Terrain", "spawn"), new Color(0.3f, 0.1f, 0.1f));
-            Marker(t.Path[t.Path.Count - 1], SpriteFactory.Final("Terrain", "goal"), new Color(1f, 0.85f, 0.2f));
+            Marker(t.Path[^1], SpriteFactory.Final("Terrain", "goal"), new Color(1f, 0.85f, 0.2f));
         }
 
         /// <summary>
@@ -215,7 +216,7 @@ namespace GardenFight.Runtime
         {
             _rangeRing.gameObject.SetActive(def != null);
             if (def == null) return;
-            _rangeRing.transform.position = new Vector3(at.X, at.Y, 0); _rangeRing.transform.localScale = Vector3.one * def.Range * 2f;
+            _rangeRing.transform.position = new Vector3(at.X, at.Y, 0); _rangeRing.transform.localScale = 2f * def.Range * Vector3.one;
         }
 
         private void OnFired(DefenseFired e)
@@ -224,9 +225,9 @@ namespace GardenFight.Runtime
             var def = e.Defense.Def;
             Color col = ColorUtil.Parse(def.ColorHex, Color.white);
             if (def.AttackType == AttackType.Splash)
-                Flash(SpriteFactory.Circle, new Vector2(e.To.X, e.To.Y), Vector3.one * def.SplashRadius * 2f, new Color(col.r, col.g, col.b, 0.45f));
+                Flash(SpriteFactory.Circle, new Vector2(e.To.X, e.To.Y), 2f * def.SplashRadius * Vector3.one, new Color(col.r, col.g, col.b, 0.45f));
             else if (def.AttackType == AttackType.Aura)
-                Flash(SpriteFactory.Ring, new Vector2(e.From.X, e.From.Y), Vector3.one * def.Range * 2f, new Color(col.r, col.g, col.b, 0.6f));
+                Flash(SpriteFactory.Ring, new Vector2(e.From.X, e.From.Y), 2f * def.Range * Vector3.one, new Color(col.r, col.g, col.b, 0.6f));
             else
             {
                 var from = new Vector2(e.From.X, e.From.Y); var to = new Vector2(e.To.X, e.To.Y);
@@ -239,7 +240,7 @@ namespace GardenFight.Runtime
         {
             var fx = _fxPool.Count > 0 ? _fxPool.Pop() : NewFx();
             fx.Go.SetActive(true); fx.Sr.sprite = sprite; fx.Sr.color = color;
-            fx.Go.transform.position = new Vector3(pos.x, pos.y, 0); fx.Go.transform.localScale = scale; fx.Go.transform.rotation = Quaternion.Euler(0, 0, angle);
+            fx.Go.transform.position = new(pos.x, pos.y, 0); fx.Go.transform.localScale = scale; fx.Go.transform.rotation = Quaternion.Euler(0, 0, angle);
             fx.Left = sprite == _tracer ? TracerSeconds : FlashSeconds;
             _fx.Add(fx);
         }
@@ -255,8 +256,8 @@ namespace GardenFight.Runtime
             g.Go.SetActive(true); g.T = 0f; if (_enemies.TryGetValue(e.Enemy.UniqueId, out var dv)) dv.Shadow.gameObject.SetActive(true);
             g.Sr.sprite = v.Body.sprite; g.Sr.flipX = v.Body.flipX; g.Sr.color = v.Body.color;
             g.Pos = new Vector3(e.Enemy.Position.X, e.Enemy.Position.Y, 0f); g.Scale = v.Go.transform.localScale.x;
-            g.Go.transform.rotation = v.Go.transform.rotation;
-            g.Go.transform.position = g.Pos; g.Go.transform.localScale = Vector3.one * g.Scale;
+            g.Go.transform.SetPositionAndRotation(g.Pos, v.Go.transform.rotation);
+            g.Go.transform.localScale = Vector3.one * g.Scale;
             _ghosts.Add(g);
         }
 
