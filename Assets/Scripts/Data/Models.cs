@@ -5,8 +5,8 @@ using GardenFight.Core;
 namespace GardenFight.Data
 {
     public enum Movement { Ground, Air }
-    /// <summary>Rotate : le sprite pivote vers sa direction de marche. Flip : miroir gauche/droite seulement (sprites de profil).</summary>
-    public enum SpriteOrient { Rotate, Flip }
+    /// <summary>Rotate : le sprite pivote vers sa direction. Flip : miroir gauche/droite seulement (sprites de profil). FlipTilt : miroir + inclinaison limitée vers la hauteur de la cible. None : ne s'oriente jamais (objet symétrique).</summary>
+    public enum SpriteOrient { Rotate, Flip, FlipTilt, None }
     public enum AttackType { SingleTarget, Splash, Aura, Slow }
     public enum TargetPriority { First, Last, Strongest, Weakest, Closest }
     public enum CurveInterpolation { Linear, Smoothstep, Step }
@@ -68,6 +68,8 @@ namespace GardenFight.Data
         public bool HitsAir = true;
         public float Size;
         public string ColorHex = "#FFFFFF";
+        public SpriteOrient SpriteOrient = SpriteOrient.Flip;   // comment la protection se tourne vers sa cible
+        public float SpriteFacingDeg;                           // direction regardée par le dessin : 0 = droite, 180 = gauche
         public int SourceLine;
 
         public DefenseDefinition Clone() { return (DefenseDefinition)MemberwiseClone(); }
@@ -78,7 +80,7 @@ namespace GardenFight.Data
             Range = o.Range; FireRate = o.FireRate; SplashRadius = o.SplashRadius; MaxTargets = o.MaxTargets;
             SlowFactor = o.SlowFactor; SlowDuration = o.SlowDuration; ArmorPierce = o.ArmorPierce;
             HitsGround = o.HitsGround; HitsAir = o.HitsAir; Size = o.Size; ColorHex = o.ColorHex;
-            Name = o.Name; Description = o.Description;
+            Name = o.Name; Description = o.Description; SpriteOrient = o.SpriteOrient; SpriteFacingDeg = o.SpriteFacingDeg;
         }
     }
 

@@ -52,7 +52,7 @@ namespace GardenFight.Data
         private static readonly string[] EnemyRequired = { "id", "name", "movement", "max_hp", "speed", "reward_seeds", "damage_to_goal", "armor", "slow_resistance", "regen_per_second", "size", "color_hex" };
         private static readonly string[] EnemyOptional = { "description", "spawn_on_death_id", "spawn_on_death_count", "sprite_orient", "sprite_facing_deg" };
         private static readonly string[] DefenseRequired = { "id", "name", "attack_type", "target_priority", "cost", "damage", "range", "fire_rate", "splash_radius", "max_targets", "slow_factor", "slow_duration", "armor_pierce", "hits_ground", "hits_air", "size", "color_hex" };
-        private static readonly string[] DefenseOptional = { "description" };
+        private static readonly string[] DefenseOptional = { "description", "sprite_orient", "sprite_facing_deg" };
         private static readonly string[] WaveRequired = { "wave_id", "enemy_id", "count", "spawn_interval", "start_delay" };
 
         public static LoadResult Load(IDataSource source)
@@ -163,6 +163,8 @@ namespace GardenFight.Data
                     HitsAir = r.Bool(row, "hits_air"),
                     Size = r.Float(row, "size"),
                     ColorHex = r.Str(row, "color_hex"),
+                    SpriteOrient = r.EnumOptional(row, "sprite_orient", SpriteOrient.Flip),
+                    SpriteFacingDeg = r.Float(row, "sprite_facing_deg", false, 0f),
                 });
             }
         }

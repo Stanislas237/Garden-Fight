@@ -22,6 +22,8 @@ namespace GardenFight.Runtime
         private const float TracerSeconds = 0.08f, FlashSeconds = 0.15f, BarWidth = 0.8f, BarHeight = 0.1f, BarOffset = 0.12f;
         private const float WalkFps = 8f, FireFps = 10f, TurnDegPerSecond = 720f;
         private const float DeathSeconds = 0.6f, DeathFall = 0.3f, DeathEndScale = 0.7f;
+        private const float TurnDefenseDegPerSecond = 540f, MaxTiltDeg = 35f, FlipDeadZone = 0.05f; // VISUAL : orientation des protections
+        private const bool IdleIsFirstFrame = true;           // le repos = cadre 1 de l'animation de tir (même dessin que les cadres suivants)
         private const float PhaseStep = 0.37f;                // décale la marche de chaque nuisible
         private const float FramePad = 0.6f, FramePx = 70f, FrameBorder = 5f, MaskPxPerCell = 32f, GhostAlpha = 0.62f; // VISUAL : maquette (1 case = 70 px)
         private static readonly Color Grass = new(0.60f, 0.72f, 0.55f), Grass2 = new(0.55f, 0.68f, 0.50f), Soil = new(0.76f, 0.45f, 0.32f), Rock = new(0.35f, 0.42f, 0.33f);
@@ -34,7 +36,7 @@ namespace GardenFight.Runtime
         }
         private sealed class Fx { public GameObject Go; public SpriteRenderer Sr; public float Left; }
         private sealed class Ghost { public GameObject Go; public SpriteRenderer Sr; public float T; public Vector3 Pos; public float Scale; }
-        private sealed class DefenseView { public SpriteRenderer Sr; public Sprite Idle; public Sprite[] Fire; public float T = -1f; }
+        private sealed class DefenseView { public SpriteRenderer Sr; public Sprite Idle; public Sprite[] Fire; public float T = -1f; public DefenseInstance Inst; public float AimX, AimY, Rot; public bool HasAim, FacesRight = true; }
 
         private readonly Transform _root;
         private readonly BattleWorld _world;
@@ -205,11 +207,12 @@ namespace GardenFight.Runtime
             var def = d.Def;
             var idle = SpriteFactory.Final("Defenses", def.Id);
             var fire = SpriteFactory.Frames("Defenses", def.Id + "_fire");
-            var sr = NewFit(def.Id, idle != null ? idle : (fire.Length > 0 ? fire[0] : null), SpriteFactory.Square, ColorUtil.Parse(def.ColorHex, Color.white), def.Size, true, 10, _root);
+            var rest = IdleIsFirstFrame && fire.Length > 0 ? fire[0] : (idle != null ? idle : (fire.Length > 0 ? fire[0] : null));
+            var sr = NewFit(def.Id, rest, SpriteFactory.Square, ColorUtil.Parse(def.ColorHex, Color.white), def.Size, true, 10, _root);
             sr.transform.position = new Vector3(d.Position.X, d.Position.Y, 0);
             var sh = NewSprite("shadow", SpriteFactory.Circle, new Color(0, 0, 0, 0.3f), 9, _root);
             sh.transform.position = new Vector3(d.Position.X, d.Position.Y - def.Size * 0.42f, 0); sh.transform.localScale = new Vector3(def.Size * 0.8f, def.Size * 0.26f, 1f);
-            _defenses.Add(new DefenseView { Sr = sr, Idle = sr.sprite, Fire = fire });
+            _defenses.Add(new DefenseView { Sr = sr, Idle = sr.sprite, Fire = fire, Inst = d });
         }
 
         public void ShowRange(DefenseDefinition def, Vec2 at)
@@ -299,6 +302,7 @@ namespace GardenFight.Runtime
             _stale.Clear();
             foreach (var kv in _enemies) if (kv.Value.Stamp != _stamp) _stale.Add(kv.Key);
             foreach (var id in _stale) { var v = _enemies[id]; v.Go.SetActive(false); v.Bg.gameObject.SetActive(false); v.Fill.gameObject.SetActive(false); v.Shadow.gameObject.SetActive(false); v.SlowRing.gameObject.SetActive(false); _enemyPool.Push(v); _enemies.Remove(id); }
+            AimDefenses(realDt);
             UpdateDefenses(simDt);
             UpdateGhosts(simDt);
             for (int i = _fx.Count - 1; i >= 0; i--)
@@ -333,6 +337,35 @@ namespace GardenFight.Runtime
             float ratio = e.BaseSpeed > 0f ? e.EffectiveSpeed / e.BaseSpeed : 1f;
             v.AnimT += simDt * ratio * WalkFps;
             v.Body.sprite = v.Walk[(int)v.AnimT % v.Walk.Length];
+        }
+
+        /// <summary>
+        /// Tourne chaque protection vers l'ennemi qu'elle cible (et garde la dernière direction quand plus rien n'est à portée).
+        /// Rotate : pivote ; Flip : miroir gauche/droite ; FlipTilt : miroir + inclinaison limitée ; None : jamais.
+        /// Le sprite de repos, les cadres de tir et la rotation partagent le même SpriteRenderer : tout suit.
+        /// </summary>
+        private void AimDefenses(float realDt)
+        {
+            for (int i = 0; i < _defenses.Count; i++)
+            {
+                var dv = _defenses[i]; var def = dv.Inst.Def;
+                if (def.SpriteOrient == SpriteOrient.None) continue;
+                var t = _world.PrimaryTarget(dv.Inst);
+                if (t != null) { dv.AimX = t.Position.X - dv.Inst.Position.X; dv.AimY = t.Position.Y - dv.Inst.Position.Y; dv.HasAim = true; }
+                if (!dv.HasAim) continue;
+                float heading = Mathf.Atan2(dv.AimY, dv.AimX) * Mathf.Rad2Deg, facing = def.SpriteFacingDeg, goal;
+                if (def.SpriteOrient == SpriteOrient.Rotate) goal = heading - facing;
+                else
+                {
+                    if (Mathf.Abs(dv.AimX) > FlipDeadZone) dv.FacesRight = dv.AimX > 0f;
+                    bool imageFacesRight = Mathf.Cos(facing * Mathf.Deg2Rad) >= 0f;
+                    dv.Sr.flipX = dv.FacesRight != imageFacesRight;
+                    float effective = dv.Sr.flipX ? 180f - facing : facing;   // direction regardée par l'image après miroir
+                    goal = def.SpriteOrient == SpriteOrient.FlipTilt ? Mathf.Clamp(Mathf.DeltaAngle(effective, heading), -MaxTiltDeg, MaxTiltDeg) : 0f;
+                }
+                dv.Rot = Mathf.MoveTowardsAngle(dv.Rot, goal, TurnDefenseDegPerSecond * realDt);
+                dv.Sr.transform.rotation = Quaternion.Euler(0, 0, dv.Rot);
+            }
         }
 
         private void UpdateDefenses(float simDt)

@@ -62,6 +62,19 @@ namespace GardenFight.Tests
         }
 
         [Test]
+        public void DefenseAimRules_AreReadFromCsv()
+        {
+            var d = TestSupport.LoadValid();
+            Assert.AreEqual(SpriteOrient.None, d.GetDefense("net").SpriteOrient);          // objet symétrique : ne se tourne pas
+            Assert.AreEqual(SpriteOrient.FlipTilt, d.GetDefense("sprinkler").SpriteOrient); // jet : miroir + inclinaison
+            Assert.AreEqual(SpriteOrient.Flip, d.GetDefense("scarecrow").SpriteOrient);
+            Assert.AreEqual(180f, d.GetDefense("tractor").SpriteFacingDeg, 0.001);          // dessin tourné vers la gauche
+            var bad = TestSupport.LoadFiles();
+            bad.Files["protections.csv"] = bad.Files["protections.csv"].Replace(";FlipTilt;", ";Spin;");
+            Assert.IsTrue(DesignerDataLoader.Load(bad).Report.HasCode("CSV_BAD_ENUM"));
+        }
+
+        [Test]
         public void Json_RoundTrip_AndSyntaxError()
         {
             var o = (Dictionary<string, object>)MiniJson.Parse("{\"a\":[1,2.5,{\"b\":\"x\\ny\"}],\"c\":true,\"d\":null}");

@@ -18,7 +18,7 @@ Dossier `donnees/`. Éditer avec Excel/LibreOffice (enregistrer en **CSV UTF-8**
 | spawn_on_death_id / _count | non | nuisible libéré à la mort et nombre (id existant, pas de boucle) |
 | size | oui | taille d'affichage en cases (> 0) |
 | color_hex | oui | couleur provisoire `#RRGGBB` |
-| sprite_orient | non | `Rotate` (défaut) : le sprite pivote vers sa direction de marche ; `Flip` : miroir gauche/droite seulement (sprites de profil) |
+| sprite_orient | non | `Rotate` (défaut) : le sprite pivote vers sa direction de marche ; `Flip` : miroir gauche/droite seulement (sprites de profil) ; `FlipTilt` et `None` existent aussi (voir protections) |
 | sprite_facing_deg | non | direction regardée par le dessin : 0 = droite, 90 = haut, 180 = gauche, 270 = bas (défaut 0) |
 
 ## protections.csv
@@ -36,6 +36,8 @@ Dossier `donnees/`. Éditer avec Excel/LibreOffice (enregistrer en **CSV UTF-8**
 | slow_factor / slow_duration | part de vitesse retirée (0 à 0,95) / durée (s) ; requis pour `Slow` |
 | armor_pierce | part d'armure ignorée, 0 à 1 |
 | hits_ground / hits_air | `true`/`false` (au moins un vrai) |
+| sprite_orient | `Flip` (défaut : miroir gauche/droite vers la cible), `FlipTilt` (miroir + inclinaison), `Rotate` (rotation complète, vues de dessus), `None` (ne se tourne jamais) |
+| sprite_facing_deg | direction regardée par le dessin : 0 = droite, 180 = gauche |
 | size, color_hex | affichage provisoire |
 
 ## vagues.csv (une ligne = un groupe) et vagues.json (une entrée = une vague)

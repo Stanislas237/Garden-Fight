@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using GardenFight.Core;
@@ -48,6 +49,20 @@ namespace GardenFight.Tests
             Vec2? seen = null; w2.Events.Subscribe<DamageDealt>(e => seen = e.Position);
             for (int i = 0; i < 300 && !seen.HasValue; i++) w2.Tick();
             Assert.IsTrue(seen.HasValue); Assert.Greater(seen.Value.X, 0f);
+        }
+
+        [Test]
+        public void PrimaryTarget_IsExactlyTheEnemyTheDefenseFiresAt_AndHasNoSideEffect()
+        {
+            var d = Mini(1000, 0.5f, 0); d.Waves[0].Groups[0].Count = 3; d.Waves[0].Groups[0].SpawnInterval = 0.6f;
+            var w = new BattleWorld(d, new BattleOptions { ForceAutoStart = true });
+            w.TryPlaceDefense("scarecrow", new Cell(1, 4));
+            var inst = w.Defenses[0]; int checks = 0, mismatches = 0;
+            w.Events.Subscribe<DefenseFired>(e => { var t = w.PrimaryTarget(e.Defense); checks++; if (t == null || Math.Abs(t.Position.X - e.To.X) > 1e-4 || Math.Abs(t.Position.Y - e.To.Y) > 1e-4) mismatches++; });
+            ulong before = 0;
+            for (int i = 0; i < 1500 && w.Result == GameResult.InProgress; i++) { if (i == 700) before = w.StateHash(); w.PrimaryTarget(inst); if (i == 700) Assert.AreEqual(before, w.StateHash(), "lecture seule"); w.Tick(); }
+            Assert.Greater(checks, 2); Assert.AreEqual(0, mismatches);
+            Assert.IsNull(w.PrimaryTarget(new DefenseInstance { Def = d.GetDefense("scarecrow"), Position = new Vec2(100, 100) }));
         }
 
         [Test]
