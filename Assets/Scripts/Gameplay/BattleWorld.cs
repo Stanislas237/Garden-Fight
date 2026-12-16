@@ -77,6 +77,9 @@ namespace GardenFight.Gameplay
             return PlacementResult.Ok;
         }
 
+        /// <summary>Ennemi actuellement visé par une protection (null si aucun à portée). Lecture seule.</summary>
+        public Enemy PrimaryTarget(DefenseInstance d) => _combat.PeekPrimary(d, Enemies);
+
         public bool TryStartNextWave() => Result == GameResult.InProgress && Waves.StartNext();
 
         public void Tick()

@@ -66,6 +66,22 @@ namespace GardenFight.Gameplay.Defenses
             }
         }
 
+        /// <summary>
+        /// Cible que cette protection viserait maintenant (la même que celle choisie au tir). Sans effet de bord :
+        /// utilisé par l'affichage pour orienter la protection vers sa cible, même entre deux tirs.
+        /// </summary>
+        public Enemy PeekPrimary(DefenseInstance d, List<Enemy> enemies)
+        {
+            Enemy best = null;
+            for (int i = 0; i < enemies.Count; i++)
+            {
+                var e = enemies[i];
+                if (!Eligible(d, e)) continue;
+                if (best == null || Better(e, best, d)) best = e;
+            }
+            return best;
+        }
+
         private bool Acquire(DefenseInstance d, List<Enemy> enemies)
         {
             int k = d.Def.AttackType == AttackType.Splash ? 1 : d.Def.MaxTargets;
