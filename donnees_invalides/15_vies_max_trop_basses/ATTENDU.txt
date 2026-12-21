@@ -1,0 +1,2 @@
+CODE:CFG_MAXLIVES_INVALID
+max_lives (5) est inferieur a starting_lives.

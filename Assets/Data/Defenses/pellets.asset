@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: GardenFight.Configuration::GardenFight.Configuration.DefenseDefinitionSO
   data:
     Id: pellets
-    Name: Granules anti-limaces
-    Description: Courte portee, ignore la moitie de l armure.
+    Name: "Granul\xE9s anti-limaces"
+    Description: "Courte port\xE9e, ignore la moiti\xE9 de l'armure."
     AttackType: 0
     TargetPriority: 2
     Cost: 40
@@ -31,4 +31,6 @@ MonoBehaviour:
     HitsAir: 0
     Size: 0.6
     ColorHex: '#C94F4F'
+    SpriteOrient: 1
+    SpriteFacingDeg: 0
     SourceLine: 6

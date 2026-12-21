@@ -15,7 +15,7 @@ MonoBehaviour:
   data:
     Id: snail
     Name: Escargot
-    Description: Tres lente, coquille epaisse.
+    Description: "Tr\xE8s lente, coquille \xE9paisse."
     Movement: 0
     MaxHp: 90
     Speed: 0.5
@@ -28,4 +28,6 @@ MonoBehaviour:
     SpawnOnDeathCount: 0
     Size: 0.6
     ColorHex: '#D9A066'
+    SpriteOrient: 1
+    SpriteFacingDeg: 0
     SourceLine: 7

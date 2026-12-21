@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: GardenFight.Configuration::GardenFight.Configuration.DefenseDefinitionSO
   data:
     Id: catapult
-    Name: Catapulte a pots
-    Description: Longue portee, degats de zone, sol.
+    Name: "Catapulte \xE0 pots"
+    Description: "Longue port\xE9e, d\xE9g\xE2ts de zone, sol."
     AttackType: 1
     TargetPriority: 0
     Cost: 140
@@ -31,4 +31,6 @@ MonoBehaviour:
     HitsAir: 0
     Size: 0.9
     ColorHex: '#B5651D'
+    SpriteOrient: 1
+    SpriteFacingDeg: 0
     SourceLine: 9

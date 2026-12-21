@@ -1,0 +1,65 @@
+{
+  "_comment": "prep_time = secondes avant lancement automatique de la vague ; clear_bonus = graines offertes quand elle est vaincue. Valeurs provisoires.",
+  "waves": [
+    {
+      "id": "w01",
+      "label": "Premiers pucerons",
+      "prep_time": 15,
+      "clear_bonus": 10
+    },
+    {
+      "id": "w02",
+      "label": "Fourmis en renfort",
+      "prep_time": 10,
+      "clear_bonus": 10
+    },
+    {
+      "id": "w03",
+      "label": "Sauterelles",
+      "prep_time": 10,
+      "clear_bonus": 15
+    },
+    {
+      "id": "w04",
+      "label": "Les volants arrivent",
+      "prep_time": 10,
+      "clear_bonus": 15
+    },
+    {
+      "id": "w05",
+      "label": "Limaces",
+      "prep_time": 10,
+      "clear_bonus": 20
+    },
+    {
+      "id": "w06",
+      "label": "Carapaces",
+      "prep_time": 10,
+      "clear_bonus": 25
+    },
+    {
+      "id": "w07",
+      "label": "Reines et escargots",
+      "prep_time": 10,
+      "clear_bonus": 30
+    },
+    {
+      "id": "w08",
+      "label": "Corbeaux",
+      "prep_time": 10,
+      "clear_bonus": 35
+    },
+    {
+      "id": "w09",
+      "label": "Grande offensive",
+      "prep_time": 10,
+      "clear_bonus": 40
+    },
+    {
+      "id": "w10",
+      "label": "La Taupe",
+      "prep_time": 10,
+      "clear_bonus": 60
+    }
+  ]
+}

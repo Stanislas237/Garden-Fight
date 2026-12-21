@@ -15,7 +15,7 @@ MonoBehaviour:
   data:
     Id: queen_aphid
     Name: Reine puceron
-    Description: Libere des pucerons a sa mort.
+    Description: "Lib\xE8re des pucerons \xE0 sa mort."
     Movement: 0
     MaxHp: 100
     Speed: 0.9
@@ -28,4 +28,6 @@ MonoBehaviour:
     SpawnOnDeathCount: 4
     Size: 0.65
     ColorHex: '#6E9B28'
+    SpriteOrient: 0
+    SpriteFacingDeg: 150
     SourceLine: 14

@@ -1,0 +1,2 @@
+CODE:DIFF_EMPTY
+La courbe de difficulte n'a qu'un point.

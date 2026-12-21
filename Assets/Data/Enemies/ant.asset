@@ -15,7 +15,7 @@ MonoBehaviour:
   data:
     Id: ant
     Name: Fourmi
-    Description: Rapide et legerement blindee.
+    Description: "Rapide et l\xE9g\xE8rement blind\xE9e."
     Movement: 0
     MaxHp: 20
     Speed: 1.7
@@ -28,4 +28,6 @@ MonoBehaviour:
     SpawnOnDeathCount: 0
     Size: 0.4
     ColorHex: '#7A3B1E'
+    SpriteOrient: 0
+    SpriteFacingDeg: 180
     SourceLine: 4

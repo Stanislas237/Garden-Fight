@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: GardenFight.Configuration::GardenFight.Configuration.DefenseDefinitionSO
   data:
     Id: sprayer
-    Name: Pulverisateur
-    Description: Zone d insecticide, sol uniquement.
+    Name: "Pulv\xE9risateur"
+    Description: Zone d'insecticide, sol uniquement.
     AttackType: 1
     TargetPriority: 0
     Cost: 100
@@ -31,4 +31,6 @@ MonoBehaviour:
     HitsAir: 0
     Size: 0.8
     ColorHex: '#8E5BC9'
+    SpriteOrient: 2
+    SpriteFacingDeg: 0
     SourceLine: 5

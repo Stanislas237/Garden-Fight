@@ -15,7 +15,7 @@ MonoBehaviour:
   data:
     Id: net
     Name: Filet anti-oiseaux
-    Description: Specialiste des volants.
+    Description: "Sp\xE9cialiste des volants."
     AttackType: 0
     TargetPriority: 0
     Cost: 80
@@ -31,4 +31,6 @@ MonoBehaviour:
     HitsAir: 1
     Size: 0.8
     ColorHex: '#E8E2C8'
+    SpriteOrient: 3
+    SpriteFacingDeg: 0
     SourceLine: 8

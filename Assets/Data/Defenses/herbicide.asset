@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: GardenFight.Configuration::GardenFight.Configuration.DefenseDefinitionSO
   data:
     Id: herbicide
-    Name: Desherbant
+    Name: "D\xE9sherbant"
     Description: Tir lourd sur le plus costaud.
     AttackType: 0
     TargetPriority: 2
@@ -31,4 +31,6 @@ MonoBehaviour:
     HitsAir: 1
     Size: 0.9
     ColorHex: '#1F6F4A'
+    SpriteOrient: 2
+    SpriteFacingDeg: 0
     SourceLine: 10

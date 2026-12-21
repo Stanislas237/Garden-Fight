@@ -28,4 +28,6 @@ MonoBehaviour:
     SpawnOnDeathCount: 0
     Size: 0.5
     ColorHex: '#5FA83C'
+    SpriteOrient: 1
+    SpriteFacingDeg: 0
     SourceLine: 8

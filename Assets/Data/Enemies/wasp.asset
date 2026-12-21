@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: GardenFight.Configuration::GardenFight.Configuration.EnemyDefinitionSO
   data:
     Id: wasp
-    Name: Guepe
+    Name: "Gu\xEApe"
     Description: Volante rapide et agressive.
     Movement: 1
     MaxHp: 30
@@ -28,4 +28,6 @@ MonoBehaviour:
     SpawnOnDeathCount: 0
     Size: 0.45
     ColorHex: '#F2C230'
+    SpriteOrient: 0
+    SpriteFacingDeg: 190
     SourceLine: 12

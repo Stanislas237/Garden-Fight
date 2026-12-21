@@ -1,0 +1,2 @@
+CODE:DIFF_MULTIPLIER_INVALID
+La courbe donne un niveau negatif : multiplicateurs <= 0.

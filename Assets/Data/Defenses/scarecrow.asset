@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: GardenFight.Configuration::GardenFight.Configuration.DefenseDefinitionSO
   data:
     Id: scarecrow
-    Name: Epouvantail
+    Name: "\xC9pouvantail"
     Description: 'Polyvalent : touche sol et air.'
     AttackType: 0
     TargetPriority: 0
@@ -31,4 +31,6 @@ MonoBehaviour:
     HitsAir: 1
     Size: 0.8
     ColorHex: '#C9A15A'
+    SpriteOrient: 1
+    SpriteFacingDeg: 0
     SourceLine: 3

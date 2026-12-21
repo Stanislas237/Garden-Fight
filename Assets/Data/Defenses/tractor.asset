@@ -31,4 +31,6 @@ MonoBehaviour:
     HitsAir: 0
     Size: 1
     ColorHex: '#3E8E41'
+    SpriteOrient: 1
+    SpriteFacingDeg: 180
     SourceLine: 7

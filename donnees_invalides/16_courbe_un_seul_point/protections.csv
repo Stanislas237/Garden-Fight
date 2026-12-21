@@ -1,0 +1,10 @@
+# VALEURS PROVISOIRES a valider par le designer - voir docs/GUIDE_IMPORT.md
+id;name;description;attack_type;target_priority;cost;damage;range;fire_rate;splash_radius;max_targets;slow_factor;slow_duration;armor_pierce;hits_ground;hits_air;size;color_hex;sprite_orient;sprite_facing_deg;projectile_sprite;projectile_speed
+scarecrow;Épouvantail;Polyvalent : touche sol et air.;SingleTarget;First;50;5,0;2,5;1,5;0,0;1;0,0;0,0;0,0;true;true;0,8;#C9A15A;Flip;0;;0
+sprinkler;Arroseur;Ralentit plusieurs nuisibles.;Slow;First;60;1,0;2,2;1,0;0,0;3;0,4;2,0;0,0;true;true;0,7;#4FA3D9;FlipTilt;0;proj_water;9
+sprayer;Pulvérisateur;Zone d'insecticide, sol uniquement.;Splash;First;100;6,0;2,4;1,0;1,1;1;0,0;0,0;0,0;true;false;0,8;#8E5BC9;FlipTilt;0;proj_spray;8
+pellets;Granulés anti-limaces;Courte portée, ignore la moitié de l'armure.;SingleTarget;Strongest;40;9,0;1,6;0,8;0,0;1;0,0;0,0;0,5;true;false;0,6;#C94F4F;Flip;0;proj_pellet;10
+tractor;Tracteur;Fauche tout ce qui passe a proximite.;Aura;First;150;2,8;1,5;4,0;0,0;6;0,0;0,0;0,0;true;false;1,0;#3E8E41;Flip;180;;0
+net;Filet anti-oiseaux;Spécialiste des volants.;SingleTarget;First;80;14,0;3,2;1,0;0,0;1;0,0;0,0;0,0;false;true;0,8;#E8E2C8;None;0;proj_net;9
+catapult;Catapulte à pots;Longue portée, dégâts de zone, sol.;Splash;First;140;16,0;4,2;0,5;1,3;1;0,0;0,0;0,0;true;false;0,9;#B5651D;Flip;0;proj_pot;5
+herbicide;Désherbant;Tir lourd sur le plus costaud.;SingleTarget;Strongest;170;45,0;4,8;0,35;0,0;1;0,0;0,0;0,3;true;true;0,9;#1F6F4A;FlipTilt;0;proj_drop;14

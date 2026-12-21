@@ -15,7 +15,7 @@ MonoBehaviour:
   data:
     Id: grasshopper
     Name: Sauterelle
-    Description: Tres rapide, resiste un peu au ralentissement.
+    Description: "Tr\xE8s rapide, r\xE9siste un peu au ralentissement."
     Movement: 0
     MaxHp: 14
     Speed: 2.6
@@ -28,4 +28,6 @@ MonoBehaviour:
     SpawnOnDeathCount: 0
     Size: 0.45
     ColorHex: '#C8D44A'
+    SpriteOrient: 1
+    SpriteFacingDeg: 0
     SourceLine: 5

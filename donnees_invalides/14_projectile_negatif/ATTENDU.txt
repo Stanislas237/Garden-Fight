@@ -1,0 +1,2 @@
+CODE:DEF_PROJECTILE_SPEED
+La vitesse du projectile de la catapulte est negative.

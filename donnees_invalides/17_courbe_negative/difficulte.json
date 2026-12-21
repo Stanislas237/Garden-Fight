@@ -1,0 +1,41 @@
+{
+  "_comment": "Valeurs PROVISOIRES. Axe X (time) = numéro de vague ; axe Y (value) = niveau de difficulté (1 = réglage de base ; 2 = deux fois plus dur). Multiplicateur d'une caractéristique = 1 + (niveau - 1) x poids. Ce fichier INITIALISE la courbe : ensuite on la modifie à la souris dans Unity (Assets/Data/GameDataSet > Difficulty Curve), l'import ne l'écrase plus (sauf demande explicite). in/out = tangentes comme une Keyframe Unity.",
+  "weights": {
+    "hp": 1.0,
+    "speed": 0.125,
+    "count": 0.25,
+    "reward": 0.17
+  },
+  "curve": [
+    {
+      "time": 1,
+      "value": -5,
+      "in": 0.05,
+      "out": 0.05
+    },
+    {
+      "time": 3,
+      "value": -5,
+      "in": 0.075,
+      "out": 0.075
+    },
+    {
+      "time": 5,
+      "value": -5,
+      "in": 0.12,
+      "out": 0.12
+    },
+    {
+      "time": 8,
+      "value": -5,
+      "in": 0.18,
+      "out": 0.18
+    },
+    {
+      "time": 10,
+      "value": -5,
+      "in": 0.25,
+      "out": 0.25
+    }
+  ]
+}

@@ -15,7 +15,7 @@ MonoBehaviour:
   data:
     Id: mole
     Name: Taupe
-    Description: Tres resistante, se regenere.
+    Description: "Tr\xE8s r\xE9sistante, se r\xE9g\xE9n\xE8re."
     Movement: 0
     MaxHp: 400
     Speed: 0.6
@@ -28,4 +28,6 @@ MonoBehaviour:
     SpawnOnDeathCount: 0
     Size: 0.9
     ColorHex: '#5B4636'
+    SpriteOrient: 1
+    SpriteFacingDeg: 180
     SourceLine: 10
