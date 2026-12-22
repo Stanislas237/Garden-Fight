@@ -2,6 +2,9 @@
   "_comment": "Valeurs provisoires a valider par le designer. 'external' = liste blanche des champs modifiables par le fichier placé à côté du build.",
   "settings": {
     "starting_seeds": 200,
+    "max_lives": 30,
+    "lives_regen_per_second": 0.1,
+    "lives_on_wave_clear": 4,
     "auto_start_waves": false,
     "spawn_jitter": 0.1,
     "fixed_step_seconds": 0.0166667,
@@ -104,7 +107,10 @@
       "starting_lives",
       "spawn_jitter",
       "auto_start_waves",
-      "telemetry_enabled"
+      "telemetry_enabled",
+      "max_lives",
+      "lives_regen_per_second",
+      "lives_on_wave_clear"
     ],
     "allowed_enemy_fields": [
       "max_hp",

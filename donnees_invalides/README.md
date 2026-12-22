@@ -17,4 +17,8 @@ Ils ne sont jamais utilises par le jeu : seuls les tests et `-gardenFightDataDir
 | 10_colonne_manquante | `CSV_COLUMN_MISSING` | La colonne max_hp est absente de nuisibles.csv. |
 | 11_chemin_diagonal | `TERRAIN_PATH_DIAGONAL` | Un segment du chemin est en diagonale. |
 | 12_courbe_invalide | `DIFF_ORDER` | Les points de la courbe ne sont pas croissants. |
+| 14_projectile_negatif | `DEF_PROJECTILE_SPEED` | La vitesse du projectile de la catapulte est negative. |
+| 15_vies_max_trop_basses | `CFG_MAXLIVES_INVALID` | max_lives (5) est inferieur a starting_lives. |
+| 16_courbe_un_seul_point | `DIFF_EMPTY` | La courbe de difficulte n'a qu'un point. |
+| 17_courbe_negative | `DIFF_MULTIPLIER_INVALID` | La courbe donne un niveau negatif : multiplicateurs <= 0. |
 | 13_json_casse | `JSON_SYNTAX` | vagues.json est syntaxiquement invalide. |

@@ -1,0 +1,4 @@
+﻿Import Garden Fight — 2026-12-22 16:58:15 — dossier : C:/Users/GIGABYTE/Documents/GitHub/Garden Fight/donnees_invalides/02_ids_dupliques
+Rapport de validation : 1 erreur(s), 0 avertissement(s).
+[ERREUR] DEF_ID_DUP — protections.csv (ligne 4) : Protection 'scarecrow' : identifiant déjà utilisé par une autre ligne. → Chaque 'id' doit être unique.
+IMPORT ANNULÉ : aucune donnée existante n'a été modifiée. Corrigez les erreurs puis relancez.

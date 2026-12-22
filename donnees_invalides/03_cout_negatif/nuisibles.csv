@@ -1,14 +1,14 @@
 # VALEURS PROVISOIRES a valider par le designer - voir docs/GUIDE_IMPORT.md
-id;name;description;movement;max_hp;speed;reward_seeds;damage_to_goal;armor;slow_resistance;regen_per_second;spawn_on_death_id;spawn_on_death_count;size;color_hex
-aphid;Puceron;Petit, fragile, arrive en nombre.;Ground;12,0;1,3;2;1;0,0;0,0;0,0;;0;0,4;#9BCB3C
-ant;Fourmi;Rapide et legerement blindee.;Ground;20,0;1,7;3;1;0,05;0,0;0,0;;0;0,4;#7A3B1E
-grasshopper;Sauterelle;Tres rapide, resiste un peu au ralentissement.;Ground;14,0;2,6;4;1;0,0;0,3;0,0;;0;0,45;#C8D44A
-slug;Limace;Lente et robuste.;Ground;60,0;0,7;6;1;0,1;0,0;0,0;;0;0,55;#B58A5B
-snail;Escargot;Tres lente, coquille epaisse.;Ground;90,0;0,5;9;2;0,4;0,0;0,0;;0;0,6;#D9A066
-caterpillar;Chenille;Ennemi polyvalent de milieu de partie.;Ground;45,0;1,0;5;1;0,0;0,0;0,0;;0;0,5;#5FA83C
-beetle;Doryphore;Carapace solide.;Ground;80,0;0,9;8;2;0,3;0,0;0,0;;0;0,55;#E0A526
-mole;Taupe;Tres resistante, se regenere.;Ground;400,0;0,6;40;5;0,25;0,5;1,0;;0;0,9;#5B4636
-moth;Papillon de nuit;Volant fragile.;Air;16,0;2,0;4;1;0,0;0,0;0,0;;0;0,45;#E6DDC4
-wasp;Guepe;Volante rapide et agressive.;Air;30,0;2,4;6;2;0,1;0,0;0,0;;0;0,45;#F2C230
-crow;Corbeau;Gros volant resistant.;Air;120,0;1,4;14;3;0,2;0,0;0,0;;0;0,7;#2E2E3A
-queen_aphid;Reine puceron;Libere des pucerons a sa mort.;Ground;100,0;0,9;10;2;0,0;0,0;0,0;aphid;4;0,65;#6E9B28
+id;name;description;movement;max_hp;speed;reward_seeds;damage_to_goal;armor;slow_resistance;regen_per_second;spawn_on_death_id;spawn_on_death_count;size;color_hex;sprite_orient;sprite_facing_deg
+aphid;Puceron;Petit, fragile, arrive en nombre.;Ground;12,0;1,3;2;1;0,0;0,0;0,0;;0;0,4;#9BCB3C;FlipTilt;180
+ant;Fourmi;Rapide et légèrement blindée.;Ground;20,0;1,7;3;1;0,05;0,0;0,0;;0;0,4;#7A3B1E;FlipTilt;180
+grasshopper;Sauterelle;Très rapide, résiste un peu au ralentissement.;Ground;14,0;2,6;4;1;0,0;0,3;0,0;;0;0,45;#C8D44A;Flip;0
+slug;Limace;Lente et robuste.;Ground;60,0;0,7;6;1;0,1;0,0;0,0;;0;0,55;#B58A5B;Flip;0
+snail;Escargot;Très lente, coquille épaisse.;Ground;90,0;0,5;9;2;0,4;0,0;0,0;;0;0,6;#D9A066;Flip;0
+caterpillar;Chenille;Ennemi polyvalent de milieu de partie.;Ground;45,0;1,0;5;1;0,0;0,0;0,0;;0;0,5;#5FA83C;Flip;0
+beetle;Doryphore;Carapace solide.;Ground;80,0;0,9;8;2;0,3;0,0;0,0;;0;0,55;#E0A526;FlipTilt;180
+mole;Taupe;Très résistante, se régénère.;Ground;400,0;0,6;40;5;0,25;0,5;1,0;;0;0,9;#5B4636;Flip;180
+moth;Papillon de nuit;Volant fragile.;Air;16,0;2,0;4;1;0,0;0,0;0,0;;0;0,45;#E6DDC4;Rotate;90
+wasp;Guêpe;Volante rapide et agressive.;Air;30,0;2,4;6;2;0,1;0,0;0,0;;0;0,45;#F2C230;Rotate;190
+crow;Corbeau;Gros volant résistant.;Air;120,0;1,4;14;3;0,2;0,0;0,0;;0;0,7;#2E2E3A;Rotate;200
+queen_aphid;Reine puceron;Libère des pucerons à sa mort.;Ground;100,0;0,9;10;2;0,0;0,0;0,0;aphid;4;0,65;#6E9B28;Rotate;150

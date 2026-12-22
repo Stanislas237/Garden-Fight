@@ -6,6 +6,7 @@ using GardenFight.EditorTools;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.Build;
+using UnityEngine;
 
 namespace GardenFight.Tests
 {
@@ -37,6 +38,26 @@ namespace GardenFight.Tests
             DesignerDataImporter.Import(Path.Combine(Invalid, "03_cout_negatif"), false, out bool ok);
             Assert.IsFalse(ok);
             Assert.AreEqual(before, AssetDatabase.LoadAssetAtPath<GameDataSet>(DesignerDataImporter.DatasetPath).sourceHash);
+        }
+
+        [Test]
+        public void DifficultyCurve_PureEvaluationMatchesUnityAnimationCurve()
+        {
+            DesignerDataImporter.Import(BuildGuard.DefaultDataDir, false, out _, true);
+            var set = AssetDatabase.LoadAssetAtPath<GameDataSet>(DesignerDataImporter.DatasetPath); var data = set.ToGameData();
+            for (float w = 0f; w <= 12f; w += 0.25f) Assert.AreEqual(set.difficultyCurve.Evaluate(w), data.Curve.Level(w), 0.001f, "vague " + w);
+        }
+
+        [Test]
+        public void Import_KeepsTheCurveDrawnByTheDesigner_UnlessResetIsRequested()
+        {
+            DesignerDataImporter.Import(BuildGuard.DefaultDataDir, false, out _, true);
+            var set = AssetDatabase.LoadAssetAtPath<GameDataSet>(DesignerDataImporter.DatasetPath);
+            set.difficultyCurve = new AnimationCurve(new Keyframe(1, 2, 0, 0), new Keyframe(10, 2, 0, 0)); EditorUtility.SetDirty(set);
+            DesignerDataImporter.Import(BuildGuard.DefaultDataDir, false, out _);
+            Assert.AreEqual(2f, set.ToGameData().Curve.Level(5), 0.001f, "la courbe du designer est conservée");
+            DesignerDataImporter.Import(BuildGuard.DefaultDataDir, false, out _, true);
+            Assert.AreNotEqual(2f, set.ToGameData().Curve.Level(5), "réinitialisation explicite");
         }
 
         [Test]

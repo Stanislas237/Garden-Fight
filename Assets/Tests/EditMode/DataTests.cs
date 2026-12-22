@@ -103,20 +103,46 @@ namespace GardenFight.Tests
         }
 
         [Test]
-        public void Difficulty_InterpolatesLinearSmoothstepStep_AndHoldsEnds()
+        public void DifficultyCurve_IsHermite_LikeUnityAnimationCurve_AndHoldsEnds()
         {
             var c = new DifficultyCurve();
-            c.Points.Add(new DifficultyPoint { Wave = 1, Hp = 1 });
-            c.Points.Add(new DifficultyPoint { Wave = 5, Hp = 3 });
-            Assert.AreEqual(2f, c.Evaluate(3).Hp, 0.0001);
-            Assert.AreEqual(1f, c.Evaluate(0).Hp, 0.0001);
-            Assert.AreEqual(3f, c.Evaluate(9).Hp, 0.0001);
-            c.Interpolation = CurveInterpolation.Smoothstep;
-            Assert.AreEqual(2f, c.Evaluate(3).Hp, 0.0001);
-            Assert.Less(c.Evaluate(2).Hp, 1.5f);
-            c.Interpolation = CurveInterpolation.Step;
-            Assert.AreEqual(1f, c.Evaluate(4.9f).Hp, 0.0001);
+            c.Keys.Add(new CurveKey(1, 1, 0.5f, 0.5f)); c.Keys.Add(new CurveKey(5, 3, 0.5f, 0.5f));      // tangentes = pente : droite
+            Assert.AreEqual(2f, c.Level(3), 0.0001);
+            Assert.AreEqual(1f, c.Level(0), 0.0001); Assert.AreEqual(3f, c.Level(9), 0.0001);              // valeur maintenue hors des clés
+            c.Keys[0].OutTangent = 0f; c.Keys[1].InTangent = 0f;                                          // tangentes plates : palier doux
+            Assert.AreEqual(2f, c.Level(3), 0.0001); Assert.Less(c.Level(2), 1.5f);
+            c.Keys[0].OutTangent = float.PositiveInfinity;                                                // tangente infinie : palier brutal
+            Assert.AreEqual(1f, c.Level(4.9f), 0.0001);
+            c.Keys[0].OutTangent = 0.5f; c.Keys[1].InTangent = 0.5f;
+            c.Weights.Hp = 1f; c.Weights.Count = 0.25f;
+            Assert.AreEqual(3f, c.Evaluate(5).Hp, 0.0001);                                                // 1 + (3 - 1) x 1
+            Assert.AreEqual(1.5f, c.Evaluate(5).Count, 0.0001);                                           // 1 + (3 - 1) x 0,25
         }
+
+        [Test]
+        public void DifficultyCurve_InvalidShapes_AreRejected()
+        {
+            var d = TestSupport.LoadValid(); d.Curve.Keys.RemoveRange(1, d.Curve.Keys.Count - 1);
+            Assert.IsTrue(DataValidator.Validate(d).HasCode("DIFF_EMPTY"));
+            d = TestSupport.LoadValid(); d.Curve.Keys[0].Value = -5f; d.Curve.Keys[1].Value = -5f;
+            Assert.IsTrue(DataValidator.Validate(d).HasCode("DIFF_MULTIPLIER_INVALID"));
+            d = TestSupport.LoadValid(); d.Curve.Keys[2].Time = d.Curve.Keys[1].Time;
+            Assert.IsTrue(DataValidator.Validate(d).HasCode("DIFF_ORDER"));
+        }
+
+        [Test]
+        public void ProjectileAndLivesData_AreReadFromFiles()
+        {
+            var d = TestSupport.LoadValid();
+            Assert.AreEqual("proj_pot", d.GetDefense("catapult").ProjectileSprite); Assert.AreEqual(5f, d.GetDefense("catapult").ProjectileSpeed, 0.001);
+            Assert.AreEqual(0f, d.GetDefense("scarecrow").ProjectileSpeed, 0.001);
+            Assert.Greater(d.Settings.MaxLives, d.Settings.StartingLives); Assert.AreEqual(4, d.Settings.LivesOnWaveClear);
+            Assert.AreEqual(FlipTiltName, d.GetEnemy("ant").SpriteOrient.ToString());
+            var bad = TestSupport.LoadFiles();
+            bad.Files["configuration.json"] = bad.Files["configuration.json"].Replace("\"max_lives\": 30", "\"max_lives\": 5");
+            Assert.IsTrue(DesignerDataLoader.Load(bad).Report.HasCode("CFG_MAXLIVES_INVALID"));
+        }
+        private const string FlipTiltName = "FlipTilt";
 
         [Test]
         public void ExternalConfig_AppliesAllowedValues_AndRejectsForbiddenOrInvalid()

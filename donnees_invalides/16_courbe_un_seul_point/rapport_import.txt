@@ -1,0 +1,4 @@
+﻿Import Garden Fight — 2026-12-22 16:59:16 — dossier : C:/Users/GIGABYTE/Documents/GitHub/Garden Fight/donnees_invalides/16_courbe_un_seul_point
+Rapport de validation : 1 erreur(s), 0 avertissement(s).
+[ERREUR] DIFF_EMPTY — difficulte.json : La courbe de difficulté doit avoir au moins 2 points (1 trouvé(s)). → Dans Unity : Assets/Data/GameDataSet > Difficulty Curve ; lancez Tools > Potager Defense > Import Designer Data pour initialiser la courbe depuis difficulte.json.
+IMPORT ANNULÉ : aucune donnée existante n'a été modifiée. Corrigez les erreurs puis relancez.

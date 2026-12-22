@@ -1,0 +1,9 @@
+﻿Import Garden Fight — 2026-12-22 16:57:50 — dossier : C:/Users/GIGABYTE/Documents/GitHub/Garden Fight/donnees_invalides/01_id_manquant
+Rapport de validation : 6 erreur(s), 0 avertissement(s).
+[ERREUR] CSV_REQUIRED_EMPTY — nuisibles.csv (ligne 3) : La cellule obligatoire 'id' est vide. → Renseignez une valeur dans la colonne 'id'.
+[ERREUR] ENEMY_ID_MISSING — nuisibles.csv (ligne 3) : Un nuisible n'a pas d'identifiant. → Renseignez la colonne 'id' (ex. aphid).
+[ERREUR] ENEMY_SPAWN_REF — nuisibles.csv (ligne 14) : Nuisible 'queen_aphid' : 'spawn_on_death_id' = 'aphid' n'existe pas. → Utilisez l'id d'un nuisible défini dans nuisibles.csv.
+[ERREUR] WAVE_ENEMY_REF — vagues.csv (ligne 3) : Vague 'w01' : le nuisible 'aphid' n'existe pas. → Utilisez un 'id' défini dans nuisibles.csv.
+[ERREUR] WAVE_ENEMY_REF — vagues.csv (ligne 4) : Vague 'w02' : le nuisible 'aphid' n'existe pas. → Utilisez un 'id' défini dans nuisibles.csv.
+[ERREUR] WAVE_ENEMY_REF — vagues.csv (ligne 11) : Vague 'w05' : le nuisible 'aphid' n'existe pas. → Utilisez un 'id' défini dans nuisibles.csv.
+IMPORT ANNULÉ : aucune donnée existante n'a été modifiée. Corrigez les erreurs puis relancez.

@@ -1,0 +1,4 @@
+﻿Import Garden Fight — 2026-12-22 16:59:35 — dossier : C:/Users/GIGABYTE/Documents/GitHub/Garden Fight/donnees_invalides/17_courbe_negative
+Rapport de validation : 1 erreur(s), 0 avertissement(s).
+[ERREUR] DIFF_MULTIPLIER_INVALID — difficulte.json : Vague 1 : la courbe donne un niveau -5 qui rend un multiplicateur nul ou négatif. → Relevez la courbe ou baissez les poids dans difficulte.json.
+IMPORT ANNULÉ : aucune donnée existante n'a été modifiée. Corrigez les erreurs puis relancez.
