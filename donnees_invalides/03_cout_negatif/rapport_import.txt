@@ -1,4 +1,4 @@
-﻿Import Garden Fight — 2026-12-13 12:58:03 — dossier : C:\Users\GIGABYTE\Documents\GitHub\Garden Fight\donnees_invalides\03_cout_negatif
+﻿Import Garden Fight — 2026-12-22 17:55:14 — dossier : C:\Users\GIGABYTE\Documents\GitHub\Garden Fight\donnees_invalides\03_cout_negatif
 Rapport de validation : 1 erreur(s), 0 avertissement(s).
 [ERREUR] DEF_COST_INVALID — protections.csv (ligne 3) : Protection 'scarecrow' : coût invalide (-50). → 'cost' doit être un entier strictement positif.
 IMPORT ANNULÉ : aucune donnée existante n'a été modifiée. Corrigez les erreurs puis relancez.

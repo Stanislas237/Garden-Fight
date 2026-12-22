@@ -1,6 +1,6 @@
 # Contrat designer ↔ programmeur — Garden Fight
 
-**Statut : BROUILLON v0.1** (prévu en semaine 1, à discuter avec le designer). La **version finale signée** est attendue en semaine 6, **au plus tard le 10 janvier 2027** (voir « Signature » en bas).
+**Statut : BROUILLON v0.1** . La **version finale signée** est attendue en semaine 6, **au plus tard le 10 janvier 2027** (voir « Signature » en bas).
 
 **Programmeur** : KAMGA Stanislas, matricule 22P007. **Designer** : EKANGA Maxime.
 
