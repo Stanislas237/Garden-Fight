@@ -37,6 +37,8 @@ namespace GardenFight.EditorBuild
             var set = AssetDatabase.LoadAssetAtPath<GameDataSet>(DatasetPath);
             if (set == null || set.IsEmpty || set.sourceHash != load.ContentHash)
                 throw new BuildFailedException("BUILD REFUSÉ : les ScriptableObjects ne correspondent pas aux CSV/JSON actuels. Lancez Tools > Potager Defense > Import Designer Data.");
+            var final = DataValidator.Validate(set.ToGameData());   // données réellement embarquées, courbe dessinée dans Unity comprise
+            if (final.HasErrors) throw new BuildFailedException("BUILD REFUSÉ : les ScriptableObjects (courbe de difficulté comprise) sont invalides.\n" + final.ToText());
             var scan = HardcodedNumberScanner.ScanDirectory(Path.Combine(Application.dataPath, "Scripts", "Gameplay"));
             if (scan.Count > 0) Debug.LogWarning("[Garden Fight] " + scan.Count + " nombre(s) de réglage en dur détecté(s) dans Scripts/Gameplay (premier : " + scan[0] + ").");
         }

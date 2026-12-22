@@ -9,7 +9,6 @@ namespace GardenFight.Data
     public enum SpriteOrient { Rotate, Flip, FlipTilt, None }
     public enum AttackType { SingleTarget, Splash, Aura, Slow }
     public enum TargetPriority { First, Last, Strongest, Weakest, Closest }
-    public enum CurveInterpolation { Linear, Smoothstep, Step }
 
     /// <summary>Définition d'un nuisible (une ligne de nuisibles.csv). Conteneur de données : traité comme immuable après chargement, sauf rechargement à chaud.</summary>
     [Serializable]
@@ -70,6 +69,8 @@ namespace GardenFight.Data
         public string ColorHex = "#FFFFFF";
         public SpriteOrient SpriteOrient = SpriteOrient.Flip;   // comment la protection se tourne vers sa cible
         public float SpriteFacingDeg;                           // direction regardée par le dessin : 0 = droite, 180 = gauche
+        public string ProjectileSprite = "";                    // sprite du projectile (Resources/Sprites/Enemies/...) ; vide = aucun dessin
+        public float ProjectileSpeed;                           // cases par seconde ; 0 = effet instantané (pas de projectile)
         public int SourceLine;
 
         public DefenseDefinition Clone() { return (DefenseDefinition)MemberwiseClone(); }
@@ -80,7 +81,7 @@ namespace GardenFight.Data
             Range = o.Range; FireRate = o.FireRate; SplashRadius = o.SplashRadius; MaxTargets = o.MaxTargets;
             SlowFactor = o.SlowFactor; SlowDuration = o.SlowDuration; ArmorPierce = o.ArmorPierce;
             HitsGround = o.HitsGround; HitsAir = o.HitsAir; Size = o.Size; ColorHex = o.ColorHex;
-            Name = o.Name; Description = o.Description; SpriteOrient = o.SpriteOrient; SpriteFacingDeg = o.SpriteFacingDeg;
+            Name = o.Name; Description = o.Description; SpriteOrient = o.SpriteOrient; SpriteFacingDeg = o.SpriteFacingDeg; ProjectileSprite = o.ProjectileSprite; ProjectileSpeed = o.ProjectileSpeed;
         }
     }
 
@@ -122,57 +123,70 @@ namespace GardenFight.Data
         public float Reward;
     }
 
+    /// <summary>
+    /// Clé d'une courbe : équivalent d'une <c>Keyframe</c> Unity (temps, valeur, tangentes d'entrée et de sortie).
+    /// Ici le temps est le numéro de vague et la valeur le niveau de difficulté.
+    /// </summary>
     [Serializable]
-    public sealed class DifficultyPoint
+    public sealed class CurveKey
     {
-        public float Wave;               // numéro de vague (1 = première)
-        public float Hp = 1f;
-        public float Speed = 1f;
-        public float Count = 1f;
-        public float Reward = 1f;
+        public float Time, Value, InTangent, OutTangent;
+        public CurveKey() { }
+        public CurveKey(float time, float value, float inTangent, float outTangent) { Time = time; Value = value; InTangent = inTangent; OutTangent = outTangent; }
+        public CurveKey Clone() => new CurveKey(Time, Value, InTangent, OutTangent);
     }
 
-    /// <summary>Courbe de difficulté pilotée par des points (difficulte.json), interpolée entre les points.</summary>
+    /// <summary>De combien chaque caractéristique suit le niveau de difficulté : multiplicateur = 1 + (niveau - 1) x poids.</summary>
+    [Serializable]
+    public sealed class DifficultyWeights
+    {
+        public float Hp = 1f, Speed = 0.125f, Count = 0.25f, Reward = 0.17f;
+        public DifficultyWeights Clone() => (DifficultyWeights)MemberwiseClone();
+    }
+
+    /// <summary>
+    /// Courbe de difficulté. Axe X : numéro de vague (1 à N). Axe Y : niveau de difficulté (1 = réglage de base).
+    /// Évaluée par interpolation cubique d'Hermite avec les tangentes des clés, comme <c>AnimationCurve.Evaluate</c> d'Unity
+    /// (valeur maintenue avant la première et après la dernière clé). Une tangente infinie donne un palier.
+    /// </summary>
     public sealed class DifficultyCurve
     {
-        public CurveInterpolation Interpolation = CurveInterpolation.Linear;
-        public List<DifficultyPoint> Points = new List<DifficultyPoint>();
+        public List<CurveKey> Keys = new List<CurveKey>();
+        public DifficultyWeights Weights = new DifficultyWeights();
 
         public DifficultyCurve Clone()
         {
-            var c = new DifficultyCurve { Interpolation = Interpolation };
-            foreach (var p in Points) c.Points.Add(new DifficultyPoint { Wave = p.Wave, Hp = p.Hp, Speed = p.Speed, Count = p.Count, Reward = p.Reward });
+            var c = new DifficultyCurve { Weights = Weights.Clone() };
+            foreach (var k in Keys) c.Keys.Add(k.Clone());
             return c;
         }
 
-        /// <summary>Multiplicateurs pour un numéro de vague. Avant le premier point / après le dernier : valeur maintenue.</summary>
-        public DifficultyMultipliers Evaluate(float wave)
+        /// <summary>Hauteur de la courbe pour un numéro de vague.</summary>
+        public float Level(float wave)
         {
-            if (Points.Count == 0) return new DifficultyMultipliers { Hp = 1f, Speed = 1f, Count = 1f, Reward = 1f };
-            var first = Points[0];
-            var last = Points[Points.Count - 1];
-            if (wave <= first.Wave) return From(first);
-            if (wave >= last.Wave) return From(last);
-            for (int i = 1; i < Points.Count; i++)
+            if (Keys.Count == 0) return 1f;
+            var first = Keys[0]; var last = Keys[Keys.Count - 1];
+            if (wave <= first.Time) return first.Value;
+            if (wave >= last.Time) return last.Value;
+            for (int i = 1; i < Keys.Count; i++)
             {
-                var b = Points[i];
-                if (wave > b.Wave) continue;
-                var a = Points[i - 1];
-                if (Interpolation == CurveInterpolation.Step) return From(a);
-                float t = (wave - a.Wave) / (b.Wave - a.Wave);
-                if (Interpolation == CurveInterpolation.Smoothstep) t = t * t * (3f - 2f * t);
-                return new DifficultyMultipliers
-                {
-                    Hp = a.Hp + (b.Hp - a.Hp) * t,
-                    Speed = a.Speed + (b.Speed - a.Speed) * t,
-                    Count = a.Count + (b.Count - a.Count) * t,
-                    Reward = a.Reward + (b.Reward - a.Reward) * t,
-                };
+                var b = Keys[i];
+                if (wave > b.Time) continue;
+                var a = Keys[i - 1];
+                float dt = b.Time - a.Time;
+                if (dt <= 0f || float.IsInfinity(a.OutTangent) || float.IsInfinity(b.InTangent)) return a.Value;
+                float u = (wave - a.Time) / dt, u2 = u * u, u3 = u2 * u;
+                return (2f * u3 - 3f * u2 + 1f) * a.Value + (u3 - 2f * u2 + u) * dt * a.OutTangent + (-2f * u3 + 3f * u2) * b.Value + (u3 - u2) * dt * b.InTangent;
             }
-            return From(last);
+            return last.Value;
         }
 
-        private static DifficultyMultipliers From(DifficultyPoint p) => new DifficultyMultipliers { Hp = p.Hp, Speed = p.Speed, Count = p.Count, Reward = p.Reward };
+        /// <summary>Multiplicateurs appliqués au début d'une vague : lus à la hauteur de la courbe.</summary>
+        public DifficultyMultipliers Evaluate(float wave)
+        {
+            float l = Level(wave);
+            return new DifficultyMultipliers { Hp = 1f + (l - 1f) * Weights.Hp, Speed = 1f + (l - 1f) * Weights.Speed, Count = 1f + (l - 1f) * Weights.Count, Reward = 1f + (l - 1f) * Weights.Reward };
+        }
     }
 
     public sealed class TerrainDefinition
@@ -198,6 +212,9 @@ namespace GardenFight.Data
     {
         public int StartingSeeds;
         public int StartingLives;
+        public int MaxLives;                    // plafond de la santé du potager
+        public float LivesRegenPerSecond;       // vies regagnées par seconde pendant une vague
+        public int LivesOnWaveClear;            // vies regagnées à chaque vague vaincue
         public bool AutoStartWaves;
         public float SpawnJitter;               // fraction [0..0.5] de variation aléatoire des intervalles d'apparition
         public float FixedStepSeconds;          // pas de la simulation
@@ -308,9 +325,9 @@ namespace GardenFight.Data
                 Waves[i].PrepTime = fresh.Waves[i].PrepTime;
                 Waves[i].ClearBonus = fresh.Waves[i].ClearBonus;
             }
-            Curve.Interpolation = fresh.Curve.Interpolation;
-            Curve.Points.Clear();
-            foreach (var p in fresh.Curve.Points) Curve.Points.Add(new DifficultyPoint { Wave = p.Wave, Hp = p.Hp, Speed = p.Speed, Count = p.Count, Reward = p.Reward });
+            Curve.Keys.Clear();
+            foreach (var k in fresh.Curve.Keys) Curve.Keys.Add(k.Clone());
+            Curve.Weights = fresh.Curve.Weights.Clone();
             var keepStep = Settings.FixedStepSeconds; // le pas de simulation ne change jamais en cours de partie
             Settings = fresh.Settings.Clone();
             Settings.FixedStepSeconds = keepStep;

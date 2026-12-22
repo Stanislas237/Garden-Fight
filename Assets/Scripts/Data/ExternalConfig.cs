@@ -72,7 +72,7 @@ namespace GardenFight.Data
 
         private static readonly HashSet<string> SettingKeys = new HashSet<string>
         {
-            "starting_seeds","starting_lives","auto_start_waves","spawn_jitter","fixed_step_seconds","max_game_speed","max_steps_per_frame",
+            "starting_seeds","starting_lives","max_lives","lives_regen_per_second","lives_on_wave_clear","auto_start_waves","spawn_jitter","fixed_step_seconds","max_game_speed","max_steps_per_frame",
             "max_enemies_per_wave","dominance_ratio_threshold","balance_test_budget","balance_test_max_seconds","telemetry_enabled","telemetry_decimal_separator"
         };
 
@@ -92,6 +92,9 @@ namespace GardenFight.Data
             {
                 case "starting_seeds": return s.StartingSeeds;
                 case "starting_lives": return s.StartingLives;
+                case "max_lives": return s.MaxLives;
+                case "lives_regen_per_second": return s.LivesRegenPerSecond;
+                case "lives_on_wave_clear": return s.LivesOnWaveClear;
                 case "spawn_jitter": return s.SpawnJitter;
                 case "fixed_step_seconds": return s.FixedStepSeconds;
                 case "max_game_speed": return s.MaxGameSpeed;
@@ -117,6 +120,9 @@ namespace GardenFight.Data
             {
                 case "starting_seeds": s.StartingSeeds = (int)d; return true;
                 case "starting_lives": s.StartingLives = (int)d; return true;
+                case "max_lives": s.MaxLives = (int)d; return true;
+                case "lives_regen_per_second": s.LivesRegenPerSecond = (float)d; return true;
+                case "lives_on_wave_clear": s.LivesOnWaveClear = (int)d; return true;
                 case "spawn_jitter": s.SpawnJitter = (float)d; return true;
                 case "max_game_speed": s.MaxGameSpeed = (float)d; return true;
                 case "max_enemies_per_wave": s.MaxEnemiesPerWave = (int)d; return true;
@@ -173,6 +179,7 @@ namespace GardenFight.Data
                 case "slow_factor": p.SlowFactor = (float)v; return true;
                 case "slow_duration": p.SlowDuration = (float)v; return true;
                 case "armor_pierce": p.ArmorPierce = (float)v; return true;
+                case "projectile_speed": p.ProjectileSpeed = (float)v; return true;
                 default: known = false; return false;
             }
         }

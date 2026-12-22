@@ -52,7 +52,7 @@ namespace GardenFight.Data
         private static readonly string[] EnemyRequired = { "id", "name", "movement", "max_hp", "speed", "reward_seeds", "damage_to_goal", "armor", "slow_resistance", "regen_per_second", "size", "color_hex" };
         private static readonly string[] EnemyOptional = { "description", "spawn_on_death_id", "spawn_on_death_count", "sprite_orient", "sprite_facing_deg" };
         private static readonly string[] DefenseRequired = { "id", "name", "attack_type", "target_priority", "cost", "damage", "range", "fire_rate", "splash_radius", "max_targets", "slow_factor", "slow_duration", "armor_pierce", "hits_ground", "hits_air", "size", "color_hex" };
-        private static readonly string[] DefenseOptional = { "description", "sprite_orient", "sprite_facing_deg" };
+        private static readonly string[] DefenseOptional = { "description", "sprite_orient", "sprite_facing_deg", "projectile_sprite", "projectile_speed" };
         private static readonly string[] WaveRequired = { "wave_id", "enemy_id", "count", "spawn_interval", "start_delay" };
 
         public static LoadResult Load(IDataSource source)
@@ -165,6 +165,8 @@ namespace GardenFight.Data
                     ColorHex = r.Str(row, "color_hex"),
                     SpriteOrient = r.EnumOptional(row, "sprite_orient", SpriteOrient.Flip),
                     SpriteFacingDeg = r.Float(row, "sprite_facing_deg", false, 0f),
+                    ProjectileSprite = r.Str(row, "projectile_sprite", false),
+                    ProjectileSpeed = r.Float(row, "projectile_speed", false, 0f),
                 });
             }
         }
@@ -235,23 +237,23 @@ namespace GardenFight.Data
         {
             var root = ParseRoot(text, DifficultyFile, report);
             if (root == null) return;
-            string mode = JsonRead.Str(root, "interpolation", DifficultyFile, report, true);
-            if (Enum.TryParse(mode, true, out CurveInterpolation ci) && Enum.IsDefined(typeof(CurveInterpolation), ci)) data.Curve.Interpolation = ci;
-            else report.Error("DIFF_INTERPOLATION", DifficultyFile, 0, "Interpolation '" + mode + "' inconnue.", "Valeurs possibles : linear, smoothstep, step.");
-            var pts = JsonRead.Array(root, "points", DifficultyFile, report, true);
-            if (pts == null) return;
-            foreach (var item in pts)
+            var w = JsonRead.Obj(root, "weights", DifficultyFile, report, true);
+            if (w != null)
+            {
+                data.Curve.Weights.Hp = (float)JsonRead.Num(w, "hp", DifficultyFile, report, true);
+                data.Curve.Weights.Speed = (float)JsonRead.Num(w, "speed", DifficultyFile, report, true);
+                data.Curve.Weights.Count = (float)JsonRead.Num(w, "count", DifficultyFile, report, true);
+                data.Curve.Weights.Reward = (float)JsonRead.Num(w, "reward", DifficultyFile, report, true);
+            }
+            var keys = JsonRead.Array(root, "curve", DifficultyFile, report, true);
+            if (keys == null) return;
+            foreach (var item in keys)
             {
                 var o = item as Dictionary<string, object>;
-                if (o == null) { report.Error("JSON_TYPE", DifficultyFile, 0, "Chaque point de la courbe doit être un objet { ... }."); continue; }
-                data.Curve.Points.Add(new DifficultyPoint
-                {
-                    Wave = (float)JsonRead.Num(o, "wave", DifficultyFile, report, true),
-                    Hp = (float)JsonRead.Num(o, "hp", DifficultyFile, report, true),
-                    Speed = (float)JsonRead.Num(o, "speed", DifficultyFile, report, true),
-                    Count = (float)JsonRead.Num(o, "count", DifficultyFile, report, true),
-                    Reward = (float)JsonRead.Num(o, "reward", DifficultyFile, report, true),
-                });
+                if (o == null) { report.Error("JSON_TYPE", DifficultyFile, 0, "Chaque clé de la courbe doit être un objet { ... }."); continue; }
+                data.Curve.Keys.Add(new CurveKey(
+                    (float)JsonRead.Num(o, "time", DifficultyFile, report, true), (float)JsonRead.Num(o, "value", DifficultyFile, report, true),
+                    (float)JsonRead.Num(o, "in", DifficultyFile, report, true), (float)JsonRead.Num(o, "out", DifficultyFile, report, true)));
             }
         }
 
@@ -267,6 +269,9 @@ namespace GardenFight.Data
                 var g = data.Settings;
                 g.StartingSeeds = (int)JsonRead.Num(s, "starting_seeds", f, report, true);
                 g.StartingLives = (int)JsonRead.Num(s, "starting_lives", f, report, true);
+                g.MaxLives = (int)JsonRead.Num(s, "max_lives", f, report, true);
+                g.LivesRegenPerSecond = (float)JsonRead.Num(s, "lives_regen_per_second", f, report, true);
+                g.LivesOnWaveClear = (int)JsonRead.Num(s, "lives_on_wave_clear", f, report, true);
                 g.AutoStartWaves = JsonRead.Bool(s, "auto_start_waves", f, report, true);
                 g.SpawnJitter = (float)JsonRead.Num(s, "spawn_jitter", f, report, true);
                 g.FixedStepSeconds = (float)JsonRead.Num(s, "fixed_step_seconds", f, report, true);

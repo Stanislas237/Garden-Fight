@@ -19,6 +19,7 @@ namespace GardenFight.Gameplay.Waves
         public int Next;
         public float Elapsed;
         public int Alive;
+        public float Level;            // hauteur de la courbe de difficulté lue au lancement de la vague
         public bool Cleared;
         public bool SpawnFinished => Next >= Events.Count;
     }
@@ -53,6 +54,8 @@ namespace GardenFight.Gameplay.Waves
         public bool AllStarted => NextWaveIndex > LastWaveIndex;
         public bool AllCleared => AllStarted && ClearedCount >= TotalWaves;
         public bool IsSpawning { get { for (int i = 0; i < Runs.Count; i++) if (!Runs[i].SpawnFinished) return true; return false; } }
+        /// <summary>Vrai tant qu'au moins une vague lancée n'est pas entièrement vaincue.</summary>
+        public bool AnyActive { get { for (int i = 0; i < Runs.Count; i++) if (!Runs[i].Cleared) return true; return false; } }
         public bool CanStartNext => !AllStarted && !IsSpawning;
         public float SecondsUntilNext => _countdownActive ? Math.Max(0f, _countdown) : -1f;
 
@@ -72,7 +75,7 @@ namespace GardenFight.Gameplay.Waves
             if (!CanStartNext) return false;
             int idx = NextWaveIndex++;
             var wave = _data.Waves[idx];
-            var run = new WaveRun { WaveIndex = idx, Multipliers = _data.Curve.Evaluate(idx + 1) };
+            var run = new WaveRun { WaveIndex = idx, Level = _data.Curve.Level(idx + 1), Multipliers = _data.Curve.Evaluate(idx + 1) };   // lecture de la courbe au début de la vague
             int order = 0;
             foreach (var g in wave.Groups)
             {
@@ -89,7 +92,7 @@ namespace GardenFight.Gameplay.Waves
             run.Events.Sort((a, b) => a.Time != b.Time ? a.Time.CompareTo(b.Time) : a.Order.CompareTo(b.Order));
             Runs.Add(run);
             _countdownActive = false;
-            _events.Publish(new WaveStarted(idx, wave.Id));
+            _events.Publish(new WaveStarted(idx, wave.Id, run.Level));
             return true;
         }
 

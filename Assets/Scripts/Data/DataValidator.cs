@@ -96,6 +96,7 @@ namespace GardenFight.Data
                 if (!(p.Range > 0f) || (maxRange > 0 && p.Range > maxRange)) r.Error("DEF_RANGE_INVALID", f, p.SourceLine, who + " : portée incohérente (" + p.Range + ").", "'range' doit être > 0 et ne pas dépasser la plus grande dimension du terrain (" + maxRange + " cases).");
                 if (!(p.FireRate > 0f)) r.Error("DEF_RATE_INVALID", f, p.SourceLine, who + " : cadence invalide (" + p.FireRate + ").", "'fire_rate' (tirs par seconde) doit être > 0.");
                 if (p.MaxTargets < 1 || p.MaxTargets > MaxTargetsCap) r.Error("DEF_MAXTARGETS_INVALID", f, p.SourceLine, who + " : 'max_targets' doit être entre 1 et " + MaxTargetsCap + ".");
+                if (p.ProjectileSpeed < 0f) r.Error("DEF_PROJECTILE_SPEED", f, p.SourceLine, who + " : 'projectile_speed' négatif.", "0 = effet instantané ; sinon des cases par seconde.");
                 if (p.AttackType == AttackType.Splash && !(p.SplashRadius > 0f)) r.Error("DEF_SPLASH_RADIUS", f, p.SourceLine, who + " : une attaque Splash exige 'splash_radius' > 0.");
                 if (p.SplashRadius < 0f) r.Error("DEF_SPLASH_RADIUS", f, p.SourceLine, who + " : 'splash_radius' négatif.");
                 if (p.SlowFactor < 0f || p.SlowFactor > MaxSlowFactorValue) r.Error("DEF_SLOW_RANGE", f, p.SourceLine, who + " : 'slow_factor' doit être entre 0 et " + MaxSlowFactorValue + ".");
@@ -146,6 +147,9 @@ namespace GardenFight.Data
             var s = d.Settings;
             if (s.StartingSeeds < 0) r.Error("CFG_SEEDS_NEGATIVE", f, 0, "'starting_seeds' ne peut pas être négatif.");
             if (s.StartingLives < 1) r.Error("CFG_LIVES_INVALID", f, 0, "'starting_lives' doit être >= 1.");
+            if (s.MaxLives < s.StartingLives) r.Error("CFG_MAXLIVES_INVALID", f, 0, "'max_lives' (" + s.MaxLives + ") doit être >= 'starting_lives' (" + s.StartingLives + ").");
+            if (s.LivesRegenPerSecond < 0f) r.Error("CFG_REGEN_INVALID", f, 0, "'lives_regen_per_second' ne peut pas être négatif.");
+            if (s.LivesOnWaveClear < 0) r.Error("CFG_HEAL_INVALID", f, 0, "'lives_on_wave_clear' ne peut pas être négatif.");
             if (s.SpawnJitter < 0f || s.SpawnJitter > MaxJitter) r.Error("CFG_JITTER_RANGE", f, 0, "'spawn_jitter' doit être entre 0 et " + MaxJitter + ".");
             if (s.FixedStepSeconds < MinStep || s.FixedStepSeconds > MaxStep) r.Error("CFG_STEP_RANGE", f, 0, "'fixed_step_seconds' doit être entre " + MinStep + " et " + MaxStep + ".");
             if (s.MaxGameSpeed < 1f || s.MaxGameSpeed > MaxSpeedCap) r.Error("CFG_SPEED_RANGE", f, 0, "'max_game_speed' doit être entre 1 et " + MaxSpeedCap + ".");
@@ -162,10 +166,11 @@ namespace GardenFight.Data
             const string f = DesignerDataLoader.WaveGroupsFile;
             if (d.Waves.Count == 0) r.Error("WAVE_NONE", DesignerDataLoader.WaveMetaFile, 0, "Aucune vague n'est définie.", "Ajoutez des vagues dans vagues.json et leurs groupes dans vagues.csv.");
             var seen = new HashSet<string>();
-            float maxCount = 1f;
-            foreach (var p in d.Curve.Points) if (p.Count > maxCount) maxCount = p.Count;
+            int waveNumber = 0;
             foreach (var w in d.Waves)
             {
+                waveNumber++;
+                float maxCount = Math.Max(1f, d.Curve.Evaluate(waveNumber).Count);   // effectif de cette vague d'après la courbe
                 if (string.IsNullOrWhiteSpace(w.Id)) { r.Error("WAVE_ID_MISSING", DesignerDataLoader.WaveMetaFile, 0, "Une vague n'a pas d'identifiant."); continue; }
                 if (!seen.Add(w.Id)) r.Error("WAVE_ID_DUP", DesignerDataLoader.WaveMetaFile, 0, "Vague '" + w.Id + "' déclarée plusieurs fois.", "Chaque vague doit avoir un 'id' unique.");
                 if (w.PrepTime < 0f) r.Error("WAVE_PREP_NEGATIVE", DesignerDataLoader.WaveMetaFile, 0, "Vague '" + w.Id + "' : 'prep_time' négatif.");
@@ -182,24 +187,36 @@ namespace GardenFight.Data
                     total += g.Count;
                 }
                 if (d.Settings.MaxEnemiesPerWave > 0 && total * maxCount > d.Settings.MaxEnemiesPerWave)
-                    r.Error("WAVE_TOO_LARGE", f, 0, "La vague '" + w.Id + "' compte jusqu'à " + (int)Math.Ceiling(total * maxCount) + " nuisibles (difficulté maximale incluse), au-delà de la limite " + d.Settings.MaxEnemiesPerWave + ".", "Réduisez les effectifs ou augmentez 'max_enemies_per_wave'.");
+                    r.Error("WAVE_TOO_LARGE", f, 0, "La vague '" + w.Id + "' compte jusqu'à " + (int)Math.Ceiling(total * maxCount) + " nuisibles (difficulté de cette vague incluse), au-delà de la limite " + d.Settings.MaxEnemiesPerWave + ".", "Réduisez les effectifs ou augmentez 'max_enemies_per_wave'.");
             }
         }
 
         private static void ValidateCurve(GameData d, ValidationReport r)
         {
             const string f = DesignerDataLoader.DifficultyFile;
-            var pts = d.Curve.Points;
-            if (pts.Count == 0) { r.Error("DIFF_EMPTY", f, 0, "La courbe de difficulté n'a aucun point.", "Ajoutez au moins un point dans difficulte.json."); return; }
-            for (int i = 0; i < pts.Count; i++)
+            var keys = d.Curve.Keys;
+            if (keys.Count < 2) { r.Error("DIFF_EMPTY", f, 0, "La courbe de difficulté doit avoir au moins 2 points (" + keys.Count + " trouvé(s)).", "Dans Unity : Assets/Data/GameDataSet > Difficulty Curve ; lancez Tools > Potager Defense > Import Designer Data pour initialiser la courbe depuis difficulte.json."); return; }
+            for (int i = 0; i < keys.Count; i++)
             {
-                var p = pts[i];
-                if (p.Wave < 1f) r.Error("DIFF_WAVE_INVALID", f, 0, "Point " + (i + 1) + " : 'wave' doit être >= 1.");
-                if (i > 0 && p.Wave <= pts[i - 1].Wave) r.Error("DIFF_ORDER", f, 0, "Point " + (i + 1) + " : les numéros de vague doivent être strictement croissants.");
-                if (!(p.Hp > 0f) || !(p.Speed > 0f) || !(p.Count > 0f) || !(p.Reward >= 0f)) r.Error("DIFF_MULTIPLIER_INVALID", f, 0, "Point " + (i + 1) + " : multiplicateurs hp/speed/count > 0 et reward >= 0 requis.");
+                var k = keys[i];
+                if (float.IsNaN(k.Time) || float.IsNaN(k.Value) || float.IsNaN(k.InTangent) || float.IsNaN(k.OutTangent)) r.Error("DIFF_MULTIPLIER_INVALID", f, 0, "Point " + (i + 1) + " : valeur non numérique.");
+                if (k.Time < 1f) r.Error("DIFF_WAVE_INVALID", f, 0, "Point " + (i + 1) + " : le numéro de vague (axe X) doit être >= 1.");
+                if (i > 0 && k.Time <= keys[i - 1].Time) r.Error("DIFF_ORDER", f, 0, "Point " + (i + 1) + " : les numéros de vague (axe X) doivent être strictement croissants.");
             }
-            if (d.Waves.Count > 0 && pts[pts.Count - 1].Wave < d.Waves.Count)
-                r.Warning("DIFF_SHORT", f, 0, "La courbe s'arrête à la vague " + pts[pts.Count - 1].Wave + " alors que le jeu compte " + d.Waves.Count + " vagues : la dernière valeur est maintenue.");
+            var wt = d.Curve.Weights;
+            if (wt.Hp < 0f || wt.Speed < 0f || wt.Count < 0f || wt.Reward < 0f) r.Error("DIFF_WEIGHT_INVALID", f, 0, "Les poids hp/speed/count/reward doivent être >= 0.");
+            if (r.HasCode("DIFF_ORDER") || r.HasCode("DIFF_MULTIPLIER_INVALID")) return;
+            for (int n = 1; n <= Math.Max(1, d.Waves.Count); n++)
+            {
+                var m = d.Curve.Evaluate(n);
+                if (!(m.Hp > 0f) || !(m.Speed > 0f) || !(m.Count > 0f) || !(m.Reward >= 0f))
+                {
+                    r.Error("DIFF_MULTIPLIER_INVALID", f, 0, "Vague " + n + " : la courbe donne un niveau " + d.Curve.Level(n).ToString("0.##") + " qui rend un multiplicateur nul ou négatif.", "Relevez la courbe ou baissez les poids dans difficulte.json.");
+                    break;
+                }
+            }
+            if (d.Waves.Count > 0 && keys[keys.Count - 1].Time < d.Waves.Count)
+                r.Warning("DIFF_SHORT", f, 0, "La courbe s'arrête à la vague " + keys[keys.Count - 1].Time + " alors que le jeu compte " + d.Waves.Count + " vagues : la dernière valeur est maintenue.");
         }
 
         private static void ValidateScenarios(GameData d, ValidationReport r)
