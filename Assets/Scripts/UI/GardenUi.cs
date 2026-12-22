@@ -93,7 +93,7 @@ namespace GardenFight.UI
             var p2 = UiKit.At(top, "Lives", Corner.TL, MarginX + 164, 18, 190, 54); UiKit.Skin(p2, UiStyle.Pill, 190, 54);
             UiKit.Icon(p2, "i", UiKit.Spr("Icons", "icon_life"), 50, Corner.TL, 6, 2);
             _lives = UiKit.TextAt(p2, "0", 30, 700, Pal.Brown, TextAlignmentOptions.MidlineLeft, Corner.TL, 64, 0, 56, 54);
-            _livesMax = UiKit.TextAt(p2, "/ " + _session.World.Data.Settings.StartingLives, 17, 500, Pal.TextSoft, TextAlignmentOptions.MidlineLeft, Corner.TL, 112, 3, 70, 54);
+            _livesMax = UiKit.TextAt(p2, "/ " + _session.World.Data.Settings.MaxLives, 17, 500, Pal.TextSoft, TextAlignmentOptions.MidlineLeft, Corner.TL, 112, 3, 70, 54);
 
             var bn = UiKit.At(top, "Banner", Corner.TC, 0, 8, 520, 64);
             UiKit.Icon(bn, "flag", UiKit.Spr("Icons", "icon_wave"), 40, Corner.TL, 52, 0);
@@ -344,7 +344,7 @@ namespace GardenFight.UI
             var w = _session.World; var wd = w.Waves;
             if (wd.AllStarted) { _waveSub.text = "Toutes les vagues sont lancées"; foreach (var r in _rows) r.Root.gameObject.SetActive(false); SetDanger(0); return; }
             int idx = wd.NextWaveIndex; var wave = w.Data.Waves[idx]; var m = w.Data.Curve.Evaluate(idx + 1);
-            _waveSub.text = (idx + 1) + " · " + wave.Label;
+            _waveSub.text = (idx + 1) + " · " + wave.Label + " · ×" + w.Data.Curve.Level(idx + 1).ToString("0.0#", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"));
             var merged = new List<KeyValuePair<EnemyDefinition, int>>();
             foreach (var g in wave.Groups) { var e = w.Data.GetEnemy(g.EnemyId); int c = Mathf.Max(1, Mathf.RoundToInt(g.Count * m.Count)); int k = merged.FindIndex(p => p.Key == e); if (k >= 0) merged[k] = new KeyValuePair<EnemyDefinition, int>(e, merged[k].Value + c); else merged.Add(new KeyValuePair<EnemyDefinition, int>(e, c)); }
             for (int i = 0; i < MaxRows; i++)

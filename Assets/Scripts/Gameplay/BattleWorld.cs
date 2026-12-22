@@ -41,7 +41,9 @@ namespace GardenFight.Gameplay
         private readonly List<Enemy> _children = new List<Enemy>();
         private int _nextEnemyId = 1;
 
+        private float _lifeAcc;
         public int Lives { get; private set; }
+        public IReadOnlyList<Projectile> Projectiles => _combat.Projectiles;
         public GameResult Result { get; private set; }
         public long StepCount { get; private set; }
         public float Step { get; }
@@ -57,7 +59,7 @@ namespace GardenFight.Gameplay
             Grid = new PlacementGrid(data.Terrain, Path);
             Wallet = new SeedWallet(Options.StartingSeedsOverride >= 0 ? Options.StartingSeedsOverride : data.Settings.StartingSeeds, Events);
             Lives = data.Settings.StartingLives;
-            _combat = new CombatSystem(Events);
+            _combat = new CombatSystem(Events, Path);
             Waves = new WaveDirector(data, new SeededRandom(Options.Seed), Events, Options.ForceAutoStart, Options.FirstWaveIndex, Options.LastWaveIndex, SpawnFromWave);
         }
 
@@ -88,12 +90,33 @@ namespace GardenFight.Gameplay
             StepCount++;
             float dt = Step;
             Waves.Tick(dt);
+            RegenLives(dt);
             UpdateStatuses(dt);
             MoveEnemies(dt);
             _combat.Update(dt, Defenses, Enemies);
+            _combat.UpdateProjectiles(dt, Enemies);
             ResolveEnemies();
-            Waves.CheckCleared(Wallet.Earn);
+            int cleared = Waves.CheckCleared(Wallet.Earn);
+            if (cleared > 0) Heal(cleared * Data.Settings.LivesOnWaveClear);
             EvaluateOutcome();
+        }
+
+        /// <summary>La santé du potager se régénère progressivement tant qu'une vague est en cours.</summary>
+        private void RegenLives(float dt)
+        {
+            if (Options.InfiniteLives || Lives >= Data.Settings.MaxLives || !Waves.AnyActive) { return; }
+            _lifeAcc += Data.Settings.LivesRegenPerSecond * dt;
+            if (_lifeAcc < 1f) return;
+            int whole = (int)_lifeAcc; _lifeAcc -= whole;
+            Heal(whole);
+        }
+
+        private void Heal(int amount)
+        {
+            if (amount <= 0 || Options.InfiniteLives) return;
+            int before = Lives;
+            Lives = Math.Min(Data.Settings.MaxLives, Lives + amount);
+            if (Lives != before) Events.Publish(new LivesChanged(Lives));
         }
 
         private void SpawnFromWave(EnemyDefinition def, int waveIndex, DifficultyMultipliers m)
@@ -191,6 +214,8 @@ namespace GardenFight.Gameplay
             Mix((ulong)StepCount); Mix((ulong)Lives); Mix((ulong)Wallet.Seeds); Mix((ulong)Killed); Mix((ulong)Leaked); Mix((ulong)Spawned);
             for (int i = 0; i < Enemies.Count; i++) { Mix((ulong)Enemies[i].UniqueId); Mix((uint)BitConverter.SingleToInt32Bits(Enemies[i].Hp)); Mix((uint)BitConverter.SingleToInt32Bits(Enemies[i].Distance)); }
             for (int i = 0; i < Defenses.Count; i++) Mix((uint)BitConverter.SingleToInt32Bits(Defenses[i].Stats.Damage));
+            var pr = _combat.Projectiles;
+            for (int i = 0; i < pr.Count; i++) { Mix((ulong)pr[i].Id); Mix((uint)BitConverter.SingleToInt32Bits(pr[i].Position.X)); Mix((uint)BitConverter.SingleToInt32Bits(pr[i].Position.Y)); }
             return h;
         }
     }

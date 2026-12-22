@@ -10,10 +10,10 @@ Observer la vague suivante (info) → acheter et placer des protections → lanc
 Toucher/cliquer une protection en bas pour la sélectionner, puis une case libre pour la poser. Toucher une protection posée : portée et fiche. Toucher un nuisible : fiche. Boutons : Lancer la vague, vitesse (x1, x2, x4), Pause. Éditeur : **F5** recharge les données.
 
 ## Règles
-Victoire : toutes les vagues lancées et tous les nuisibles éliminés (y compris ceux libérés à la mort d'un autre) avec au moins 1 vie. Défaite : vies à 0. Un nuisible qui atteint le panier retire `damage_to_goal` vies.
+Victoire : toutes les vagues lancées et tous les nuisibles éliminés (y compris ceux libérés à la mort d'un autre) avec au moins 1 vie. Défaite : vies à 0. Un nuisible qui atteint le panier retire `damage_to_goal` vies. **La santé du potager se régénère** : environ +1 vie toutes les 10 s pendant qu'une vague est en cours, +4 vies à chaque vague vaincue, avec un maximum (valeurs provisoires dans `configuration.json` : `lives_regen_per_second`, `lives_on_wave_clear`, `max_lives`).
 
 ## Ressources
-**Graines** : départ, récompense par nuisible, bonus de fin de vague. Dépense : achat de protections (pas de revente dans cette version). **Vies** : 20 au départ (valeur provisoire).
+**Graines** : départ, récompense par nuisible, bonus de fin de vague. Dépense : achat de protections (pas de revente dans cette version). **Vies** : 20 au départ, maximum 30 (valeurs provisoires).
 
 ## Nuisibles (12, valeurs provisoires)
 | Nom | Déplacement | PV | Vitesse | Récompense | Armure |

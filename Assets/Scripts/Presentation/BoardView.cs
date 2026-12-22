@@ -24,6 +24,8 @@ namespace GardenFight.Runtime
         private const float DeathSeconds = 0.6f, DeathFall = 0.3f, DeathEndScale = 0.7f;
         private const float TurnDefenseDegPerSecond = 540f, MaxTiltDeg = 35f, FlipDeadZone = 0.05f; // VISUAL : orientation des protections
         private const bool IdleIsFirstFrame = true;           // le repos = cadre 1 de l'animation de tir (même dessin que les cadres suivants)
+        private const float EnemyTiltMax = 90f;                // FlipTilt des ennemis : miroir selon le côté + rotation résiduelle (jusqu'à 90° pour les segments verticaux)
+        private const float ProjCells = 0.5f, ProjArc = 0.7f, ProjSpinDegPerSecond = 540f;   // VISUAL : projectiles
         private const float PhaseStep = 0.37f;                // décale la marche de chaque nuisible
         private const float FramePad = 0.6f, FramePx = 70f, FrameBorder = 5f, MaskPxPerCell = 32f, GhostAlpha = 0.62f; // VISUAL : maquette (1 case = 70 px)
         private static readonly Color Grass = new(0.60f, 0.72f, 0.55f), Grass2 = new(0.55f, 0.68f, 0.50f), Soil = new(0.76f, 0.45f, 0.32f), Rock = new(0.35f, 0.42f, 0.33f);
@@ -34,6 +36,10 @@ namespace GardenFight.Runtime
             public int Stamp; public float Half; public bool Final; public Color Base;
             public Sprite[] Walk; public float AnimT; public float Rot; public bool FacingRight = true; public SpriteRenderer Shadow, SlowRing;
         }
+        private sealed class ProjView { public GameObject Go; public SpriteRenderer Sr; public int Stamp; public float Spin; public bool Teardrop; }
+        private readonly Dictionary<int, ProjView> _projs = new Dictionary<int, ProjView>();
+        private readonly Stack<ProjView> _projPool = new Stack<ProjView>();
+        private readonly List<int> _projStale = new List<int>();
         private sealed class Fx { public GameObject Go; public SpriteRenderer Sr; public float Left; }
         private sealed class Ghost { public GameObject Go; public SpriteRenderer Sr; public float T; public Vector3 Pos; public float Scale; }
         private sealed class DefenseView { public SpriteRenderer Sr; public Sprite Idle; public Sprite[] Fire; public float T = -1f; public DefenseInstance Inst; public float AimX, AimY, Rot; public bool HasAim, FacesRight = true; }
@@ -65,6 +71,7 @@ namespace GardenFight.Runtime
             _cellHl = NewSprite("cell", hl.Sprite, Color.white, 3, root); _cellHl.drawMode = SpriteDrawMode.Sliced; _cellHl.size = Vector2.one * (1f + 2f * hl.Pad / FramePx); _cellHl.gameObject.SetActive(false);
             world.Events.Subscribe<DefensePlaced>(e => AddDefense(e.Defense));
             world.Events.Subscribe<DefenseFired>(OnFired);
+            world.Events.Subscribe<ProjectileLanded>(OnLanded);
             world.Events.Subscribe<EnemyKilled>(OnKilled);
         }
 
@@ -226,6 +233,7 @@ namespace GardenFight.Runtime
         {
             if (e.Defense.Index < _defenses.Count && _defenses[e.Defense.Index].Fire.Length > 0) _defenses[e.Defense.Index].T = 0f;
             var def = e.Defense.Def;
+            if (def.ProjectileSpeed > 0f) return;   // les effets partent du projectile : voir ProjectileLanded et SyncProjectiles
             Color col = ColorUtil.Parse(def.ColorHex, Color.white);
             if (def.AttackType == AttackType.Splash)
                 Flash(SpriteFactory.Circle, new Vector2(e.To.X, e.To.Y), 2f * def.SplashRadius * Vector3.one, new Color(col.r, col.g, col.b, 0.45f));
@@ -237,6 +245,12 @@ namespace GardenFight.Runtime
                 var diff = to - from;
                 Flash(_tracer, from, new Vector3(diff.magnitude, 0.09f, 1f), Color.white, Mathf.Atan2(diff.y, diff.x) * Mathf.Rad2Deg);
             }
+        }
+
+        private void OnLanded(ProjectileLanded e)
+        {
+            var col = ColorUtil.Parse(_world.Defenses[e.DefenseIndex].Def.ColorHex, Color.white);
+            Flash(SpriteFactory.Circle, new Vector2(e.Position.X, e.Position.Y), Vector3.one * e.Radius * 2f, new Color(col.r, col.g, col.b, 0.45f));
         }
 
         private void Flash(Sprite sprite, Vector2 pos, Vector3 scale, Color color, float angle = 0f)
@@ -302,6 +316,7 @@ namespace GardenFight.Runtime
             _stale.Clear();
             foreach (var kv in _enemies) if (kv.Value.Stamp != _stamp) _stale.Add(kv.Key);
             foreach (var id in _stale) { var v = _enemies[id]; v.Go.SetActive(false); v.Bg.gameObject.SetActive(false); v.Fill.gameObject.SetActive(false); v.Shadow.gameObject.SetActive(false); v.SlowRing.gameObject.SetActive(false); _enemyPool.Push(v); _enemies.Remove(id); }
+            SyncProjectiles(simDt);
             AimDefenses(realDt);
             UpdateDefenses(simDt);
             UpdateGhosts(simDt);
@@ -318,6 +333,20 @@ namespace GardenFight.Runtime
         {
             if (!v.Final) { v.Go.transform.rotation = Quaternion.Euler(0, 0, e.Def.Movement == Movement.Air ? 45f : 0f); return; }
             var dir = _world.Path.DirectionAt(e.Distance);
+            if (e.Def.SpriteOrient == SpriteOrient.None) return;
+            if (e.Def.SpriteOrient == SpriteOrient.FlipTilt)
+            {
+                // Le dessin n'est jamais retourné la tête en bas : miroir gauche/droite selon le sens de marche, puis rotation résiduelle.
+                if (Mathf.Abs(dir.X) > FlipDeadZone) v.FacingRight = dir.X > 0f;
+                bool imageRight = Mathf.Cos(e.Def.SpriteFacingDeg * Mathf.Deg2Rad) >= 0f;
+                v.Body.flipX = v.FacingRight != imageRight;
+                float effective = v.Body.flipX ? 180f - e.Def.SpriteFacingDeg : e.Def.SpriteFacingDeg;
+                float heading = Mathf.Atan2(dir.Y, dir.X) * Mathf.Rad2Deg;
+                float goal = Mathf.Clamp(Mathf.DeltaAngle(effective, heading), -EnemyTiltMax, EnemyTiltMax);
+                v.Rot = Mathf.MoveTowardsAngle(v.Rot, goal, TurnDegPerSecond * realDt);
+                v.Go.transform.rotation = Quaternion.Euler(0, 0, v.Rot);
+                return;
+            }
             if (e.Def.SpriteOrient == SpriteOrient.Flip)
             {
                 if (Mathf.Abs(dir.X) > Mathf.Abs(dir.Y)) v.FacingRight = dir.X > 0f;   // en déplacement vertical : on garde le dernier côté
@@ -366,6 +395,41 @@ namespace GardenFight.Runtime
                 dv.Rot = Mathf.MoveTowardsAngle(dv.Rot, goal, TurnDefenseDegPerSecond * realDt);
                 dv.Sr.transform.rotation = Quaternion.Euler(0, 0, dv.Rot);
             }
+        }
+
+        /// <summary>Projectiles en vol (la logique est dans BattleWorld : effets à l'arrivée). Tir en cloche : trajectoire en arc et rotation.</summary>
+        private void SyncProjectiles(float simDt)
+        {
+            var list = _world.Projectiles;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var p = list[i];
+                if (!_projs.TryGetValue(p.Id, out var v))
+                {
+                    v = _projPool.Count > 0 ? _projPool.Pop() : NewProj(); v.Go.SetActive(true); v.Spin = 0f; SetupProj(v, p); _projs[p.Id] = v;
+                }
+                v.Stamp = _stamp;
+                float arc = p.Lob ? Mathf.Sin(Mathf.PI * p.Progress01) * ProjArc : 0f;
+                v.Go.transform.position = new Vector3(p.Position.X, p.Position.Y + arc, 0f);
+                if (p.Lob) { v.Spin += ProjSpinDegPerSecond * simDt; v.Go.transform.rotation = Quaternion.Euler(0, 0, v.Spin); }
+                else if (v.Teardrop) v.Go.transform.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(p.Direction.Y, p.Direction.X) * Mathf.Rad2Deg - 90f);   // goutte : pointe vers le haut dans le dessin
+            }
+            _projStale.Clear();
+            foreach (var kv in _projs) if (kv.Value.Stamp != _stamp) _projStale.Add(kv.Key);
+            foreach (var id in _projStale) { var v = _projs[id]; v.Go.SetActive(false); _projPool.Push(v); _projs.Remove(id); }
+        }
+
+        private ProjView NewProj() { var sr = NewSprite("projectile", SpriteFactory.Square, Color.white, 28, _root); return new ProjView { Go = sr.gameObject, Sr = sr }; }
+
+        private void SetupProj(ProjView v, Projectile p)
+        {
+            var def = p.Source.Def;
+            var final = string.IsNullOrEmpty(def.ProjectileSprite) ? null : SpriteFactory.Final("Enemies", def.ProjectileSprite);
+            v.Sr.sprite = final != null ? final : SpriteFactory.Circle;
+            v.Sr.color = final != null ? Color.white : ColorUtil.Parse(def.ColorHex, Color.white);
+            v.Go.transform.localScale = Vector3.one * (VisualCells(ProjCells, final != null) / v.Sr.sprite.bounds.size.x);
+            v.Teardrop = final != null && (def.ProjectileSprite.EndsWith("drop") || def.ProjectileSprite.EndsWith("water"));
+            v.Go.transform.rotation = Quaternion.identity;
         }
 
         private void UpdateDefenses(float simDt)
@@ -420,7 +484,7 @@ namespace GardenFight.Runtime
             v.AnimT = e.UniqueId * PhaseStep;
             var dir = _world.Path.DirectionAt(e.Distance);
             v.FacingRight = dir.X >= 0f;
-            v.Rot = Mathf.Atan2(dir.Y, dir.X) * Mathf.Rad2Deg - e.Def.SpriteFacingDeg;
+            v.Rot = e.Def.SpriteOrient == SpriteOrient.Rotate ? Mathf.Atan2(dir.Y, dir.X) * Mathf.Rad2Deg - e.Def.SpriteFacingDeg : 0f;
         }
     }
 }
