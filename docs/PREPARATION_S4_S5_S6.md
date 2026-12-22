@@ -2,12 +2,13 @@
 
 | Jalon | Élément | État |
 |---|---|---|
-| S4 | Format de courbe (`difficulte.json`), points, interpolation linear/smoothstep/step | **Fait** (validé, testé) |
-| S4 | Lecture runtime (multiplicateurs hp/vitesse/effectif/récompense appliqués par vague) | **Fait** (testé) |
-| S4 | Interface de modification de la courbe | **À faire** (aujourd'hui : édition du JSON ; aucune fenêtre graphique) |
-| S5 | Fichier de configuration à côté du build, chargement, F5, validation, conservation en cas d'échec, journal | **Code et tests purs faits** ; non testé dans un vrai build |
-| S5 | Télémétrie CSV | **Code et tests faits** |
-| S5 | Simulation accélérée déterministe + test normal/accéléré | **Fait** (testé) ; pas de fenêtre de lancement de simulation hors Balance Inspector |
-| S5 | Comparaison de résultats | **Fait** pour le Balance Inspector (instantanés JSON) ; pas de comparaison de télémétrie |
-| S6 | Contrat final, rapport, guide designer | Squelettes/brouillons (`CONTRAT.md`, `RAPPORT.md`) |
+| S4 | Courbe de difficulté **dessinée à la souris** (`AnimationCurve` dans `GameDataSet`), axes : X = numéro de vague, Y = niveau de difficulté | **Fait** (code + éditeur) ; interface = l'éditeur de courbe d'Unity avec aperçu des multiplicateurs |
+| S4 | Lecture runtime : hauteur lue au début de chaque vague, multiplicateurs hp / vitesse / effectifs / graines | **Fait** (testé : changer la courbe change la vague, sans toucher au code) |
+| S4 | Équivalence avec `AnimationCurve.Evaluate` d'Unity | Test écrit (`UnityOnly`), **non exécuté ici** |
+| S5 | Fichier de configuration à côté du build, F5, validation, conservation en cas d'échec, journal | **Code et tests purs faits** ; non testé dans un vrai build |
+| S5 | Télémétrie CSV | **Code et tests faits** ; lecture dans Excel non vérifiée |
+| S5 | Simulation accélérée déterministe | **Fait** (testé) |
+| S5 | Comparaison de résultats | **Fait** pour le Balance Inspector |
+| S6 | **Contrat final signé** : impression, signatures manuscrites, photo `CONTRAT_signe.jpg` à côté de `CONTRAT.md` | **À faire — au plus tard le 10 janvier 2027** (brouillon rédigé : `CONTRAT.md`) |
+| S6 | Rapport, guide designer | Squelette (`RAPPORT.md`) ; `GUIDE_DESIGNER.md` à jour |
 | S6 | Build exécutable, vidéo, release v1.0, mobile | **À faire** |

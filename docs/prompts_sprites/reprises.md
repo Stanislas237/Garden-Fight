@@ -19,5 +19,11 @@ Les planches S17 et S18 sont découpées **après** S09, S10 et S13 : leurs fich
 
 Prompts : reprendre `sheet_012.md` (crow + queen_aphid), `sheet_009.md`/`sheet_010.md` (snail + mole : une seule planche, 4 cadres chacun) et `sheet_013.md` (sprinkler seul : 4 cadres, le reste de la planche vide), en ajoutant le paragraphe ci-dessus.
 
+## Constat du 14/12 sur le dépôt (défenses)
+- Il n'existe **aucune planche tracteur + filet** (S15). Les cadres `tractor_fire_*` et `net_fire_*` qui existaient étaient des copies de la catapulte et du désherbant : ils ont été **retirés** (le tracteur et le filet restent donc statiques).
+- Contenu réel des fichiers : `sheet_014` = épouvantail + arroseur, `sheet_015` = pulvérisateur + granulés, `sheet_016` = catapulte + désherbant. Les identifiants du manifeste (S13 à S16) ne correspondent pas aux numéros de fichiers : **toujours donner explicitement le couple `-Planche` / `-Id` au découpage** (S13 ← sheet_014, S14 ← sheet_015, S16 ← sheet_016).
+- À générer : **S15 = tracteur + filet** (`sheet_015.png` est déjà pris : l'enregistrer sous `sheet_019.png` et lancer `-Planche sheet_019.png -Id S15`). Le tracteur est dessiné vu de 3/4 regardant à gauche : demander « regarde vers la DROITE ».
+- Dessins qui diffèrent du sprite fixe : arroseur (fixe bleu/gris, S18 vert), pulvérisateur (fixe avec tuyau, cadres sans tuyau), désherbant (fixe en bidon, cadres en bouteille). À harmoniser en joignant bien le sprite fixe comme référence.
+
 ## Mouvement mesuré (pourcentage de pixels qui changent entre deux cadres, planches reçues)
 Faibles (< 12 %) : mole 6,8 · sprinkler 8,3 · snail 10,7. Limites : ant 13,4 · beetle 14,7 · net 15,6 · aphid 15,7. Bons : tous les autres (19 à 45 %). Mesure indicative : elle ne distingue pas un déplacement d'une déformation.

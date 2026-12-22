@@ -33,4 +33,6 @@ MonoBehaviour:
     ColorHex: '#C9A15A'
     SpriteOrient: 1
     SpriteFacingDeg: 0
+    ProjectileSprite: 
+    ProjectileSpeed: 0
     SourceLine: 3

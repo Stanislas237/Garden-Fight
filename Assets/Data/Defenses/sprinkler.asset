@@ -33,4 +33,6 @@ MonoBehaviour:
     ColorHex: '#4FA3D9'
     SpriteOrient: 2
     SpriteFacingDeg: 0
+    ProjectileSprite: proj_water
+    ProjectileSpeed: 9
     SourceLine: 4

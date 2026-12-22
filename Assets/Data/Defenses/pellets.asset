@@ -33,4 +33,6 @@ MonoBehaviour:
     ColorHex: '#C94F4F'
     SpriteOrient: 1
     SpriteFacingDeg: 0
+    ProjectileSprite: proj_pellet
+    ProjectileSpeed: 10
     SourceLine: 6

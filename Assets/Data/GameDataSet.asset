@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db3a06fcdd26e9281af24d3ae7d1076c, type: 3}
   m_Name: GameDataSet
   m_EditorClassIdentifier: 
-  sourceHash: f9daf94c891e8349039d2dd22b8057c20c0c8415b0f7b83882307f0088be2caf
-  importedUtc: 2026-12-13T20:56:28.4831389Z
+  sourceHash: 4c3780b01af04558dafbad6b2cce0dd938f3134a7fad5365cf5306a9a7b604ac
+  importedUtc: 2026-12-22T15:59:49.5161984Z
   enemies:
   - {fileID: 11400000, guid: 48320f0a8af7c624096af4e43c4b2143, type: 2}
   - {fileID: 11400000, guid: c0b6958aff68a8242aedb02aa1ea58d8, type: 2}
@@ -50,6 +50,9 @@ MonoBehaviour:
   settings:
     StartingSeeds: 200
     StartingLives: 20
+    MaxLives: 30
+    LivesRegenPerSecond: 0.1
+    LivesOnWaveClear: 4
     AutoStartWaves: 0
     SpawnJitter: 0.1
     FixedStepSeconds: 0.0166667
@@ -61,33 +64,63 @@ MonoBehaviour:
     BalanceTestMaxSeconds: 600
     TelemetryEnabled: 1
     TelemetryDecimalSeparator: ','
-  interpolation: 0
-  curvePoints:
-  - Wave: 1
+  difficultyCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0.05
+      outSlope: 0.05
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3
+      value: 1.1
+      inSlope: 0.075
+      outSlope: 0.075
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 5
+      value: 1.3
+      inSlope: 0.12
+      outSlope: 0.12
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 8
+      value: 1.7
+      inSlope: 0.18
+      outSlope: 0.18
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 10
+      value: 2.2
+      inSlope: 0.25
+      outSlope: 0.25
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  difficultyWeights:
     Hp: 1
-    Speed: 1
-    Count: 1
-    Reward: 1
-  - Wave: 3
-    Hp: 1.1
-    Speed: 1
-    Count: 1
-    Reward: 1
-  - Wave: 5
-    Hp: 1.3
-    Speed: 1.05
-    Count: 1.1
-    Reward: 1
-  - Wave: 8
-    Hp: 1.7
-    Speed: 1.1
-    Count: 1.2
-    Reward: 1.1
-  - Wave: 10
-    Hp: 2.2
-    Speed: 1.15
-    Count: 1.3
-    Reward: 1.2
+    Speed: 0.125
+    Count: 0.25
+    Reward: 0.17
+  curveSeeded: 1
   terrainId: potager_01
   terrainName: Le potager de Mamie
   terrainWidth: 12
@@ -132,6 +165,9 @@ MonoBehaviour:
     - spawn_jitter
     - auto_start_waves
     - telemetry_enabled
+    - max_lives
+    - lives_regen_per_second
+    - lives_on_wave_clear
     AllowedEnemyFields:
     - max_hp
     - speed

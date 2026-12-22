@@ -19,7 +19,7 @@ MonoBehaviour:
     AttackType: 2
     TargetPriority: 0
     Cost: 150
-    Damage: 3
+    Damage: 2.8
     Range: 1.5
     FireRate: 4
     SplashRadius: 0
@@ -33,4 +33,6 @@ MonoBehaviour:
     ColorHex: '#3E8E41'
     SpriteOrient: 1
     SpriteFacingDeg: 180
+    ProjectileSprite: 
+    ProjectileSpeed: 0
     SourceLine: 7

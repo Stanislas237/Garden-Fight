@@ -1,0 +1,11 @@
+add() { for p in "$@"; do git add -A -- "$p"; done; }
+add Assets/Scripts/Data Assets/Scripts/Configuration Assets/Scripts/Tools Assets/Scripts/Build Assets/Scripts/Gameplay/Waves donnees/difficulte.json docs/GUIDE_DESIGNER.md
+git commit -q -m "feat(difficulty): draw the difficulty curve in Unity with an AnimationCurve read at each wave start"
+add Assets/Scripts/Gameplay Assets/Scripts/UI Assets/Scripts/Presentation donnees/configuration.json donnees/protections.csv docs/FICHE.md docs/EQUILIBRAGE.md
+git commit -q -m "feat(gameplay): regenerate garden health and apply damage when projectiles arrive"
+add donnees/nuisibles.csv docs/ART_DIRECTION.md
+git commit -q -m "fix(art): flip and tilt ant, aphid and beetle so they never walk upside down"
+add donnees_invalides tools/generate_invalid_datasets.py Assets/Tests
+git commit -q -m "test(validation): cover the curve, garden health and projectiles and regenerate invalid datasets"
+git add -A
+git commit -q -m "docs(project): draft the contract and document the new requirements"

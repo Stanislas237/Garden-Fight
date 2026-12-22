@@ -10,6 +10,9 @@ Dépôt : https://github.com/Stanislas237/Garden-Fight — statut : **jalons S1,
 3. Ouvrir `Assets/Scenes/MainMenu.unity` et appuyer sur Play.
 4. Pendant une partie : toucher/cliquer une protection en bas, puis une case libre ; **F5** recharge les données.
 
+## Échéances
+Contrat signé (photo à côté de `CONTRAT.md`) : **au plus tard le 10 janvier 2027** (semaine 6).
+
 ## Outils (menu Tools > Potager Defense)
 Import Designer Data · Balance Inspector · Build Windows (validated).
 
