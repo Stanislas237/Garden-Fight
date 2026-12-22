@@ -44,3 +44,6 @@ Chaque protection se tourne vers l'ennemi qu'elle cible, y compris entre deux ti
 `Flip` = miroir gauche/droite selon le côté de la cible. `FlipTilt` = miroir + inclinaison de 35° au plus vers la hauteur de la cible. `Rotate` (rotation complète) n'est utilisé que pour des dessins vus de dessus ; il retournerait une vue de profil à l'envers. Règle pour les nouvelles planches : le sujet regarde vers la **droite** (`sprite_facing_deg` = 0).
 
 Le sprite de repos est le **cadre 1 de l'animation de tir** quand elle existe (constante `IdleIsFirstFrame` dans `BoardView`) : plusieurs animations (arroseur, pulvérisateur, désherbant) ne reprennent pas exactement le dessin du sprite fixe, et alterner les deux faisait « sauter » le dessin à chaque tir. Les cartes de l'interface utilisent encore le sprite fixe.
+
+## Orientation des ennemis (mise à jour)
+Fourmi, puceron et doryphore regardent à gauche dans leurs animations : mode `FlipTilt` (miroir selon le sens de marche, puis rotation résiduelle) au lieu d'une rotation de 180° qui les retournait la tête en bas. Les autres (chenille, corbeau, sauterelle, taupe, papillon, reine, limace, escargot, guêpe) sont conservés tels quels.
