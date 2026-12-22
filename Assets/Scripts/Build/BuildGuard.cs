@@ -65,6 +65,38 @@ namespace GardenFight.EditorBuild
 
     public static class BuildCommands
     {
+        private static string FirstError(string message)
+        {
+            foreach (var line in message.Split('\n')) if (line.StartsWith("[ERREUR]")) return line.Trim();
+            return message.Split('\n')[0];
+        }
+
+        /// <summary>Vérifie, sans construire, que chaque jeu de données fautif de donnees_invalides/ est refusé par le garde-fou du build.</summary>
+        [MenuItem("Tools/Potager Defense/Verify build refusal on invalid datasets")]
+        public static void VerifyRefusal()
+        {
+            var root = Path.Combine(BuildGuard.ProjectRoot, "donnees_invalides"); int refused = 0, total = 0;
+            foreach (var dir in Directory.GetDirectories(root))
+            {
+                total++;
+                try { BuildGuard.EnsureValid(dir); Debug.LogError("[Garden Fight] NON REFUSÉ : " + Path.GetFileName(dir)); }
+                catch (BuildFailedException e) { refused++; Debug.Log("[Garden Fight] Refusé ✔ " + Path.GetFileName(dir) + " — " + FirstError(e.Message)); }
+            }
+            Debug.Log("[Garden Fight] " + refused + " / " + total + " jeux de données fautifs refusés" + (refused == total ? " : le garde-fou fonctionne." : " : PROBLÈME."));
+        }
+
+        /// <summary>Lance un VRAI build en pointant sur un jeu de données fautif : il doit échouer avant toute compilation du joueur.</summary>
+        [MenuItem("Tools/Potager Defense/Build with INVALID dataset (refusal demo)")]
+        public static void BuildWithInvalidDataset()
+        {
+            string dir = Path.Combine(BuildGuard.ProjectRoot, "donnees_invalides", "03_cout_negatif");
+            var previous = Environment.GetEnvironmentVariable(BuildGuard.DataDirEnv);
+            Environment.SetEnvironmentVariable(BuildGuard.DataDirEnv, dir);
+            try { BuildWindows(); Debug.LogError("[Garden Fight] Le build n'a PAS été refusé : problème !"); }
+            catch (Exception e) { Debug.Log("[Garden Fight] Build refusé comme prévu : " + FirstError(e.Message)); }
+            finally { Environment.SetEnvironmentVariable(BuildGuard.DataDirEnv, previous); }
+        }
+
         /// <summary>Ligne de commande : Unity -batchmode -quit -projectPath . -executeMethod GardenFight.EditorBuild.BuildCommands.BuildWindows [-gardenFightDataDir dossier]</summary>
         [MenuItem("Tools/Potager Defense/Build Windows (validated)")]
         public static void BuildWindows()

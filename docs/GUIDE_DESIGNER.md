@@ -17,3 +17,9 @@ Interpréter le Balance Inspector : `docs/EQUILIBRAGE.md`. Questions : `docs/QUE
 5. Le niveau agit sur chaque caractéristique selon un **poids** (`donnees/difficulte.json`) : `multiplicateur = 1 + (niveau - 1) x poids`. Les poids se règlent dans ce fichier, puis *Import Designer Data* (la courbe dessinée est conservée).
 
 Autres leviers : `vagues.csv` (effectifs, intervalles), `nuisibles.csv` et `protections.csv` (statistiques), `configuration.json` (graines et vies de départ, santé du potager). Vérifier avec le Balance Inspector puis une vraie partie. Une courbe invalide est refusée au build avec un message clair (`DIFF_*`).
+
+### Enregistrer la courbe et vérifier qu'elle agit
+- **La courbe est enregistrée dans `Assets/Data/GameDataSet.asset`.** Après l'avoir modifiée : **Ctrl+S** (*File > Save Project*), puis commiter ce fichier avec Git. Sans sauvegarde, Unity garde la courbe en mémoire (le Play Mode l'utilise) mais la perd si on ferme l'éditeur.
+- **Ne pas relancer *Import Designer Data* avec « Réinitialiser la courbe » cochée** : cela remet la courbe de `difficulte.json`.
+- **Ce que la courbe change** : les *chiffres* de la vague (PV, vitesse, effectifs, graines), pas les types d'ennemis qui arrivent (c'est `vagues.csv`). Une barre de vie reste visuellement pleine quel que soit le total de PV, donc le changement ne se voit pas à l'œil. Pour le constater : au début de chaque vague, un message s'affiche (« Vague 3 · difficulté ×1,30 (PV ×1,30, effectifs ×1,08) ») et la même ligne est écrite dans la Console ; le panneau « Prochaine vague » montre les PV réels de chaque ennemi.
+- **Test franc** : mettre toute la courbe à 3 (axe Y). Les PV de la vague 1 passent de 12 à 36 pour un puceron et il y a 12 pucerons au lieu de 8.

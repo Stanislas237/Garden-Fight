@@ -42,6 +42,13 @@ namespace GardenFight.Runtime
             _board = new BoardView(new GameObject("Board").transform, _world);
             _ui = new GardenUi(_session, _cam, () => SceneManager.LoadScene("Garden"), () => SceneManager.LoadScene("MainMenu"));
             _ui.OnDefenseSelected = id => { ClearGhost(); };
+            _world.Events.Subscribe<WaveStarted>(e =>
+            {
+                var m = _data.Data.Curve.Evaluate(e.WaveIndex + 1);   // ce que la courbe de difficulté donne à cet instant
+                string msg = "Vague " + (e.WaveIndex + 1) + " · difficulté ×" + e.Level.ToString("0.00") + " (PV ×" + m.Hp.ToString("0.00") + ", effectifs ×" + m.Count.ToString("0.00") + ")";
+                Debug.Log("[Difficulté] " + msg + " · vitesse ×" + m.Speed.ToString("0.00") + " · graines ×" + m.Reward.ToString("0.00"));
+                _ui.Toast(msg);
+            });
             if (_data.Data.Settings.TelemetryEnabled)
             {
                 _telemetry = new TelemetryRecorder(_world, DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + (_seed & 0xFFFF).ToString("x4"));
