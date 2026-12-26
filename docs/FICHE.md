@@ -48,3 +48,6 @@ Voir `docs/ART_DIRECTION.md` (palette sauge/vert profond/terre cuite/jaune grain
 
 ## Objectifs d'équilibrage
 Aucune protection ne doit dominer : le rapport dégâts/graine de chacune reste entre 1/1,5 et 1,5 fois la médiane sur les scénarios de test. Le contrôle (arroseur) se juge sur sa valeur de ralentissement, la spécialiste aérienne (filet) sur les vagues aériennes. Le choix doit dépendre du coût, du type de nuisible (sol/air, armure, groupes) et de la composition des vagues. Valeurs à valider par le designer.
+
+## Courbe de difficulté
+La difficulté des vagues suit une **courbe dessinée par le designer** dans Unity (axe X : numéro de vague, axe Y : niveau de difficulté, 1 = réglage de base). Au début de chaque vague, le jeu lit la hauteur de la courbe et ajuste les points de vie, la vitesse, le nombre de nuisibles et les graines gagnées. Les mesures et observations sont dans `MESURES.md`.
