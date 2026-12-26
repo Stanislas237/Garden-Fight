@@ -23,3 +23,6 @@ Autres leviers : `vagues.csv` (effectifs, intervalles), `nuisibles.csv` et `prot
 - **Ne pas relancer *Import Designer Data* avec « Réinitialiser la courbe » cochée** : cela remet la courbe de `difficulte.json`.
 - **Ce que la courbe change** : les *chiffres* de la vague (PV, vitesse, effectifs, graines), pas les types d'ennemis qui arrivent (c'est `vagues.csv`). Une barre de vie reste visuellement pleine quel que soit le total de PV, donc le changement ne se voit pas à l'œil. Pour le constater : au début de chaque vague, un message s'affiche (« Vague 3 · difficulté ×1,30 (PV ×1,30, effectifs ×1,08) ») et la même ligne est écrite dans la Console ; le panneau « Prochaine vague » montre les PV réels de chaque ennemi.
 - **Test franc** : mettre toute la courbe à 3 (axe Y). Les PV de la vague 1 passent de 12 à 36 pour un puceron et il y a 12 pucerons au lieu de 8.
+
+### Montrer que la courbe agit (observation datée)
+Menu *Tools > Potager Defense > Difficulty observation* : « 1. Save the BEFORE state », puis modifier la courbe (Ctrl+S), puis « 2. Compare AFTER and write into MESURES.md ». L'outil écrit à la fin de `MESURES.md` un bloc daté : courbe avant/après et, vague par vague, ce qui a changé dans le jeu (niveau lu, PV, vitesse, effectifs). Détails dans `MESURES.md`.

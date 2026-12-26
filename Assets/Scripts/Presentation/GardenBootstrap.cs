@@ -26,6 +26,7 @@ namespace GardenFight.Runtime
         private TelemetryRecorder _telemetry;
         private string _fatal;
         private int _seed;
+        private string _gameId;
         private Cell? _ghostCell;
         private int _screenW, _screenH;
 
@@ -37,6 +38,7 @@ namespace GardenFight.Runtime
             if (_cam == null) { var go = new GameObject("Main Camera") { tag = "MainCamera" }; _cam = go.AddComponent<Camera>(); go.AddComponent<AudioListener>(); }
             _cam.orthographic = true; _cam.clearFlags = CameraClearFlags.SolidColor; _cam.backgroundColor = Pal.Forest;
             _seed = Environment.TickCount;
+            _gameId = DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + (_seed & 0xFFFF).ToString("x4");
             _world = new BattleWorld(_data.Data, new BattleOptions { Seed = _seed });
             _session = new GameSession(_world);
             _board = new BoardView(new GameObject("Board").transform, _world);
@@ -48,10 +50,14 @@ namespace GardenFight.Runtime
                 string msg = "Vague " + (e.WaveIndex + 1) + " · difficulté ×" + e.Level.ToString("0.00") + " (PV ×" + m.Hp.ToString("0.00") + ", effectifs ×" + m.Count.ToString("0.00") + ")";
                 Debug.Log("[Difficulté] " + msg + " · vitesse ×" + m.Speed.ToString("0.00") + " · graines ×" + m.Reward.ToString("0.00"));
                 _ui.Toast(msg);
+                var run = _world.Waves.RunFor(e.WaveIndex); float totalHp = 0f; int planned = run != null ? run.Events.Count : 0;
+                if (run != null) foreach (var ev in run.Events) totalHp += ev.Def.MaxHp * run.Multipliers.Hp;
+                try { DifficultyLog.Append(Path.Combine(ExternalPaths.TelemetryDir, "difficulte_observee.csv"), DifficultyLog.Row(DateTime.Now, _gameId, e.WaveIndex + 1, e.Level, m.Hp, m.Speed, m.Count, m.Reward, planned, totalHp)); }
+                catch (Exception ex) { Debug.LogWarning("Journal de difficulté non écrit : " + ex.Message); }
             });
             if (_data.Data.Settings.TelemetryEnabled)
             {
-                _telemetry = new TelemetryRecorder(_world, DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + (_seed & 0xFFFF).ToString("x4"));
+                _telemetry = new TelemetryRecorder(_world, _gameId);
                 _world.Events.Subscribe<GameEnded>(WriteTelemetry);
             }
             LayoutBoard();
