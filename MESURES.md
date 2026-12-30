@@ -63,3 +63,43 @@
 - Vagues inchangées : 1, 2, 3.
 - Aucun fichier de code n'a été modifié entre les deux mesures : seule la courbe (`Assets/Data/GameDataSet.asset`) a changé.
 - Observation en jeu : capture dans `docs/preuves/capture.png`.
+
+## Observations de la semaine 5 (configuration externe, télémétrie, simulation)
+
+**A. Configuration externe et rechargement (F5)** : voire `journal_configuration.log` (chargement initial, rechargement réussi avec les valeurs changées, rechargement refusé après une faute volontaire) 
+
+**B. Télémétrie CSV** : voir `docs/preuves/telemetrie_20261230.csv`. Colonnes : `docs/TELEMETRIE.md`.
+
+**C. Simulation accélérée et comparaison** : menu *Tools > Potager Defense > Playtest (simulation) > Run and write into MESURES.md* ; l'outil ajoute ci-dessous un bloc daté (20 parties, résultat, vérification que l'accélération ne change pas le résultat, comparaison avec la mesure précédente). Pour comparer deux configurations : lancer le menu, modifier une valeur (ou la courbe), relancer.
+
+**Observations enregistrées** : aucune pour l'instant.
+
+## Observation — simulation complète — 2026-12-30 16:28
+
+- **Mesure faite le** : 2026-12-30 16:28 (heure de l'ordinateur). **Données** : empreinte `4c3780b01af0`.
+- **Méthode** : 20 parties complètes (toutes les vagues), sans joueur, avec le vrai moteur du jeu. Un joueur automatique simple achète les protections à tour de rôle dès qu'il a les graines. Graines aléatoires 1 à 20.
+
+### Résultat
+
+| Mesure | Valeur |
+|---|---|
+| Victoires | 0 / 20 (0 %) |
+| Vies restantes (moyenne) | 0 |
+| Vagues vaincues (moyenne) | 6 |
+| Protections posées (moyenne) | 12,2 |
+| Durée de jeu simulée (moyenne, s) | 191 |
+| Temps de calcul total (ms) | 432,6 |
+
+### Accélération : le résultat change-t-il ? (graine 1, même partie découpée différemment)
+
+| Découpage du temps | Pas exécutés | Issue | Empreinte de l'état final | Identique à la référence | Calcul (ms) |
+|---|---|---|---|---|---|
+| 1 pas par image (vitesse normale) | 11682 | Défaite | `de936d0771c2a16d` | oui | 23,5 |
+| 8 pas par image (accélérée ×8) | 11682 | Défaite | `de936d0771c2a16d` | oui | 21,6 |
+| découpage arbitraire (0,05 s) | 11682 | Défaite | `de936d0771c2a16d` | oui | 21,1 |
+| très accélérée (30 pas par image) | 11682 | Défaite | `de936d0771c2a16d` | oui | 20,7 |
+
+### Lecture
+
+- Accélérer le temps ne change ni l'issue ni l'état final (empreintes identiques).
+- Limites : le joueur automatique n'est pas un humain ; les nombres décimaux (`float`) peuvent différer d'une plateforme à l'autre (voir `docs/ARCHITECTURE.md`).
