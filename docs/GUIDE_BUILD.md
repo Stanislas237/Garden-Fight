@@ -22,8 +22,20 @@ Select-String "BUILD REFUSÉ" build.log
 ```
 Sans `-gardenFightDataDir`, le même appel valide `donnees/` et construit si tout est valide (code retour 0). Tests automatiques : `UnityIntegrationTests.BuildGuard_ThrowsForEveryInvalidDataset` (Test Runner > EditMode).
 
-## Réglage dans le build
-Éditer `configuration.json` à côté de l'exécutable (sections `settings` et `overrides`), puis **F5** en jeu. Seuls les champs de `external.*` sont modifiables ; une valeur interdite ou une configuration invalide est refusée (valeurs précédentes conservées, résultat journalisé et affiché). Exemple : `"overrides": {"defenses": {"scarecrow": {"damage": 7}}}`.
+## Réglage dans le build (sans reconstruire)
+Le build copie `configuration.json` à côté de l'exécutable (`Builds/Windows/configuration.json`). Le jeu le relit **au démarrage** et à chaque appui sur **F5**. Seuls les champs listés dans `configuration.json > external` sont modifiables (aujourd'hui : `starting_seeds`, `starting_lives`, `max_lives`, `lives_regen_per_second`, `lives_on_wave_clear`, `spawn_jitter`, `auto_start_waves`, `telemetry_enabled` ; pour les nuisibles `max_hp`, `speed`, `reward_seeds`, `armor` ; pour les protections `cost`, `damage`, `range`, `fire_rate`). La liste vient des données **figées dans le build** : le fichier externe ne peut pas se donner de droits.
+
+Procédure de test (à faire dans un vrai build) :
+1. Construire (menu *Build Windows (validated)*) puis ouvrir `Builds/Windows/configuration.json`.
+2. Modifier une valeur autorisée, par exemple `"starting_seeds": 400` dans `settings`, et `"scarecrow": { "damage": 9 }` dans `overrides.defenses` (voir `donnees/configuration_externe.exemple.json`). Lancer le jeu : le compteur de graines affiche 400.
+3. Jeu lancé, modifier encore une valeur, enregistrer, appuyer sur **F5** : message « Rechargement réussi : N changement(s) appliqué(s) ».
+4. **Faute volontaire** : casser le fichier (supprimer une virgule) puis F5 : « Rechargement REFUSÉ (valeurs précédentes conservées) », le jeu continue avec les valeurs précédentes.
+5. **Valeur interdite** : mettre `"fixed_step_seconds": 0.5` : refusé, avec l'explication.
+6. Ouvrir `journal_configuration.log` (à côté de l'exécutable ; racine du projet dans l'éditeur) : une ligne datée par chargement, avec le résultat et, dessous, **les valeurs qui ont changé** (ex. `defenses.scarecrow.damage : 5 → 9`).
+
+Dans l'éditeur (sans build) : copier `donnees/configuration_externe.exemple.json` à la racine du projet sous le nom `configuration_externe.json`, lancer, modifier, F5.
+
+Règles : un fichier externe absent, illisible, interdit ou incohérent n'empêche **jamais** de jouer ; au démarrage on utilise les valeurs du build, au rechargement on garde les valeurs précédentes ; tout est validé par le même validateur que l'import.
 
 ## Mobile
 Non configuré (S6) : Android/iOS exigent les modules de plateforme Unity ; orientation paysage à fixer dans Player Settings.

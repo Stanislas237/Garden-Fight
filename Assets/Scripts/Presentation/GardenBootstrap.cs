@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using GardenFight.Configuration;
 using GardenFight.Core;
+using GardenFight.Data;
 using GardenFight.Gameplay;
 using GardenFight.Gameplay.Defenses;
 using GardenFight.Telemetry;
@@ -44,6 +45,7 @@ namespace GardenFight.Runtime
             _board = new BoardView(new GameObject("Board").transform, _world);
             _ui = new GardenUi(_session, _cam, () => SceneManager.LoadScene("Garden"), () => SceneManager.LoadScene("MainMenu"));
             _ui.OnDefenseSelected = id => { ClearGhost(); };
+            if (_data.LastOutcome != null && _data.LastOutcome.Status == ConfigStatus.ExternalRejected) _ui.Toast("Configuration externe refusée : valeurs du build utilisées (voir journal_configuration.log)");
             _world.Events.Subscribe<WaveStarted>(e =>
             {
                 var m = _data.Data.Curve.Evaluate(e.WaveIndex + 1);   // ce que la courbe de difficulté donne à cet instant

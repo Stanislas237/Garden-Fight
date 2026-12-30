@@ -1,0 +1,8 @@
+{
+  "_comment": "Exemple de fichier de configuration externe. Dans l'éditeur : copier ce fichier à la racine du projet sous le nom configuration_externe.json. Dans un build : modifier configuration.json à côté de l'exécutable. Seuls les champs listés dans configuration.json > external sont modifiables ; tout le reste est refusé. F5 recharge en jeu.",
+  "settings": { "starting_seeds": 400 },
+  "overrides": {
+    "enemies": { "aphid": { "max_hp": 20 } },
+    "defenses": { "scarecrow": { "damage": 9 } }
+  }
+}
