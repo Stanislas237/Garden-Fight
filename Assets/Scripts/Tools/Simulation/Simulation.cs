@@ -20,6 +20,7 @@ namespace GardenFight.Simulation
         public double MaxSeconds;
         public double FrameDelta;              // 0 = un pas par "image" ; >pas = simulation accélérée
         public bool InfiniteLives;
+        public bool UseBot;                    // joueur automatique : achète au fil des vagues avec les mêmes règles qu'un joueur
         public List<PlannedPlacement> Placements = new List<PlannedPlacement>();
     }
 
@@ -32,7 +33,7 @@ namespace GardenFight.Simulation
     {
         public GameResult Result; public double SimulatedSeconds; public long Steps; public ulong StateHash;
         public int Spawned, Killed, Leaked, Lives; public float TotalHpSpawned;
-        public int SeedsEarned, SeedsSpent;
+        public int SeedsEarned, SeedsSpent, WavesCleared, DefensesBuilt;
         public List<DefenseTypeStats> PerDefense = new List<DefenseTypeStats>();
         public List<TelemetryRow> Telemetry = new List<TelemetryRow>();
     }
@@ -51,6 +52,7 @@ namespace GardenFight.Simulation
             var world = new BattleWorld(data, opt);
             var rec = new TelemetryRecorder(world, "sim");
             foreach (var p in req.Placements) world.TryPlaceDefense(p.DefenseId, p.Cell);
+            if (req.UseBot) new BotPlayer(data).Attach(world);
             var session = new GameSession(world);
             double delta = req.FrameDelta > 0 ? req.FrameDelta : world.Step;
             var clock = new SimulationClock(world.Step, data.Settings.MaxStepsPerFrame);
@@ -63,7 +65,7 @@ namespace GardenFight.Simulation
             {
                 Result = world.Result, SimulatedSeconds = world.Time, Steps = world.StepCount, StateHash = world.StateHash(),
                 Spawned = world.Spawned, Killed = world.Killed, Leaked = world.Leaked, Lives = world.Lives, TotalHpSpawned = world.TotalHpSpawned,
-                SeedsEarned = world.Wallet.TotalEarned, SeedsSpent = world.Wallet.TotalSpent, Telemetry = rec.Rows,
+                SeedsEarned = world.Wallet.TotalEarned, SeedsSpent = world.Wallet.TotalSpent, Telemetry = rec.Rows, WavesCleared = world.Waves.ClearedCount, DefensesBuilt = world.Defenses.Count,
             };
             var byId = new Dictionary<string, DefenseTypeStats>();
             foreach (var d in world.Defenses)
@@ -80,7 +82,8 @@ namespace GardenFight.Simulation
     {
         private const float SampleSpacing = 0.25f; // TECH: pas d'échantillonnage du chemin
 
-        public static List<PlannedPlacement> PlanSingleType(GameData data, DefenseDefinition def, int budget)
+        /// <summary>Cases constructibles classées de la plus utile (couvre le plus de chemin) à la moins utile ; égalité : ordre de lecture.</summary>
+        public static List<Cell> RankCells(GameData data, DefenseDefinition def)
         {
             var path = new PathTrack(data.Terrain);
             var grid = new PlacementGrid(data.Terrain, path);
@@ -99,9 +102,17 @@ namespace GardenFight.Simulation
                     scored.Add(new KeyValuePair<Cell, int>(c, cover));
                 }
             scored.Sort((a, b) => b.Value != a.Value ? b.Value.CompareTo(a.Value) : (a.Key.Y != b.Key.Y ? a.Key.Y.CompareTo(b.Key.Y) : a.Key.X.CompareTo(b.Key.X)));
+            var cells = new List<Cell>();
+            foreach (var kv in scored) cells.Add(kv.Key);
+            return cells;
+        }
+
+        public static List<PlannedPlacement> PlanSingleType(GameData data, DefenseDefinition def, int budget)
+        {
+            var cells = RankCells(data, def);
             var plan = new List<PlannedPlacement>();
             int copies = budget / def.Cost;
-            for (int i = 0; i < copies && i < scored.Count; i++) plan.Add(new PlannedPlacement { DefenseId = def.Id, Cell = scored[i].Key });
+            for (int i = 0; i < copies && i < cells.Count; i++) plan.Add(new PlannedPlacement { DefenseId = def.Id, Cell = cells[i] });
             return plan;
         }
     }
