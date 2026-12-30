@@ -1,0 +1,33 @@
+2026-12-30 15:56:43 | Chargement initial | OK | Fichier de configuration externe lu : aucune valeur ne diffère du build.
+2026-12-30 15:57:37 | Rechargement (F5) | OK | Rechargement réussi : 1 changement(s) appliqué(s).
+    settings.starting_seeds : 200 → 500
+2026-12-30 15:58:02 | Rechargement (F5) | OK | Rechargement réussi : aucune différence.
+2026-12-30 15:58:12 | Rechargement (F5) | OK | Rechargement réussi : aucune différence.
+2026-12-30 15:58:26 | Chargement initial | OK | Fichier de configuration externe appliqué : 1 changement(s).
+    settings.starting_seeds : 200 → 500
+2026-12-30 16:06:24 | Chargement initial | OK | Fichier de configuration externe appliqué : 1 changement(s).
+    settings.starting_seeds : 200 → 500
+2026-12-30 16:13:52 | Chargement initial | OK | Fichier de configuration externe appliqué : 1 changement(s).
+    settings.starting_seeds : 200 → 800
+2026-12-30 16:14:15 | Chargement initial | OK | Fichier de configuration externe lu : aucune valeur ne diffère du build.
+2026-12-30 16:14:30 | Chargement initial | OK | Fichier de configuration externe appliqué : 1 changement(s).
+    settings.starting_seeds : 200 → 500
+2026-12-30 16:15:15 | Rechargement (F5) | OK | Rechargement réussi : 1 changement(s) appliqué(s).
+    settings.max_lives : 30 → 80
+2026-12-30 16:15:23 | Chargement initial | OK | Fichier de configuration externe appliqué : 2 changement(s).
+    settings.starting_seeds : 200 → 500
+    settings.max_lives : 30 → 80
+2026-12-30 16:22:03 | Chargement initial | OK | Fichier de configuration externe appliqué : 2 changement(s).
+    settings.starting_seeds : 200 → 500
+    settings.max_lives : 30 → 80
+2026-12-30 16:22:18 | Rechargement (F5) | REFUSÉ | Rechargement REFUSÉ (valeurs précédentes conservées) : Fichier de configuration externe REFUSÉ : [ERREUR] CFG_SEEDS_NEGATIVE — configuration.json : 'starting_seeds' ne peut pas être négatif.
+2026-12-30 17:21:14 | Chargement initial | OK | Fichier de configuration externe appliqué : 9 changement(s).
+    settings.starting_seeds : 200 → 500
+    defenses.scarecrow.damage : 5 → 10
+    defenses.sprinkler.damage : 1 → 2
+    defenses.sprayer.damage : 6 → 12
+    defenses.pellets.damage : 9 → 18
+    defenses.tractor.damage : 2.8 → 6
+    defenses.net.damage : 14 → 28
+    defenses.catapult.damage : 16 → 32
+    defenses.herbicide.damage : 45 → 90
