@@ -72,8 +72,6 @@
 
 **C. Simulation accélérée et comparaison** : menu *Tools > Potager Defense > Playtest (simulation) > Run and write into MESURES.md* ; l'outil ajoute ci-dessous un bloc daté (20 parties, résultat, vérification que l'accélération ne change pas le résultat, comparaison avec la mesure précédente). Pour comparer deux configurations : lancer le menu, modifier une valeur (ou la courbe), relancer.
 
-**Observations enregistrées** : aucune pour l'instant.
-
 ## Observation — simulation complète — 2026-12-30 16:28
 
 - **Mesure faite le** : 2026-12-30 16:28 (heure de l'ordinateur). **Données** : empreinte `4c3780b01af0`.
