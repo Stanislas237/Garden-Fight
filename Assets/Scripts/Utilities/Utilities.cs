@@ -27,7 +27,7 @@ namespace GardenFight.Utilities
         public static Sprite Final(string category, string id) => Resources.Load<Sprite>("Sprites/" + category + "/" + id);
 
         private const int MaxFrames = 16; // TECH: garde-fou de lecture
-        private static readonly System.Collections.Generic.Dictionary<string, Sprite[]> FrameCache = new System.Collections.Generic.Dictionary<string, Sprite[]>();
+        private static readonly System.Collections.Generic.Dictionary<string, Sprite[]> FrameCache = new();
 
         /// <summary>Cadres d'une animation : Resources/Sprites/Anim/{category}/{clip}_0, _1, _2… (tableau vide si absents). Casse des dossiers = casse du dépôt (Android est sensible à la casse).</summary>
         public static Sprite[] Frames(string category, string clip)

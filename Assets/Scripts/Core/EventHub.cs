@@ -9,7 +9,7 @@ namespace GardenFight.Core
     /// </summary>
     public sealed class EventHub
     {
-        private readonly Dictionary<Type, object> _handlers = new Dictionary<Type, object>();
+        private readonly Dictionary<Type, object> _handlers = new();
 
         public void Subscribe<T>(Action<T> handler)
         {

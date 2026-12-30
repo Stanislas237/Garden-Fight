@@ -20,7 +20,7 @@ namespace GardenFight.Gameplay.Defenses
         public Cell Cell;
         public Vec2 Position;
         public float Cooldown;
-        public readonly DefenseStats Stats = new DefenseStats();
+        public readonly DefenseStats Stats = new();
     }
 
     public enum PlacementResult { Ok, UnknownDefense, OutOfBounds, NotBuildable, Occupied, NotEnoughSeeds, GameOver }
@@ -63,9 +63,9 @@ namespace GardenFight.Gameplay.Defenses
     /// <summary>Tir des protections : sélection de cibles, projectiles, dégâts, ralentissement. Aucune allocation après échauffement.</summary>
     public sealed class CombatSystem
     {
-        private readonly List<Enemy> _targets = new List<Enemy>(); // TECH
-        private readonly List<Projectile> _projectiles = new List<Projectile>(); // TECH
-        private readonly Stack<Projectile> _pool = new Stack<Projectile>();
+        private readonly List<Enemy> _targets = new(); // TECH
+        private readonly List<Projectile> _projectiles = new(); // TECH
+        private readonly Stack<Projectile> _pool = new();
         private readonly EventHub _events;
         private readonly PathTrack _path;
         private int _nextProjectileId = 1;
@@ -204,7 +204,7 @@ namespace GardenFight.Gameplay.Defenses
                     _pool.Push(p);
                     continue;
                 }
-                p.Direction = diff * (1f / dist); p.Position = p.Position + p.Direction * step; p.Traveled += step;
+                p.Direction = diff * (1f / dist); p.Position += p.Direction * step; p.Traveled += step;
                 p.TotalDistance = p.Traveled + (dist - step);
                 _projectiles[write++] = p;
             }

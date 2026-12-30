@@ -23,10 +23,10 @@ namespace GardenFight.UI
         private readonly GameSession _session;
         private readonly Camera _cam;
         private readonly Action _restart, _menu;
-        private readonly List<RectTransform> _blockers = new List<RectTransform>();
-        private readonly Dictionary<string, CardView> _cards = new Dictionary<string, CardView>();
+        private readonly List<RectTransform> _blockers = new();
+        private readonly Dictionary<string, CardView> _cards = new();
         private readonly float[] _wavePool; private readonly float _maxPool;
-        private Transform _root;
+        private readonly Transform _root;
 
         private sealed class CardView { public RectTransform Card; public Image Skin; public TextMeshProUGUI Cost; public Image CostSkin; public Button Btn; public DefenseDefinition Def; public int State = -1; }
         private sealed class Floater { public TextMeshProUGUI T; public Vec2 World; public float Age = -1f; }
@@ -42,7 +42,8 @@ namespace GardenFight.UI
         private Image _medalIcon; private TextMeshProUGUI _name, _desc, _hint;
         private readonly TextMeshProUGUI[] _statL = new TextMeshProUGUI[3], _statV = new TextMeshProUGUI[3]; private readonly RectTransform[] _statFill = new RectTransform[3];
         private readonly Floater[] _floaters = new Floater[MaxFloaters]; private int _nextFloater;
-        private int _lastSeeds = -1, _lastLives = -1, _lastShown = -1, _lastCd = -2, _lastNext = -2, _lastSel = -2, _lastPips = -1; private float _toastLeft; private bool _ended, _goOn = true;
+        private int _lastSeeds = -1, _lastLives = -1, _lastShown = -1, _lastCd = -2, _lastNext = -2, _lastPips = -1; private float _toastLeft; private bool _ended, _goOn = true;
+        private readonly int _lastSel = -2;
         public Action<string> OnDefenseSelected;
 
         public GardenUi(GameSession session, Camera cam, Action restart, Action menu)
@@ -152,9 +153,13 @@ namespace GardenFight.UI
             for (int i = 0; i < MaxRows; i++)
             {
                 var row = UiKit.At(_right, "Row" + i, Corner.TL, 14, 78 + i * 64, 290, 58); UiKit.Skin(row, UiStyle.Row, 290, 58);
-                var wr = new WaveRow { Root = row, Icon = UiKit.Icon(row, "ic", null, 48, Corner.TL, 8, 5) };
-                wr.Title = Lbl(row, "", 18, 700, Pal.Brown, TextAlignmentOptions.MidlineLeft, Corner.TL, 64, 4, 220, 26);
-                wr.Sub = Lbl(row, "", 14, 400, Pal.TextSoft, TextAlignmentOptions.MidlineLeft, Corner.TL, 64, 30, 220, 22);
+                var wr = new WaveRow
+                {
+                    Root = row,
+                    Icon = UiKit.Icon(row, "ic", null, 48, Corner.TL, 8, 5),
+                    Title = Lbl(row, "", 18, 700, Pal.Brown, TextAlignmentOptions.MidlineLeft, Corner.TL, 64, 4, 220, 26),
+                    Sub = Lbl(row, "", 14, 400, Pal.TextSoft, TextAlignmentOptions.MidlineLeft, Corner.TL, 64, 30, 220, 22)
+                };
                 _rows[i] = wr;
             }
             Lbl(_right, "Danger", 15, 400, Pal.Brown, TextAlignmentOptions.MidlineLeft, Corner.BL, 18, 12, 100, 24);
@@ -186,8 +191,12 @@ namespace GardenFight.UI
                 var d = def; string id = d.Id;
                 var slot = UiKit.Rect(row, "Slot", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
                 var card = UiKit.Rect(slot, "Card", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-                var cv = new CardView { Card = card, Def = d };
-                cv.Skin = UiKit.Skin(card, UiStyle.Card, 0, cardH);
+                var cv = new CardView
+                {
+                    Card = card,
+                    Def = d,
+                    Skin = UiKit.Skin(card, UiStyle.Card, 0, cardH)
+                };
                 var hit = card.gameObject.AddComponent<Image>(); hit.color = new Color(0, 0, 0, 0);
                 cv.Btn = card.gameObject.AddComponent<Button>(); cv.Btn.targetGraphic = cv.Skin; cv.Btn.transition = Selectable.Transition.None; cv.Btn.onClick.AddListener(() => Select(id));
                 UiKit.Icon(card, "ic", UiKit.Spr("Defenses", id), 68, Corner.TC, 0, 2);
@@ -205,13 +214,13 @@ namespace GardenFight.UI
         private static string Role(DefenseDefinition d)
         {
             string layers = d.HitsGround && d.HitsAir ? "" : (d.HitsAir ? " · air" : " · sol");
-            switch (d.AttackType)
+            return d.AttackType switch
             {
-                case AttackType.Slow: return "Contrôle";
-                case AttackType.Splash: return "Zone" + layers;
-                case AttackType.Aura: return "Aura" + layers;
-                default: return d.ArmorPierce > 0f ? "Perce-armure" : (d.HitsAir && !d.HitsGround ? "Anti-air" : (d.HitsAir ? "Polyvalent" : "Tir sol"));
-            }
+                AttackType.Slow => "Contrôle",
+                AttackType.Splash => "Zone" + layers,
+                AttackType.Aura => "Aura" + layers,
+                _ => d.ArmorPierce > 0f ? "Perce-armure" : (d.HitsAir && !d.HitsGround ? "Anti-air" : (d.HitsAir ? "Polyvalent" : "Tir sol")),
+            };
         }
 
         private void BuildGhostLabel()
@@ -305,7 +314,9 @@ namespace GardenFight.UI
             ClearChips(); _name.text = "Protections"; _desc.text = "Choisissez une protection dans la barre du bas pour voir sa fiche. Touchez un nuisible pour connaître ses points faibles.";
             _medalIcon.sprite = UiKit.Spr("Icons", "icon_info"); _medalIcon.color = Color.white;
             for (int i = 0; i < 3; i++) { _statL[i].gameObject.SetActive(false); _statV[i].gameObject.SetActive(false); _statFill[i].parent.parent.gameObject.SetActive(false); }
-            _hint.text = "Touchez une case libre pour poser"; _left.Find("Extra")?.gameObject.SetActive(false);
+            _hint.text = "Touchez une case libre pour poser"; 
+            var extra = _left.Find("Extra");
+            if (extra) extra.gameObject.SetActive(false);
         }
 
         public void ShowDefense(DefenseDefinition d)
@@ -331,12 +342,20 @@ namespace GardenFight.UI
             _medalIcon.sprite = UiKit.Spr("Enemies", e.Id); _medalIcon.color = Color.white; _name.text = e.Name; _desc.text = e.Description;
             ClearChips(); Chip(e.Movement == Movement.Air ? "Volant" : "Au sol", false);
             SetStat(0, "Points de vie", Fmt(e.MaxHp), e.MaxHp / mHp); SetStat(1, "Vitesse", Fmt(e.Speed) + " c/s", e.Speed / mSp); SetStat(2, "Armure", Mathf.RoundToInt(e.Armor * 100f) + " %", e.Armor);
-            _left.Find("Extra")?.gameObject.SetActive(false);
+            var extra = _left.Find("Extra");
+            if (extra) extra.gameObject.SetActive(false);
             _hint.text = "Récompense : " + e.RewardSeeds + " graines · " + e.DamageToGoal + " vie(s) si arrivé" + (e.SpawnOnDeathCount > 0 ? "\nLibère " + e.SpawnOnDeathCount + " × " + e.SpawnOnDeathId : "");
         }
 
         private static string Fmt(float v) => v.ToString(Mathf.Abs(v - Mathf.Round(v)) < 0.05f ? "0" : "0.#", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"));
-        private static string Priority(TargetPriority p) { switch (p) { case TargetPriority.First: return "premier"; case TargetPriority.Last: return "dernier"; case TargetPriority.Strongest: return "plus fort"; case TargetPriority.Weakest: return "plus faible"; default: return "plus proche"; } }
+        private static string Priority(TargetPriority p)  => p switch
+        {
+            TargetPriority.First => "premier",
+            TargetPriority.Last => "dernier",
+            TargetPriority.Strongest => "plus fort",
+            TargetPriority.Weakest => "plus faible",
+            _ => "plus proche",
+        };
 
         // ---------------- Vague suivante ----------------
         private void RefreshNextWave()
