@@ -2,7 +2,7 @@
 
 Jeu de stratégie 2D (Unity **6000.3.25f1**, C#) : des nuisibles traversent un potager par un chemin ; le joueur dépense des **graines** pour placer des protections (épouvantail, arroseur, tracteur…) et les arrêter. Tout l'équilibrage vient de tableurs (CSV/JSON) importés dans des ScriptableObjects.
 
-Dépôt : https://github.com/Stanislas237/Garden-Fight — statut : **jalons S1, S2, S3 livrés ; S4–S6 préparés** (voir `docs/PREPARATION_S4_S5_S6.md`).
+Dépôt : https://github.com/Stanislas237/Garden-Fight — statut : **jalons S1 à S5 réalisés ; S6 en cours** (liste de contrôle dans `docs/RELEASE_v1.0.md`). Rapport : `RAPPORT.md`.
 
 ## Démarrage rapide
 1. Ouvrir le dossier avec Unity Hub, version 6000.3.25f1 (la première ouverture importe les paquets et **importe automatiquement `donnees/`**).
