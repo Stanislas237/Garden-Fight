@@ -300,6 +300,7 @@ namespace GardenFight.Tests
             Assert.AreEqual(BalanceFlag.Control, rep.Rows.First(r => r.DefenseId == "sprinkler").Flag);
             // une protection volontairement cassée doit être déclarée dominante
             d.GetDefense("scarecrow").Damage = 5000; d.GetDefense("scarecrow").Range = 12f;   // protection volontairement cassée : tue tout, partout
+            foreach (var other in d.Defenses.Where(x => x.Id != "scarecrow")) other.Damage /= 10f;   // écart indépendant des valeurs du designer
             d.Settings.DominanceRatioThreshold = 1.3f;                                        // seuil abaissé : on teste le mécanisme de drapeau
             var cheat = BalanceAnalyzer.Analyze(d, d.Scenarios.First(s => s.Id == "mid"));
             Assert.AreEqual(BalanceFlag.Dominant, cheat.Rows.First(r => r.DefenseId == "scarecrow").Flag);

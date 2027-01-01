@@ -14,19 +14,21 @@ namespace GardenFight.Tests
         public void ExternalConfig_Absent_Valid_Forbidden_Invalid_AreAllHandledWithoutBreakingTheGame()
         {
             var baked = TestSupport.LoadValid();
+            // les valeurs du designer changent : le test lit celles du dépôt au lieu de les supposer
+            int seeds = baked.Settings.StartingSeeds; float damage = baked.GetDefense("scarecrow").Damage;
             var none = ConfigLoader.Load(baked, null);
             Assert.AreEqual(ConfigStatus.BakedOnly, none.Status); Assert.AreEqual(baked, none.Data);
             var ok = ConfigLoader.Load(baked, "{\"settings\":{\"starting_seeds\":300},\"overrides\":{\"defenses\":{\"scarecrow\":{\"damage\":7}}}}");
             Assert.AreEqual(ConfigStatus.ExternalApplied, ok.Status);
-            CollectionAssert(ok.Changes, "settings.starting_seeds : 200 → 300"); CollectionAssert(ok.Changes, "defenses.scarecrow.damage : 5 → 7");
+            CollectionAssert(ok.Changes, "settings.starting_seeds : " + seeds + " → 300"); CollectionAssert(ok.Changes, "defenses.scarecrow.damage : " + damage.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + " → 7");
             Assert.AreEqual(2, ok.Changes.Count);
-            Assert.AreEqual(5f, baked.GetDefense("scarecrow").Damage, 0.001, "les données du build restent intactes");
+            Assert.AreEqual(damage, baked.GetDefense("scarecrow").Damage, 0.001, "les données du build restent intactes");
             foreach (var bad in new[] { "{\"settings\":{\"fixed_step_seconds\":0.5}}", "{ pas du json", "{\"overrides\":{\"enemies\":{\"aphid\":{\"max_hp\":0}}}}", "{\"overrides\":{\"defenses\":{\"nope\":{\"damage\":1}}}}" })
             {
                 var o = ConfigLoader.Load(baked, bad);
                 Assert.AreEqual(ConfigStatus.ExternalRejected, o.Status, bad); Assert.AreEqual(baked, o.Data, "valeurs d'origine conservées"); StringAssert.Contains("REFUSÉ", o.Message);
             }
-            var same = ConfigLoader.Load(baked, "{\"settings\":{\"starting_seeds\":200}}");
+            var same = ConfigLoader.Load(baked, "{\"settings\":{\"starting_seeds\":" + seeds + "}}");
             Assert.AreEqual(0, same.Changes.Count);
         }
 

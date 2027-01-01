@@ -149,11 +149,12 @@ namespace GardenFight.Tests
         {
             var baked = TestSupport.LoadValid();
             var rep = new ValidationReport();
+            float damageBefore = baked.GetDefense("scarecrow").Damage;
             var ok = ExternalConfig.Apply(baked, "{\"settings\":{\"starting_seeds\":500},\"overrides\":{\"defenses\":{\"scarecrow\":{\"damage\":9}}}}", rep);
             Assert.IsNotNull(ok, rep.ToText());
             Assert.AreEqual(500, ok.Settings.StartingSeeds);
             Assert.AreEqual(9f, ok.GetDefense("scarecrow").Damage, 0.0001);
-            Assert.AreEqual(5f, baked.GetDefense("scarecrow").Damage, 0.0001, "les données d'origine ne doivent pas changer");
+            Assert.AreEqual(damageBefore, baked.GetDefense("scarecrow").Damage, 0.0001, "les données d'origine ne doivent pas changer");
 
             var r2 = new ValidationReport();
             Assert.IsNull(ExternalConfig.Apply(baked, "{\"settings\":{\"fixed_step_seconds\":0.5}}", r2));

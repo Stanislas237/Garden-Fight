@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using GardenFight.Configuration;
 using GardenFight.Data;
@@ -14,6 +15,32 @@ namespace GardenFight.Tests
     public class UnityIntegrationTests
     {
         private static string Invalid => Path.Combine(BuildGuard.ProjectRoot, "donnees_invalides");
+
+        // Plusieurs tests importent dans les vrais assets (certains réinitialisent la courbe du designer) :
+        // chaque test sauvegarde les fichiers concernés puis les remet exactement dans leur état.
+        private readonly Dictionary<string, byte[]> _backup = new Dictionary<string, byte[]>();
+
+        [SetUp]
+        public void BackUpProjectFiles()
+        {
+            AssetDatabase.SaveAssets();   // une courbe modifiée mais pas encore enregistrée ne doit pas être perdue
+            _backup.Clear();
+            var assetRoot = Path.Combine(BuildGuard.ProjectRoot, DesignerDataImporter.AssetRoot);
+            foreach (var f in Directory.GetFiles(assetRoot, "*.asset", SearchOption.AllDirectories)) _backup[f] = File.ReadAllBytes(f);
+            foreach (var f in Directory.GetFiles(Invalid, "rapport_import.txt", SearchOption.AllDirectories)) _backup[f] = File.ReadAllBytes(f);
+        }
+
+        [TearDown]
+        public void RestoreProjectFiles()
+        {
+            AssetDatabase.SaveAssets();   // vide les modifications en mémoire avant de restaurer les fichiers
+            foreach (var file in _backup)
+            {
+                File.WriteAllBytes(file.Key, file.Value);
+                var relative = file.Key.Substring(BuildGuard.ProjectRoot.Length + 1).Replace('\\', '/');
+                if (relative.StartsWith("Assets/")) AssetDatabase.ImportAsset(relative, ImportAssetOptions.ForceUpdate);   // recharge l'objet en memoire
+            }
+        }
 
         [Test]
         public void BuildGuard_ThrowsForEveryInvalidDataset()
