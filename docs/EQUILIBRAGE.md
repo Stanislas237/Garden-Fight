@@ -2,29 +2,47 @@
 
 **Question** : quelle protection inflige le plus de dégâts par graine dépensée, et laquelle domine ?
 
-## Méthode
-Pour un scénario (vagues, graine aléatoire, budget) chaque protection est testée **seule** : elle est posée en autant d'exemplaires que le budget le permet, sur les cases couvrant le plus de chemin, puis la partie est simulée avec le vrai moteur (vies infinies pour que tous les nuisibles traversent). On mesure : dégâts réellement infligés (jamais plus que les PV restants), graines dépensées, dégâts/graine, nombre de cibles touchées (hits), éliminations, % des PV totaux des nuisibles, secondes de ralentissement/graine.
-**Ratio** = dégâts/graine ÷ médiane (protections hors contrôle). Verdict : `DOMINANTE` si ratio ≥ `dominance_ratio_threshold` ; `Faible` si ≤ 1/seuil ; `Contrôle` pour le type Slow (non jugé sur les dégâts) ; sinon `Équilibrée`.
+## 1. Méthode
+Chaque protection est testée seule, avec le même budget, les mêmes vagues et la même graine aléatoire, sur les cases couvrant le plus de chemin, avec le vrai moteur et des vies infinies.
+**Ratio** = dégâts par graine ÷ médiane des protections hors contrôle. `Dominante` si le ratio atteint 1,5 ; `Faible` sous 1/1,5 ; l'arroseur (`Contrôle`) est jugé sur les secondes de ralentissement par graine.
 
-## Limites d'interprétation
-- Test en isolation : pas de synergie (le ralentissement augmente les dégâts des autres).
-- **Saturation** : si « % PV » approche 100 %, la vague est trop facile et le classement ne départage plus.
-- Spécialistes (filet = air seulement) : lire un scénario où les volants sont nombreux ; leur dégâts/graine sur toutes les vagues est mécaniquement plus bas.
-- Zone : les protections de zone touchent plus de cibles (colonne Cibles) : leur valeur dépend de la densité des vagues.
-- Le placement est automatique et déterministe, pas optimal.
+## 2. Résultats de la version 1.0
+Valeurs des points V1 à V4 du contrat, scénario « all » (vagues 1 à 10), budget 300, graine 42. Calculé le 01/01/2027 avec le code du projet, hors Unity.
 
-## Résultat obtenu (valeurs provisoires, scénario « all », budget 300, graine 42 — avec projectiles et courbe de Hermite)
-| Rang | Protection | Copies | Dég./graine | Éliminations | % PV | Ratio | Verdict |
+| Rang | Protection | Copies | Dégâts/graine | Éliminations | % PV | Ratio | Verdict |
 |---|---|---|---|---|---|---|---|
-| 1 | Tracteur | 2 | 25,2 | 91 | 41 | 1,48 | Équilibrée (limite du seuil 1,5) |
-| 2 | Granulés | 7 | 24,8 | 72 | 38 | 1,46 | Équilibrée |
-| 3 | Épouvantail | 6 | 23,1 | 110 | 37 | 1,36 | Équilibrée |
-| 4 | Désherbant | 1 | 17,0 | 21 | 16 | 1,00 | Équilibrée |
-| 5 | Catapulte | 2 | 16,4 | 79 | 25 | 0,96 | Équilibrée |
-| 6 | Pulvérisateur | 3 | 14,6 | 65 | 24 | 0,86 | Équilibrée |
-| 7 | Filet | 3 | 9,3 | 26 | 12 | 0,55 | Faible (spécialiste air) |
-| 8 | Arroseur | 5 | 9,0 | 32 | 15 | 0,53 | Contrôle (6,1 s ralenti/graine) |
+| 1 | Tracteur | 2 | 38,4 | 144 | 61 | 1,30 | Équilibrée |
+| 2 | Épouvantail | 6 | 36,7 | 165 | 59 | 1,24 | Équilibrée |
+| 3 | Granulés | 7 | 35,9 | 116 | 54 | 1,21 | Équilibrée |
+| 4 | Désherbant | 1 | 29,6 | 37 | 27 | 1,00 | Équilibrée |
+| 5 | Catapulte | 2 | 26,9 | 105 | 40 | 0,91 | Équilibrée |
+| 6 | Pulvérisateur | 3 | 24,6 | 103 | 40 | 0,83 | Équilibrée |
+| 7 | Arroseur | 5 | 16,2 | 71 | 26 | 0,55 | Contrôle (5,4 s ralenties/graine) |
+| 8 | Filet | 3 | 15,5 | 46 | 20 | 0,52 | Faible (spécialiste air) |
 
-Historique : le tracteur dominait à ×1,77 au premier passage ; avec les projectiles (les autres protections perdent un peu de rendement pendant le vol, le tracteur reste instantané) il est repassé à ×1,56 : ses dégâts ont été baissés de 3,0 à 2,8 (provisoire). **Décision du designer requise** : le tracteur et les granulés sont à la limite du seuil. Résultats à régénérer avec l'outil après toute modification.
+**Réponse** : aucune protection n'atteint le seuil de domination. Le tracteur est la plus rentable.
 
-Effet des projectiles : un tir à tête chercheuse peut être « perdu » si la cible meurt avant l'impact (surtout quand plusieurs protections visent le même ennemi) ; un tir de zone vise l'endroit où sera la cible, mais un ennemi rapide peut y échapper.
+Autres scénarios : hors contrôle et filet, les ratios vont de 0,92 à 1,08 sur les vagues 1 à 3 (budget 100) et de 0,82 à 1,12 sur les vagues 4 à 7. Le filet tombe à 0,15 sur les vagues 4 à 7 : il ne touche que les volants.
+
+## 3. Avant et après la séance du 30/12
+
+| Mesure | Avant (200 graines) | Après (500 graines, dégâts relevés) |
+|---|---|---|
+| Victoires du joueur automatique (20 parties) | 0 | 20 |
+| Vagues vaincues en moyenne | 6 | 10 |
+| Vies restantes en moyenne | 0 | 29,95 |
+| Ratio du tracteur (scénario « all ») | 1,48 | 1,30 |
+
+Parties humaines (détail dans `MESURES.md`) : deux défaites en vague 10 avec les anciens dégâts et 500 graines, puis une victoire sans aucune fuite avec les nouveaux.
+
+**Lecture** : le réglage est passé d'un jeu perdu par le joueur automatique à un jeu gagné presque sans perte de vie. Il est probablement devenu facile. Pistes pour après la version 1.0 : dégâts ×1,5 au lieu de ×2, ou moins de graines de départ. Toute modification relève du designer.
+
+## 4. Limites
+- Test en isolation : pas de synergie entre protections.
+- Quand « % PV » approche 100 %, la vague est trop facile et le classement ne départage plus.
+- Budget 100 : le tracteur, la catapulte et le désherbant sont hors de prix ; le filet n'a pas de cible volante.
+- Placement automatique et déterministe, pas optimal.
+- Le joueur automatique n'est pas un humain ; une seule partie humaine a été jouée avec les nouvelles valeurs.
+
+## 5. Historique
+Premier passage : tracteur à ×1,77. Après ajout des projectiles : ×1,56, puis dégâts baissés de 3,0 à 2,8, soit ×1,48. Après la séance du 30/12 : ×1,30.
