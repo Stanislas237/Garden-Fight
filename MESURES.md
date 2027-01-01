@@ -200,3 +200,15 @@ Pour les défaites, la ligne de la vague 10 est calculée : total de la partie m
 | Tests d'intégration Unity | 6 réussis / 0 échoué | Test Runner de Unity |
 | Jeux de données fautifs | 17 dossiers | `donnees_invalides/` |
 | Lignes des scripts / des tests | 5835 / 803 | `wc -l` sur les fichiers `.cs` |
+
+## Simulation avec les valeurs proposées pour la version 1.0 (01/01/2027)
+
+Code du projet exécuté hors Unity, 20 parties, graines 1 à 20, 500 graines de départ, dégâts relevés, courbe initiale.
+
+| Mesure | Valeur | Avec les valeurs du dépôt |
+|---|---|---|
+| Victoires | 20 / 20 | 0 / 20 |
+| Vagues vaincues (moyenne) | 10 | 6 |
+| Vies restantes (moyenne) | 29,95 | 0 |
+| Protections posées (moyenne) | 30,95 | 12,2 |
+| Durée simulée (moyenne, s) | 270 | 191 |
