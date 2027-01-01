@@ -101,3 +101,102 @@
 
 - Accélérer le temps ne change ni l'issue ni l'état final (empreintes identiques).
 - Limites : le joueur automatique n'est pas un humain ; les nombres décimaux (`float`) peuvent différer d'une plateforme à l'autre (voir `docs/ARCHITECTURE.md`).
+
+## Analyse des trois parties du 30/12/2026 (bloc ajouté le 01/01/2027)
+
+**Sources** : `docs/preuves/telemetrie_20261230.csv` (32 lignes de données), `journal_configuration.log`, `docs/preuves/configuration_modifiee.json`. Colonnes : `docs/TELEMETRIE.md`.
+
+### Chronologie
+
+| Heure (30/12) | Trace | Auteur |
+|---|---|---|
+| 15:34 | Réimport des données, courbe de difficulté réinitialisée | Fait par le développeur AVANT la séance d'équilibrage du designer. Ne l'impacte donc pas |
+| 15:56:43 | Chargement initial, aucune différence avec les valeurs embarquées | Fait par le développeur AVANT la séance d'équilibrage du designer. Ne l'impacte donc pas |
+| 15:57:37 | F5 : graines de départ 200 → 500 | Fait par le développeur AVANT la séance d'équilibrage du designer. Ne l'impacte donc pas |
+| 15:58:02 et 15:58:12 | F5 : aucune différence | Fait par le développeur AVANT la séance d'équilibrage du designer. Ne l'impacte donc pas |
+| 15:58:26 | **Partie 1** (500 graines) | Designer |
+| 16:06:24 | **Partie 2** (500 graines) | Designer |
+| 16:13:52 à 16:14:30 | Chargements à 800 graines, puis 200, puis 500 | Designer |
+| 16:15:15 à 16:22:03 | Essai à 80 vies maximum | Designer |
+| 16:22:18 | F5 refusé : graines de départ négatives | Designer |
+| 16:28 | Simulation automatique (20 parties), voir le bloc ci-dessus | Designer |
+| 17:21:14 | **Partie 3** (500 graines, dégâts relevés) | Designer |
+
+### Configuration de chaque partie
+
+Parties 1 et 2 : seul changement chargé, `starting_seeds` 200 → 500.
+
+Partie 3 : Les modifications retenues par le designer : `starting_seeds` 200 → 500, et les dégâts ci-dessous. La limite de vies est revenue à 30.
+
+| Protection | Dégâts parties 1 et 2 | Dégâts partie 3 | Facteur |
+|---|---|---|---|
+| épouvantail | 5,0 | 10,0 | ×2,00 |
+| arroseur | 1,0 | 2,0 | ×2,00 |
+| pulvérisateur | 6,0 | 12,0 | ×2,00 |
+| granulés | 9,0 | 18,0 | ×2,00 |
+| tracteur | 2,8 | 6,0 | ×2,14 |
+| filet | 14,0 | 28,0 | ×2,00 |
+| catapulte | 16,0 | 32,0 | ×2,00 |
+| désherbant | 45,0 | 90,0 | ×2,00 |
+
+La courbe de difficulté était la courbe **initiale**, pas celle dessinée par le designer le 26/12 : les PV par vague de la partie 3 correspondent à la courbe initiale. Étant donné que le designer allait justement passer à l'équilibrage, nous avons convenu qu'iln'était pas nécessaire de re-dessiner sa courbe tout de suite.
+
+### Comparaison des parties
+
+| Mesure | Partie 1 | Partie 2 | Partie 3 |
+|---|---|---|---|
+| Heure de début | 15:58:26 | 16:06:24 | 17:21:14 |
+| Identifiant | `20261230-155826-2c14` | `20261230-160624-7540` | `20261230-172114-f821` |
+| Nuisibles apparus | 233 | 237 | 253 |
+| Nuisibles éliminés | 193 | 187 | 253 |
+| Nuisibles arrivés au potager | 28 | 36 | 0 |
+| Taux de fuite (arrivés / apparus) | 12,0 % | 15,2 % | 0,0 % |
+| Dégâts infligés | 14841,87 | 14606,88 | 19611,97 |
+| Graines de départ | 500 | 500 | 500 |
+| Graines gagnées (somme des lignes) | 1175 | 1132 | 1771 |
+| Graines dépensées (somme des lignes) | 1560 | 1560 | 1830 |
+| Graines restantes (calculées) | 115 | 72 | 441 |
+| Dégâts par graine dépensée | 9,51 | 9,36 | 10,72 |
+| Durée simulée (s) | 640,27 | 1206,90 | 526,30 |
+| Vagues terminées | 9 | 9 | 10 |
+| Résultat | Défaite en vague 10 | Défaite en vague 10 | Victoire |
+| Protections posées en fin de partie | catapulte ×4, désherbant ×2, filet ×4, épouvantail ×2, arroseur ×4 | catapulte ×3, désherbant ×3, filet ×3, épouvantail ×3, arroseur ×4 | catapulte ×4, désherbant ×4, filet ×2, épouvantail ×5, arroseur ×3 |
+
+### Détail par vague (apparus / éliminés / arrivés)
+
+| Vague | Partie 1 | Partie 2 | Partie 3 |
+|---|---|---|---|
+| 1 | 8 / 8 / 0 | 8 / 8 / 0 | 8 / 8 / 0 |
+| 2 | 16 / 16 / 0 | 16 / 16 / 0 | 16 / 16 / 0 |
+| 3 | 16 / 16 / 0 | 16 / 16 / 0 | 16 / 16 / 0 |
+| 4 | 16 / 16 / 0 | 16 / 11 / 5 | 16 / 16 / 0 |
+| 5 | 19 / 19 / 0 | 19 / 19 / 0 | 19 / 19 / 0 |
+| 6 | 26 / 25 / 1 | 26 / 21 / 5 | 26 / 26 / 0 |
+| 7 | 27 / 21 / 6 | 31 / 31 / 0 | 31 / 31 / 0 |
+| 8 | 26 / 15 / 11 | 26 / 12 / 14 | 26 / 26 / 0 |
+| 9 | 49 / 45 / 4 | 49 / 47 / 2 | 49 / 49 / 0 |
+| 10 | 30 / 12 / 6 (inachevée) | 30 / 6 / 10 (inachevée) | 46 / 46 / 0 |
+
+Pour les défaites, la ligne de la vague 10 est calculée : total de la partie moins les vagues 1 à 9. Une vague est « terminée » même si des nuisibles sont passés.
+
+### Faits observés
+
+- Les deux premières parties sont perdues à la vague 10 avec les dégâts d'origine.
+- Premières fuites : vague 6 en partie 1, vague 4 en partie 2, aucune en partie 3.
+- La vague 8 est la vague terminée avec le plus de fuites : 11 sur 26 en partie 1, 14 sur 26 en partie 2.
+- Les parties 1 et 2 dépensent le même nombre de graines (1560), avec des compositions différentes.
+- La partie 3 élimine les 253 nuisibles apparus.
+
+### Interprétations (non démontrées)
+
+- La victoire de la partie 3 est cohérente avec la hausse des dégâts. Elle ne l'isole pas comme seule cause : les achats et leur ordre changent aussi d'une partie à l'autre.
+- Une seule victoire sans aucune fuite peut indiquer un réglage devenu trop facile. Une partie ne suffit pas à le dire.
+
+## Mise à jour des chiffres du premier tableau (01/01/2027)
+
+| Mesure | Valeur au 01/01/2027 | Méthode |
+|---|---|---|
+| Tests C# purs | 46 réussis / 0 échoué | exécution hors Unity (.NET 8), avec un substitut minimal des assertions NUnit |
+| Tests d'intégration Unity | 6 réussis / 0 échoué | Test Runner de Unity |
+| Jeux de données fautifs | 17 dossiers | `donnees_invalides/` |
+| Lignes des scripts / des tests | 5835 / 803 | `wc -l` sur les fichiers `.cs` |
