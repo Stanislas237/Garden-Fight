@@ -1,44 +1,63 @@
-# Contrat designer ↔ programmeur — Garden Fight
+# Contrat designer – programmeur : Garden Fight
 
-**Statut : BROUILLON v0.1** . La **version finale signée** est attendue en semaine 6, **au plus tard le 10 janvier 2027** (voir « Signature » en bas).
+**Version 1.0 du 1er janvier 2027.** Elle n'engage les parties qu'une fois signée (voir section 7).
 
-**Programmeur** : KAMGA Stanislas, matricule 22P007. **Designer** : EKANGA Maxime.
+**Programmeur** : PONE KAMGA DIEUDONNE STANISLAS, matricule 22P007.
+**Designer (client)** : EKANGA MAMA MAXIME FRANÇOIS.
 
 ## 1. Objet
-Ce document dit **qui décide de quoi** dans le projet, pour que chacun avance sans bloquer l'autre. Le jeu est piloté par des données : le designer règle le jeu dans `donnees/` et dans Unity ; le programmeur fournit les outils et garantit qu'une donnée invalide est refusée.
+Ce contrat dit qui décide de quoi. Le jeu est piloté par des données : le designer le règle dans `donnees/` et dans Unity ; le programmeur fournit les outils et garantit qu'une donnée invalide est refusée.
 
 ## 2. Qui décide de quoi
+
 | Sujet | Décide | Règle |
 |---|---|---|
-| Prix, dégâts, points de vie, vitesses, portées, cadences, récompenses | **Le designer, seul** | Il modifie `nuisibles.csv`, `protections.csv`, puis importe. Pas besoin de demander. |
-| Composition et nombre des vagues, intervalles d'apparition | **Le designer, seul** | `vagues.csv` et `vagues.json`. |
-| Courbe de difficulté | **Le designer, seul** | Il déplace les points à la souris dans Unity (Assets/Data/GameDataSet). Le code n'est pas touché. |
-| Graines et vies de départ, régénération du potager, max de vies | **Le designer, seul** | `configuration.json`. |
-| Noms, descriptions, textes affichés | **Le designer, seul** | Fichiers de données. |
-| Nouveau type de nuisible (nouveau comportement) ou nouveau type d'attaque | **Ensemble, d'abord discuté** | Le designer décrit ce qu'il veut, le programmeur dit ce que c'est faisable et le délai. Rien n'est codé avant l'accord. |
-| Nouvelle règle de jeu (revente, nouvelle ressource, nouveau terrain…) | **Ensemble, d'abord discuté** | Même procédure. |
-| Nouvelle colonne ou nouveau format dans les tableaux | **Le programmeur propose, le designer valide** | Le programmeur documente dans `docs/GUIDE_IMPORT.md`. |
-| Architecture, outils, validation, format des fichiers, performance, build | **Le programmeur, seul** | Il informe le designer de tout changement qui touche son travail. |
-| Style graphique et images | **[À DISCUTER]** | Proposition : le designer décide du style, le programmeur intègre. |
+| Prix, dégâts, PV, vitesses, portées, cadences, récompenses | Designer | `nuisibles.csv`, `protections.csv`, puis import. |
+| Vagues : composition, effectifs, intervalles | Designer | `vagues.csv`, `vagues.json`. |
+| Courbe de difficulté | Designer | Points déplacés à la souris dans Unity, sans toucher au code. |
+| Graines et vies de départ, santé du potager | Designer | `configuration.json`. |
+| Noms, descriptions, textes affichés | Designer | Fichiers de données. |
+| Style graphique et images | Designer | Le programmeur les intègre. |
+| Nouveau comportement, type d'attaque ou règle de jeu | Les deux | Discuté et accepté avant d'être codé. |
+| Nouveau format de tableau | Programmeur propose, designer valide | Documenté dans `docs/GUIDE_IMPORT.md`. |
+| Architecture, outils, validation, performance, build | Programmeur | Il signale ce qui touche le travail du designer. |
 
 ## 3. Règles de collaboration
-1. **Le programmeur ne modifie jamais une valeur d'équilibrage** sans l'accord écrit du designer. Les valeurs livrées sont provisoires tant que le designer ne les a pas validées.
-2. **Le designer ne modifie pas le code.** S'il lui manque un outil, il le demande.
-3. Une donnée invalide est refusée à l'import et au build avec un message compréhensible ; le programmeur aide à corriger si le message n'est pas clair.
-4. Les demandes se font **par écrit** (message ou ticket) ; réponse sous [2 jours ouvrés — À DISCUTER].
-5. Tout est versionné dans Git. Le designer fait ses commits de données (messages clairs) ; le programmeur les relit s'ils touchent aux règles.
-6. Désaccord : on cherche un compromis ; à défaut, l'enseignant [À CONFIRMER] tranche.
+1. Le programmeur ne modifie aucune valeur d'équilibrage sans l'accord écrit du designer.
+2. Le designer ne modifie pas le code ; s'il lui manque un outil, il le demande.
+3. Les demandes sont écrites ; réponse sous 2 jours ouvrés.
+4. Tout est versionné dans Git, avec des messages clairs.
+5. Avant de valider un changement, on vérifie avec `git status` qu'aucune donnée n'a changé par accident.
+6. En cas de désaccord non résolu, l'enseignant tranche.
 
 ## 4. Preuve de bon fonctionnement
-Le designer change la courbe de difficulté (ou une valeur d'un tableau) ; le programmeur ne touche à aucun fichier de code ; la partie suivante est différente. Ce test est conservé dans les tests automatiques du projet.
+Le designer change la courbe ou une valeur ; le programmeur ne touche à aucun fichier de code ; la partie suivante est différente. Ce test est conservé dans les tests automatiques.
 
 ## 5. Calendrier
-S1 conception · S2 données · S3 outils et validation · S4 courbe de difficulté · S5 configuration externe, télémétrie, simulation · **S6 contrat signé, rapport, build, release v1.0**. [Dates exactes — À COMPLÉTER]
+S1 conception · S2 données · S3 outils et validation · S4 courbe de difficulté · S5 configuration externe, télémétrie, simulation · S6 (4 au 10 janvier 2027) : contrat signé, build, rapport, vidéo, version `v1.0`.
 
-## 6. Signature (version finale, semaine 6)
-Le programmeur **imprime la version finale** de ce contrat ; chacun la **signe à la main** ; une **photo de la page signée** est ajoutée au dépôt, **à côté de `CONTRAT.md`** (par exemple `CONTRAT_signe.jpg`), **au plus tard le 10 janvier 2027**. Tant que cette photo n'existe pas, ce document reste un brouillon qui n'engage personne.
+## 6. Validations du designer pour la version 1.0
+En signant, le designer valide par écrit les points suivants.
 
-| Programmeur — [NOM] (22P007) | Designer — [NOM] |
+| N° | Point validé |
 |---|---|
-| Date : ____ / ____ / ________ | Date : ____ / ____ / ________ |
-| Signature : | Signature : |
+| V1 | **Courbe de difficulté** : la courbe de `difficulte.json` (niveaux 1 ; 1,1 ; 1,3 ; 1,7 ; 2,2 aux vagues 1, 3, 5, 8, 10) est retenue. Elle remplace sa courbe du 26/12/2026, écrasée le 30/12 et non restaurée. |
+| V2 | **Graines de départ** : 500 (au lieu de 200). |
+| V3 | **Dégâts** : épouvantail 10 ; arroseur 2 ; pulvérisateur 12 ; granulés 18 ; tracteur 6 ; filet 28 ; catapulte 32 ; désherbant 90. |
+| V4 | **Santé du potager** inchangée : 20 vies au départ, 30 au maximum, +0,1 vie par seconde, +4 par vague. |
+| V5 | **Les autres valeurs** de `donnees/` sont acceptées telles quelles. |
+| V6 | **Intégration** : le programmeur est autorisé à écrire V2 et V3 dans `donnees/`. |
+| V7 | **Difficulté connue** : avec V1 à V4, le joueur automatique gagne 20 parties sur 20 et garde 29,95 vies en moyenne. Le designer accepte ce niveau pour la version 1.0. |
+
+Réserves éventuelles (à écrire à la main) : ______________________________________________
+
+_______________________________________________________________________________________
+
+## 7. Signatures
+Le programmeur imprime cette version ; chacun la signe à la main ; une photo des pages signées est ajoutée au dépôt à côté de ce fichier (`CONTRAT_signe.jpg`) au plus tard le 10 janvier 2027.
+
+| | Programmeur (22P007) | Designer |
+|---|---|---|
+| Nom | PONE KAMGA D. Stanislas | EKANGA MAMA M. François |
+| Date | | |
+| Signature | | |
