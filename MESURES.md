@@ -110,10 +110,10 @@
 
 | Heure (30/12) | Trace | Auteur |
 |---|---|---|
-| 15:34 | Réimport des données, courbe de difficulté réinitialisée | Fait par le développeur AVANT la séance d'équilibrage du designer. Ne l'impacte donc pas |
-| 15:56:43 | Chargement initial, aucune différence avec les valeurs embarquées | Fait par le développeur AVANT la séance d'équilibrage du designer. Ne l'impacte donc pas |
-| 15:57:37 | F5 : graines de départ 200 → 500 | Fait par le développeur AVANT la séance d'équilibrage du designer. Ne l'impacte donc pas |
-| 15:58:02 et 15:58:12 | F5 : aucune différence | Fait par le développeur AVANT la séance d'équilibrage du designer. Ne l'impacte donc pas |
+| 15:34 | Réimport des données, courbe de difficulté réinitialisée | Développeur, avant la séance d'équilibrage du designer. Effet : les trois parties ont été jouées avec la courbe initiale |
+| 15:56:43 | Chargement initial, aucune différence avec les valeurs embarquées | Développeur, avant la séance d'équilibrage du designer. Aucune valeur changée |
+| 15:57:37 | F5 : graines de départ 200 → 500 | Développeur, avant la séance d'équilibrage du designer. Effet : les 500 graines sont restées actives pendant les trois parties |
+| 15:58:02 et 15:58:12 | F5 : aucune différence | Développeur, avant la séance d'équilibrage du designer. Aucune valeur changée |
 | 15:58:26 | **Partie 1** (500 graines) | Designer |
 | 16:06:24 | **Partie 2** (500 graines) | Designer |
 | 16:13:52 à 16:14:30 | Chargements à 800 graines, puis 200, puis 500 | Designer |
@@ -139,7 +139,7 @@ Partie 3 : Les modifications retenues par le designer : `starting_seeds` 200 →
 | catapulte | 16,0 | 32,0 | ×2,00 |
 | désherbant | 45,0 | 90,0 | ×2,00 |
 
-La courbe de difficulté était la courbe **initiale**, pas celle dessinée par le designer le 26/12 : les PV par vague de la partie 3 correspondent à la courbe initiale. Étant donné que le designer allait justement passer à l'équilibrage, nous avons convenu qu'iln'était pas nécessaire de re-dessiner sa courbe tout de suite.
+La courbe de difficulté était la courbe **initiale**, pas celle dessinée par le designer le 26/12 : les PV par vague de la partie 3 correspondent à la courbe initiale (dégâts des vagues 4, 5, 6 et 8 dans le CSV : 580,11 ; 670,80 ; 1346,19 ; 2352,80, égaux à la colonne « avant » du tableau du 26/12 ci-dessus). Étant donné que le designer allait justement passer à l'équilibrage, nous avons convenu qu'il n'était pas nécessaire de re-dessiner sa courbe tout de suite.
 
 ### Comparaison des parties
 
